@@ -1,0 +1,46 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import PostCard from './PostCard.astro';
+import type { PostEntry } from '@lib/posts';
+
+export interface Props {
+  posts: PostEntry[];
+  railId?: string;
+}
+
+const { posts, railId = 'trending-rail-track' } = Astro.props;
+---
+
+<div class="relative">
+  <div class="hidden lg:flex items-center gap-2 justify-end mb-4 -mt-14">
+    <button
+      type="button"
+      data-rail-nav="prev"
+      data-rail-target={railId}
+      aria-label="Scroll trending posts left"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-[var(--link)] cursor-pointer"
+    >
+      <AppIcon name="chevron-left" class="h-5 w-5" />
+    </button>
+    <button
+      type="button"
+      data-rail-nav="next"
+      data-rail-target={railId}
+      aria-label="Scroll trending posts right"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-[var(--link)] cursor-pointer"
+    >
+      <AppIcon name="chevron-right" class="h-5 w-5" />
+    </button>
+  </div>
+
+  <div
+    id={railId}
+    class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 scroll-smooth"
+  >
+    {posts.map((post, idx) => (
+      <div class="w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-[280px]">
+        <PostCard post={post} eager={idx === 0} />
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,61 @@
+---
+import PromptCard, { type PromptGalleryItem } from './PromptCard.astro';
+import AdSlot from '@components/ads/AdSlot.astro';
+import { getPublishedPosts } from '@lib/posts';
+
+export interface Props {
+  items?: PromptGalleryItem[];
+  slug?: string;
+  startIndex?: number;
+  count?: number;
+  class?: string;
+}
+
+const { items, slug, startIndex = 0, count, class: className = '' } = Astro.props;
+
+let resolvedItems = items;
+let resolvedSlug = slug;
+
+const needsResolve =
+  !resolvedItems ||
+  resolvedItems.length === 0 ||
+  typeof resolvedItems[0]?.src === 'string';
+
+if (needsResolve) {
+  const pathSlug = Astro.url.pathname.replace(/^\/|\/$/g, '');
+  const targetSlug = resolvedSlug || pathSlug;
+  const posts = await getPublishedPosts();
+  const match = posts.find((p) => p.data.slug === targetSlug);
+  if (match) {
+    resolvedSlug = match.data.slug;
+    const end = count !== undefined ? startIndex + count : undefined;
+    resolvedItems = match.data.gallery.slice(startIndex, end);
+  }
+}
+
+const list = resolvedItems ?? [];
+const finalSlug = resolvedSlug || 'prompt';
+
+const chunks: Array<{ items: PromptGalleryItem[]; offset: number }> = [];
+for (let i = 0; i < list.length; i += 6) {
+  chunks.push({ items: list.slice(i, i + 6), offset: startIndex + i });
+}
+---
+
+<div class={`not-prose my-7 space-y-8 ${className}`}>
+  {chunks.map((chunk, chunkIdx) => (
+    <>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {chunk.items.map((item, idx) => (
+          <PromptCard
+            item={item}
+            slug={finalSlug}
+            index={chunk.offset + idx}
+            eager={false}
+          />
+        ))}
+      </div>
+      {chunkIdx < chunks.length - 1 && <AdSlot placement="in-article" />}
+    </>
+  ))}
+</div>

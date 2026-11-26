@@ -1,0 +1,33 @@
+---
+import EditorialPageLayout from '@layouts/EditorialPageLayout.astro';
+import { SITE } from '@data/site';
+---
+<!-- Review before launch -->
+<EditorialPageLayout
+  title="AI Disclosure"
+  description="Transparency about how Photo Prompt Ideas creates, tests, and labels AI-generated sample portraits and greeting images."
+  canonicalPath="/ai-disclosure/"
+  eyebrow="Transparency"
+  updatedLabel="November 2026"
+>
+  <p>
+    Transparency is central to <strong>{SITE.name}</strong>. Because AI-generated visuals can look photorealistic, we label AI imagery clearly across every page.
+  </p>
+
+  <h2>How images on this site are created</h2>
+  <ul>
+    <li>All sample portrait previews inside prompt cards and all downloadable wishes graphics are generated using AI image models by our editorial team.</li>
+    <li>Every AI image carries an <strong>AI-generated</strong> badge in the corner and structured <code>ImageObject</code> metadata.</li>
+    <li>We do not publish uncredited photographs from third-party photographers or stock libraries as AI results.</li>
+  </ul>
+
+  <h2>Realistic expectations</h2>
+  <p>
+    AI image generators are non-deterministic—two runs with the exact same prompt will produce slightly different lighting, expressions, or backgrounds. Results also depend on the clarity and angle of any reference photo you upload.
+  </p>
+
+  <h2>Respectful and safe use</h2>
+  <p>
+    Always obtain consent before uploading someone else’s photo into an AI generator, and avoid creating deceptive, harmful, or non-consensual imagery.
+  </p>
+</EditorialPageLayout>

@@ -1,0 +1,33 @@
+---
+import EditorialPageLayout from '@layouts/EditorialPageLayout.astro';
+import { SITE } from '@data/site';
+---
+<!-- Review before launch -->
+<EditorialPageLayout
+  title="Image License"
+  description="What you can and cannot do with downloadable AI wishes images and sample visuals from Photo Prompt Ideas."
+  canonicalPath="/image-license/"
+  eyebrow="Licensing"
+  updatedLabel="November 2026"
+>
+  <p>
+    All downloadable wishes graphics and sample visuals provided on <strong>{SITE.name}</strong> are made available under a simple personal-sharing license.
+  </p>
+
+  <h2>What you may do (free)</h2>
+  <ul>
+    <li>Download HD images for personal greetings on WhatsApp, Instagram, Facebook, X, or family group chats.</li>
+    <li>Print greeting cards for personal gifts, invitations, or home celebrations.</li>
+    <li>Save images as personal phone wallpapers or inspiration moodboards.</li>
+  </ul>
+
+  <h2>What is not permitted</h2>
+  <ul>
+    <li>Selling, sublicensing, or redistributing our image packs on stock marketplaces, NFT platforms, or print-on-demand stores.</li>
+    <li>Removing attribution or bulk-scraping galleries to republish competing image galleries.</li>
+  </ul>
+
+  <p>
+    For commercial licensing or custom requests, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+</EditorialPageLayout>

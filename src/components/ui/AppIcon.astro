@@ -1,0 +1,14 @@
+---
+import { Icon } from 'astro-icon/components';
+
+export interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+}
+
+const { name, class: className = 'h-[18px] w-[18px]', size } = Astro.props;
+const iconName = name.includes(':') ? name : `lucide:${name}`;
+---
+
+<Icon name={iconName} class={className} width={size} height={size} aria-hidden="true" />

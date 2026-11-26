@@ -1,0 +1,277 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@components/seo/Breadcrumbs.astro';
+import Chip from '@components/ui/Chip.astro';
+import Badge from '@components/ui/Badge.astro';
+import AppIcon from '@components/ui/AppIcon.astro';
+import LastUpdated from '@components/content/LastUpdated.astro';
+import AIDisclosure from '@components/content/AIDisclosure.astro';
+import TOC from '@components/content/TOC.astro';
+import FAQ from '@components/content/FAQ.astro';
+import AuthorBox from '@components/content/AuthorBox.astro';
+import ShareBar from '@components/content/ShareBar.astro';
+import Lightbox from '@components/content/Lightbox.astro';
+import RelatedPosts from '@components/discovery/RelatedPosts.astro';
+import AdSlot from '@components/ads/AdSlot.astro';
+
+import { getAuthor } from '@data/authors';
+import { getCategory, getOccasion, getPillar } from '@data/taxonomy';
+import { buildHeroImageSet, buildOgImage, buildGalleryImageSet } from '@lib/images';
+import {
+  getEffectiveDate,
+  getPostReadingTime,
+  getRelatedPosts,
+  type PostEntry,
+} from '@lib/posts';
+import { formatPostTitle } from '@lib/seo';
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildImageObjectSchemas,
+  buildOrganizationSchema,
+  type BreadcrumbItem,
+} from '@lib/schema';
+import { categoryUrl, occasionUrl, pillarUrl, postUrl } from '@lib/urls';
+
+export interface Props {
+  post: PostEntry;
+  allPosts: PostEntry[];
+  headings: Array<{ depth: number; slug: string; text: string }>;
+}
+
+const { post, allPosts, headings } = Astro.props;
+const { data } = post;
+
+const pillar = getPillar(data.pillar);
+const category = getCategory(data.pillar, data.category);
+const author = getAuthor(data.author);
+const effectiveDate = getEffectiveDate(post);
+const readTime = getPostReadingTime(post);
+const canonicalPath = postUrl(data.slug);
+
+const [heroImg, ogImg, galleryOptimized] = await Promise.all([
+  buildHeroImageSet(data.hero.src),
+  buildOgImage(data.ogImage ?? data.hero.src),
+  Promise.all(
+    data.gallery.slice(0, 12).map(async (item) => ({
+      item,
+      optimized: await buildGalleryImageSet(item.src),
+    })),
+  ),
+]);
+
+const relatedPosts = getRelatedPosts(post, allPosts, 6);
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', url: '/' },
+  { name: pillar?.name ?? data.pillar, url: pillarUrl(data.pillar) },
+  {
+    name: category?.shortName ?? data.category,
+    url: categoryUrl(data.pillar, data.category),
+  },
+];
+
+const postTitle = formatPostTitle(data.title, data.seoTitle);
+const hasGalleryLightbox = data.gallery.length > 0 || data.type !== 'guide';
+const hasCopy = true;
+const hasToc = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0;
+
+const schemaImages = [
+  ogImg.src,
+  ...galleryOptimized.slice(0, 4).map((g) => g.optimized.src960),
+];
+
+const schemas: Array<Record<string, unknown>> = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildBlogPostingSchema({
+    headline: data.title,
+    description: data.description,
+    url: canonicalPath,
+    images: schemaImages,
+    datePublished: data.publishDate,
+    dateModified: effectiveDate,
+    author,
+    articleSection: category?.name ?? pillar?.name ?? data.category,
+  }),
+];
+
+if (galleryOptimized.length > 0) {
+  schemas.push(
+    ...buildImageObjectSchemas(
+      galleryOptimized.map((g, i) => ({
+        contentUrl: g.optimized.downloadJpg,
+        name: g.item.title || `${data.title} — Image ${i + 1}`,
+        caption: g.item.alt,
+      })),
+    ),
+  );
+}
+
+const faqSchema = buildFaqSchema(data.faqs);
+if (faqSchema) schemas.push(faqSchema);
+
+const occasionMetas = data.occasions
+  .map((slug) => getOccasion(slug))
+  .filter((o): o is NonNullable<typeof o> => Boolean(o));
+
+// Deduplicate sidebar topic chips when category and occasion share the same label
+const sidebarTopicChips: Array<{ href: string; icon: string; label: string }> = [];
+const seenTopicLabels = new Set<string>();
+const addTopicChip = (href: string, icon: string, label: string) => {
+  const key = label.trim().toLowerCase();
+  if (seenTopicLabels.has(key)) return;
+  seenTopicLabels.add(key);
+  sidebarTopicChips.push({ href, icon, label });
+};
+
+if (pillar) addTopicChip(pillarUrl(pillar.slug), pillar.icon, pillar.shortName);
+if (category) addTopicChip(categoryUrl(category.pillar, category.slug), category.icon, category.shortName);
+for (const occ of occasionMetas) {
+  addTopicChip(occasionUrl(occ.slug), occ.icon, occ.shortName);
+}
+
+const countryLabels: Record<string, string> = {
+  in: 'Popular in India',
+  us: 'Popular in USA',
+};
+---
+
+<BaseLayout
+  seo={{
+    title: postTitle,
+    description: data.description,
+    canonicalPath,
+    noindex: data.noindex,
+    ogType: 'article',
+    ogImage: ogImg.src,
+    ogImageAlt: data.hero.alt,
+    publishedTime: data.publishDate,
+    modifiedTime: effectiveDate,
+    articleSection: category?.name ?? pillar?.name ?? data.category,
+  }}
+  schemas={schemas}
+  hasDevanagari={data.hasDevanagari}
+  hasCopy={hasCopy}
+  hasLightbox={hasGalleryLightbox}
+  hasToc={hasToc}
+  hasShare={true}
+  preloadImage={{
+    href: heroImg.src480,
+    imagesrcset: heroImg.srcset,
+    imagesizes: '(max-width: 767px) 94vw, 760px',
+  }}
+>
+  <article class="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-8">
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          {occasionMetas.map((occ) => (
+            <Chip href={occasionUrl(occ.slug)} icon={occ.icon}>
+              {occ.shortName}
+            </Chip>
+          ))}
+          {data.countries
+            .filter((c) => c === 'in' || c === 'us')
+            .map((country) => (
+              <Chip icon="globe">{countryLabels[country]}</Chip>
+            ))}
+          {data.draft && (
+            <Badge variant="accent">Draft Preview</Badge>
+          )}
+        </div>
+
+        <h1 class="text-[var(--text)]">{data.title}</h1>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[var(--text-muted)]">
+          <LastUpdated date={effectiveDate} />
+          <span aria-hidden="true">·</span>
+          <span class="inline-flex items-center gap-1.5">
+            <AppIcon name="clock" class="h-4 w-4" />
+            <span>{readTime}</span>
+          </span>
+          <AIDisclosure inline={true} />
+          {data.type === 'prompts' && (
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+              <AppIcon name="check-circle-2" class="h-3.5 w-3.5" />
+              <span>Tested on Gemini &amp; ChatGPT</span>
+            </span>
+          )}
+        </div>
+
+        <figure class="mt-6 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-2)] shadow-[var(--shadow-card)]">
+          <div class="relative aspect-[16/10] sm:aspect-[16/9]">
+            <img
+              src={heroImg.src960}
+              srcset={heroImg.srcset}
+              sizes="(max-width: 767px) 94vw, 760px"
+              width={heroImg.width}
+              height={heroImg.height}
+              alt={data.hero.alt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="h-full w-full object-cover"
+            />
+            <span class="pointer-events-none absolute top-3.5 left-3.5">
+              <Badge variant="overlay">
+                <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+                <span>AI-generated</span>
+              </Badge>
+            </span>
+          </div>
+        </figure>
+
+        <TOC headings={headings} variant="mobile" />
+
+        <div class="mt-8">
+          <AdSlot placement="in-article" class="mt-0 mb-6" />
+          <div class="prose prose-lg prose-editorial max-w-none">
+            <slot />
+          </div>
+
+          <FAQ items={data.faqs} />
+
+          <div class="mt-8 space-y-6">
+            <ShareBar
+              title={data.title}
+              pathname={canonicalPath}
+              mediaUrl={ogImg.src}
+            />
+            <AuthorBox author={author} />
+            <AIDisclosure />
+            <AdSlot placement="in-article" />
+          </div>
+        </div>
+      </div>
+
+      <aside class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-24 space-y-6">
+          <TOC headings={headings} variant="desktop" />
+
+          {sidebarTopicChips.length > 0 && (
+            <div class="rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p class="font-display text-sm font-bold text-[var(--text)]">Explore this topic</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {sidebarTopicChips.map((chip) => (
+                  <Chip href={chip.href} icon={chip.icon}>
+                    {chip.label}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <AdSlot placement="sidebar" />
+        </div>
+      </aside>
+    </div>
+
+    <RelatedPosts posts={relatedPosts} />
+  </article>
+
+  {hasGalleryLightbox && <Lightbox />}
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import HubLayout from '@layouts/HubLayout.astro';
+import Chip from '@components/ui/Chip.astro';
+import PostGrid from '@components/discovery/PostGrid.astro';
+
+import {
+  CATEGORIES,
+  getCategoriesForPillar,
+  getPillar,
+  type CategoryMeta,
+} from '@data/taxonomy';
+import { computeHubCounts, getPublishedPosts, isThinHub } from '@lib/posts';
+import { formatHubTitle } from '@lib/seo';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+  buildOrganizationSchema,
+} from '@lib/schema';
+import { categoryUrl, pillarUrl } from '@lib/urls';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { pillar: category.pillar, category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+const pillar = getPillar(category.pillar)!;
+const allPosts = await getPublishedPosts();
+const counts = computeHubCounts(allPosts);
+
+const posts = allPosts.filter(
+  (p) => p.data.pillar === category.pillar && p.data.category === category.slug,
+);
+const siblingCategories = getCategoriesForPillar(category.pillar).filter(
+  (c) => (counts.categories.get(`${category.pillar}/${c.slug}`) ?? 0) > 0,
+);
+
+const canonicalPath = categoryUrl(category.pillar, category.slug);
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: pillar.name, url: pillarUrl(pillar.slug) },
+  { name: category.shortName, url: canonicalPath },
+];
+
+const schemas = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionPageSchema({
+    name: category.name,
+    description: category.description,
+    url: canonicalPath,
+    posts: posts.map((p) => ({ title: p.data.title, slug: p.data.slug })),
+  }),
+];
+---
+
+<HubLayout
+  seo={{
+    title: formatHubTitle(category.name),
+    description: category.description,
+    canonicalPath,
+    noindex: isThinHub(posts.length),
+  }}
+  schemas={schemas}
+  breadcrumbs={breadcrumbs}
+  title={category.name}
+  description={category.description}
+  eyebrow={pillar.name}
+  icon={category.icon}
+  accent={category.accent}
+  postCount={posts.length}
+>
+  {siblingCategories.length > 0 && (
+    <div slot="header-extra" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+      {siblingCategories.map((cat) => (
+        <Chip
+          href={categoryUrl(pillar.slug, cat.slug)}
+          icon={cat.icon}
+          active={cat.slug === category.slug}
+        >
+          {cat.shortName}
+        </Chip>
+      ))}
+    </div>
+  )}
+
+  {posts.length > 0 ? (
+    <PostGrid posts={posts} columns={3} eagerFirst={true} />
+  ) : (
+    <div class="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">
+        No published guides in {category.shortName} yet
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-muted)]">
+        Explore more collections in <a href={pillarUrl(pillar.slug)} class="font-medium text-[var(--link)] hover:underline">{pillar.name}</a>.
+      </p>
+    </div>
+  )}
+</HubLayout>

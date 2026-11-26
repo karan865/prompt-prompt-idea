@@ -1,0 +1,47 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import type { PillarMeta } from '@data/taxonomy';
+import { pillarUrl } from '@lib/urls';
+
+export interface Props {
+  pillar: PillarMeta;
+  count: number;
+}
+
+const { pillar, count } = Astro.props;
+
+const accents = {
+  brand: 'bg-brand-50 text-brand-600 dark:bg-brand-900/50 dark:text-brand-300',
+  accent: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300',
+  rose: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300',
+  emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300',
+};
+---
+
+<a
+  href={pillarUrl(pillar.slug)}
+  class="group flex flex-col justify-between rounded-[20px] p-6 card-elevated"
+>
+  <div>
+    <div class="flex items-center justify-between gap-3">
+      <span class={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${accents[pillar.accent]}`}>
+        <AppIcon name={pillar.icon} class="h-6 w-6" />
+      </span>
+      <span class="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+        {count} {count === 1 ? 'post' : 'posts'}
+      </span>
+    </div>
+
+    <h3 class="mt-4 font-display text-xl font-bold text-[var(--text)] group-hover:text-[var(--link)]">
+      {pillar.name}
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+      {pillar.description}
+    </p>
+  </div>
+
+  <div class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--link)]">
+    <span>Explore {pillar.shortName}</span>
+    <AppIcon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+  </div>
+</a>

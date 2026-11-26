@@ -1,0 +1,67 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'sunrise';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  target?: string;
+  rel?: string;
+  download?: string;
+  ariaLabel?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+  target,
+  rel,
+  download,
+  ariaLabel,
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap';
+
+const sizes = {
+  sm: 'min-h-[38px] px-3.5 text-sm',
+  md: 'min-h-[44px] px-5 text-[0.9375rem]',
+  lg: 'min-h-[48px] px-6 text-base font-semibold',
+};
+
+const variants = {
+  primary:
+    'bg-brand-600 text-white hover:bg-brand-700 active:scale-[0.99] shadow-sm hover:shadow-[0_6px_20px_-6px_rgba(91,63,230,0.55)]',
+  sunrise:
+    'bg-sunrise text-white hover:brightness-105 active:scale-[0.99] shadow-sm hover:shadow-[0_8px_24px_-6px_rgba(200,69,232,0.5)]',
+  secondary:
+    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-brand-400 hover:bg-[var(--surface-2)]',
+  ghost:
+    'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]',
+};
+
+const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+---
+
+{href ? (
+  <a
+    href={href}
+    class={classes}
+    target={target}
+    rel={rel}
+    download={download}
+    aria-label={ariaLabel}
+    {...rest}
+  >
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} aria-label={ariaLabel} {...rest}>
+    <slot />
+  </button>
+)}

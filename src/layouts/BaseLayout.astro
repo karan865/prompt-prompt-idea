@@ -1,0 +1,120 @@
+---
+import '@styles/global.css';
+import '@styles/fonts-latin.css';
+import interPreload from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import bricolagePreload from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+
+import SEO, { type Props as SeoProps } from '@components/seo/SEO.astro';
+import JsonLd from '@components/seo/JsonLd.astro';
+import SkipLink from '@components/layout/SkipLink.astro';
+import Header from '@components/layout/Header.astro';
+import MobileNav from '@components/layout/MobileNav.astro';
+import Footer from '@components/layout/Footer.astro';
+import SearchModal from '@components/discovery/SearchModal.astro';
+import Toast from '@components/ui/Toast.astro';
+import DevanagariFont from '@components/layout/DevanagariFont.astro';
+import { SITE } from '@data/site';
+
+export interface Props {
+  seo: SeoProps;
+  schemas?: Array<Record<string, unknown>>;
+  hasDevanagari?: boolean;
+  hasCopy?: boolean;
+  hasLightbox?: boolean;
+  hasToc?: boolean;
+  hasShare?: boolean;
+  hasRail?: boolean;
+  preloadImage?: {
+    href: string;
+    imagesrcset?: string;
+    imagesizes?: string;
+  };
+}
+
+const {
+  seo,
+  schemas = [],
+  hasDevanagari = false,
+  hasCopy = false,
+  hasLightbox = false,
+  hasToc = false,
+  hasShare = false,
+  hasRail = false,
+  preloadImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0B12" media="(prefers-color-scheme: dark)" />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
+
+    {preloadImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.href}
+        imagesrcset={preloadImage.imagesrcset}
+        imagesizes={preloadImage.imagesizes}
+        fetchpriority="high"
+      />
+    )}
+
+    <link rel="preload" as="font" type="font/woff2" href={interPreload} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bricolagePreload} crossorigin />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+
+    {hasDevanagari && <DevanagariFont />}
+
+    <SEO {...seo} />
+    {schemas.length > 0 && <JsonLd data={schemas} />}
+
+    {SITE.adsenseClient && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
+  </head>
+  <body class="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--text)]">
+    <SkipLink />
+    <Header />
+    <MobileNav />
+
+    <main id="main-content" class="flex-1" data-pagefind-body={!seo.noindex ? true : undefined}>
+      <slot />
+    </main>
+
+    <Footer />
+    <SearchModal />
+    <Toast />
+
+    <script src="../scripts/search.ts"></script>
+    {hasCopy && <script src="../scripts/copy.ts"></script>}
+    {hasLightbox && <script src="../scripts/lightbox.ts"></script>}
+    {hasToc && <script src="../scripts/toc.ts"></script>}
+    {hasShare && <script src="../scripts/share.ts"></script>}
+    {hasRail && <script src="../scripts/rail.ts"></script>}
+  </body>
+</html>

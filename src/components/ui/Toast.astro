@@ -1,0 +1,22 @@
+---
+import AppIcon from './AppIcon.astro';
+---
+
+<div
+  id="copy-live-region"
+  class="sr-only"
+  aria-live="polite"
+  aria-atomic="true"
+></div>
+
+<div
+  id="global-toast"
+  data-open="false"
+  role="status"
+  class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-3 opacity-0 transition-all duration-200 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+>
+  <div class="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-[#17151F] px-4 py-2.5 text-sm font-medium text-white shadow-lg dark:bg-[var(--surface-2)]">
+    <AppIcon name="check-circle-2" class="h-4 w-4 text-emerald-400" />
+    <span data-toast-text>Copied to clipboard</span>
+  </div>
+</div>

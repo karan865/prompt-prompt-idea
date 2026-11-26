@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (301/302). Keep trailing slashes consistent.
+# Example:
+# /old-slug/ /new-slug/ 301

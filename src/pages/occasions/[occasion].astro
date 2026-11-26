@@ -1,0 +1,102 @@
+---
+import HubLayout from '@layouts/HubLayout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import PostGrid from '@components/discovery/PostGrid.astro';
+
+import { OCCASIONS, PILLARS, type OccasionMeta, type PillarSlug } from '@data/taxonomy';
+import { getPublishedPosts, isThinHub } from '@lib/posts';
+import { formatHubTitle } from '@lib/seo';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+  buildOrganizationSchema,
+} from '@lib/schema';
+import { occasionUrl, occasionsIndexUrl, pillarUrl } from '@lib/urls';
+
+export async function getStaticPaths() {
+  return OCCASIONS.map((occasion) => ({
+    params: { occasion: occasion.slug },
+    props: { occasion },
+  }));
+}
+
+interface Props {
+  occasion: OccasionMeta;
+}
+
+const { occasion } = Astro.props;
+const allPosts = await getPublishedPosts();
+const posts = allPosts.filter((p) => p.data.occasions.includes(occasion.slug));
+
+const sectionTitles: Record<PillarSlug, string> = {
+  'ai-photo-prompts': `AI Prompts for ${occasion.shortName}`,
+  'wishes-images': `${occasion.shortName} Wishes Images`,
+  'photo-ideas': `${occasion.shortName} Photo Ideas`,
+  'photo-guides': `${occasion.shortName} Guides`,
+};
+
+const grouped = PILLARS.map((pillar) => ({
+  pillar,
+  title: sectionTitles[pillar.slug],
+  items: posts.filter((p) => p.data.pillar === pillar.slug),
+})).filter((g) => g.items.length > 0);
+
+const canonicalPath = occasionUrl(occasion.slug);
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Occasions', url: occasionsIndexUrl() },
+  { name: occasion.name, url: canonicalPath },
+];
+
+const schemas = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionPageSchema({
+    name: `${occasion.name} Photos, Prompts & Wishes`,
+    description: occasion.description,
+    url: canonicalPath,
+    posts: posts.map((p) => ({ title: p.data.title, slug: p.data.slug })),
+  }),
+];
+---
+
+<HubLayout
+  seo={{
+    title: formatHubTitle(`${occasion.name} Prompts, Wishes & Photo Ideas`),
+    description: occasion.description,
+    canonicalPath,
+    noindex: isThinHub(posts.length),
+  }}
+  schemas={schemas}
+  breadcrumbs={breadcrumbs}
+  title={occasion.name}
+  description={occasion.description}
+  eyebrow="Occasion Hub"
+  icon={occasion.icon}
+  accent={occasion.accent}
+  postCount={posts.length}
+>
+  {grouped.length > 0 ? (
+    <div class="space-y-14">
+      {grouped.map((group) => (
+        <section>
+          <SectionHeading
+            title={group.title}
+            href={pillarUrl(group.pillar.slug)}
+            linkLabel={`All ${group.pillar.shortName}`}
+          />
+          <PostGrid posts={group.items} columns={3} eagerFirst={true} />
+        </section>
+      ))}
+    </div>
+  ) : (
+    <div class="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">
+        Guides for {occasion.name} coming soon
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-muted)]">
+        Check back shortly or browse <a href={occasionsIndexUrl()} class="font-medium text-[var(--link)] hover:underline">all occasions</a>.
+      </p>
+    </div>
+  )}
+</HubLayout>

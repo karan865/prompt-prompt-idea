@@ -1,0 +1,38 @@
+---
+import HubLayout from '@layouts/HubLayout.astro';
+import OccasionCard from '@components/discovery/OccasionCard.astro';
+import { OCCASIONS } from '@data/taxonomy';
+import { computeHubCounts, getPublishedPosts } from '@lib/posts';
+import { formatHubTitle } from '@lib/seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema } from '@lib/schema';
+
+const allPosts = await getPublishedPosts();
+const counts = computeHubCounts(allPosts);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Occasions', url: '/occasions/' },
+];
+---
+
+<HubLayout
+  seo={{
+    title: formatHubTitle('Photo Prompts, Wishes & Ideas by Occasion'),
+    description:
+      'Browse AI photo prompts, downloadable wishes images, shoot pose ideas, and printing guides organized by every life occasion and festival.',
+    canonicalPath: '/occasions/',
+  }}
+  schemas={[buildOrganizationSchema(), buildBreadcrumbSchema(breadcrumbs)]}
+  breadcrumbs={breadcrumbs}
+  title="Browse by Occasion"
+  description="Find AI prompts, festive wishes images, and real-world shoot inspiration grouped around birthdays, weddings, festivals, family moments, and daily greetings."
+  eyebrow="Occasion Directory"
+  icon="calendar-heart"
+  accent="rose"
+>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {OCCASIONS.map((occasion) => (
+      <OccasionCard occasion={occasion} count={counts.occasions.get(occasion.slug) ?? 0} />
+    ))}
+  </div>
+</HubLayout>

@@ -1,0 +1,218 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { PILLARS, CATEGORIES, OCCASIONS } from './taxonomy-slugs.mjs';
+
+const ROOT = process.cwd();
+const POSTS_DIR = path.join(ROOT, 'src/content/posts');
+const INCLUDE_DRAFTS = process.env.INCLUDE_DRAFTS === 'true';
+
+const RESERVED = new Set([
+  'about',
+  'contact',
+  'privacy-policy',
+  'terms',
+  'ai-disclosure',
+  'image-license',
+  'editorial-policy',
+  'disclaimer',
+  'search',
+  'styleguide',
+  'occasions',
+  'authors',
+  'tools',
+  '404',
+  ...PILLARS,
+]);
+
+const PILLAR_SET = new Set(PILLARS);
+const CATEGORY_SET = new Set(CATEGORIES);
+const OCCASION_SET = new Set(OCCASIONS);
+
+function parseYamlFrontmatter(raw) {
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return null;
+  const lines = match[1].split(/\r?\n/);
+
+  const fm = {
+    title: '',
+    description: '',
+    slug: '',
+    type: '',
+    pillar: '',
+    category: '',
+    occasions: [],
+    draft: false,
+    noindex: false,
+    heroAlt: '',
+    gallery: [],
+  };
+
+  let section = '';
+  let currentGallery = null;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+
+    if (/^[a-zA-Z0-9_]+:/.test(line)) {
+      if (currentGallery) {
+        fm.gallery.push(currentGallery);
+        currentGallery = null;
+      }
+      const idx = line.indexOf(':');
+      const key = line.slice(0, idx).trim();
+      const val = line.slice(idx + 1).trim();
+      section = key;
+
+      if (key === 'title' || key === 'description' || key === 'slug' || key === 'type' || key === 'pillar' || key === 'category') {
+        fm[key] = unquote(val);
+      } else if (key === 'draft' || key === 'noindex') {
+        fm[key] = val === 'true';
+      } else if (key === 'occasions' && val.startsWith('[')) {
+        fm.occasions = val
+          .slice(1, -1)
+          .split(',')
+          .map((s) => unquote(s.trim()))
+          .filter(Boolean);
+      }
+      continue;
+    }
+
+    if (section === 'hero') {
+      const m = line.match(/^\s+alt:\s*(.+)$/);
+      if (m) fm.heroAlt = unquote(m[1].trim());
+    } else if (section === 'occasions' && /^\s+-\s/.test(line)) {
+      fm.occasions.push(unquote(line.replace(/^\s+-\s+/, '').trim()));
+    } else if (section === 'gallery') {
+      if (/^\s+-\s/.test(line)) {
+        if (currentGallery) fm.gallery.push(currentGallery);
+        currentGallery = { alt: '', title: '' };
+        const inline = line.replace(/^\s+-\s+/, '').trim();
+        if (inline.startsWith('alt:')) {
+          currentGallery.alt = unquote(inline.slice(4).trim());
+        }
+      } else if (currentGallery) {
+        const altM = line.match(/^\s+alt:\s*(.+)$/);
+        if (altM) currentGallery.alt = unquote(altM[1].trim());
+        const titleM = line.match(/^\s+title:\s*(.+)$/);
+        if (titleM) currentGallery.title = unquote(titleM[1].trim());
+      }
+    }
+  }
+
+  if (currentGallery) fm.gallery.push(currentGallery);
+  return fm;
+}
+
+function unquote(s) {
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    return s.slice(1, -1);
+  }
+  return s;
+}
+
+function run() {
+  const errors = [];
+  const warnings = [];
+  const seenSlugs = new Set();
+
+  let totalPosts = 0;
+  let publishedPosts = 0;
+  let totalImages = 0;
+
+  if (!fs.existsSync(POSTS_DIR)) {
+    console.log('No posts directory yet. Skipping post checks.');
+    return;
+  }
+
+  const dirs = fs.readdirSync(POSTS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory());
+
+  for (const dir of dirs) {
+    const mdxPath = path.join(POSTS_DIR, dir.name, 'index.mdx');
+    const mdPath = path.join(POSTS_DIR, dir.name, 'index.md');
+    const filePath = fs.existsSync(mdxPath) ? mdxPath : fs.existsSync(mdPath) ? mdPath : null;
+    if (!filePath) continue;
+
+    totalPosts++;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const fm = parseYamlFrontmatter(raw);
+    if (!fm) {
+      errors.push(`${dir.name}: Missing or invalid YAML frontmatter`);
+      continue;
+    }
+
+    const slug = fm.slug || dir.name;
+    if (seenSlugs.has(slug)) {
+      errors.push(`${dir.name}: Duplicate slug "${slug}"`);
+    }
+    seenSlugs.add(slug);
+
+    if (RESERVED.has(slug)) {
+      errors.push(`${dir.name}: Slug "${slug}" collides with a reserved route`);
+    }
+
+    if (!PILLAR_SET.has(fm.pillar)) {
+      errors.push(`${dir.name}: Invalid pillar "${fm.pillar}"`);
+    }
+
+    if (!CATEGORY_SET.has(`${fm.pillar}/${fm.category}`)) {
+      errors.push(`${dir.name}: Invalid category "${fm.category}" for pillar "${fm.pillar}"`);
+    }
+
+    for (const occ of fm.occasions) {
+      if (!OCCASION_SET.has(occ)) {
+        errors.push(`${dir.name}: Unknown occasion "${occ}"`);
+      }
+    }
+
+    if (fm.title.length < 20 || fm.title.length > 70) {
+      errors.push(`${dir.name}: Title length (${fm.title.length}) must be 20–70 chars`);
+    }
+
+    if (fm.description.length < 120 || fm.description.length > 160) {
+      errors.push(`${dir.name}: Description length (${fm.description.length}) must be 120–160 chars`);
+    }
+
+    if (!fm.heroAlt || fm.heroAlt.length < 15) {
+      errors.push(`${dir.name}: Hero alt text missing or < 15 chars`);
+    }
+
+    if (fm.gallery.length > 24) {
+      errors.push(`${dir.name}: Too many gallery images (${fm.gallery.length} > 24 max)`);
+    }
+
+    const alts = new Set();
+    fm.gallery.forEach((item, idx) => {
+      if (!item.alt || item.alt.length < 15) {
+        errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
+      } else if (alts.has(item.alt)) {
+        errors.push(`${dir.name}: Duplicate alt text in gallery item #${idx + 1}`);
+      }
+      alts.add(item.alt);
+    });
+
+    if (!fm.draft || INCLUDE_DRAFTS) {
+      publishedPosts++;
+      totalImages += 1 + fm.gallery.length;
+    }
+  }
+
+  // Projected file count: ~3 files per gallery image + 2 per hero + ~120 base pages/assets
+  const projectedFiles = 120 + publishedPosts * 3 + totalImages * 3;
+  if (projectedFiles > 15000) {
+    warnings.push(`Projected dist/ file count (${projectedFiles}) exceeds 15,000 warning threshold (Cloudflare limit: 20,000). Plan R2 migration.`);
+  }
+
+  console.log(
+    `[check-content] Checked ${totalPosts} post folders (${publishedPosts} included in build). Projected dist/ files: ~${projectedFiles}`,
+  );
+
+  for (const w of warnings) console.warn(`[WARN] ${w}`);
+  if (errors.length > 0) {
+    console.error('[ERROR] Content validation failed:');
+    for (const e of errors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+}
+
+run();

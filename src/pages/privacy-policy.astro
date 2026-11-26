@@ -1,0 +1,41 @@
+---
+import EditorialPageLayout from '@layouts/EditorialPageLayout.astro';
+import { SITE } from '@data/site';
+---
+<!-- Review before launch -->
+<EditorialPageLayout
+  title="Privacy Policy"
+  description="How Photo Prompt Ideas handles site analytics, cookies, local theme preferences, and future advertising partners."
+  canonicalPath="/privacy-policy/"
+  eyebrow="Legal"
+  updatedLabel="November 2026"
+>
+  <p>
+    Your privacy matters to us. This Privacy Policy explains what limited information is collected when you visit <strong>{SITE.name}</strong> ({SITE.url}).
+  </p>
+
+  <h2>Information stored in your browser</h2>
+  <p>
+    We store your light/dark theme choice locally in <code>localStorage</code> so the page renders in your preferred appearance without flashing. This preference stays on your device and is never sent to a server.
+  </p>
+
+  <h2>Analytics</h2>
+  <p>
+    We use privacy-friendly, cookieless aggregated traffic metrics (Cloudflare Web Analytics) to understand which guides and prompts are most helpful, without tracking individual visitors across websites.
+  </p>
+
+  <h2>Cookies and Advertising</h2>
+  <p>
+    In the future, we may display Google AdSense advertisements to keep this site free. If enabled, Google and its partners may use cookies or device identifiers to serve and measure ads based on your prior visits and consent settings. Visitors in the EEA, UK, and Switzerland will be presented with a Google-certified consent prompt before non-essential cookies are used.
+  </p>
+
+  <h2>Children’s Privacy</h2>
+  <p>
+    {SITE.name} is a general-audience publication and does not knowingly collect personal information from children under 13.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    For privacy questions, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+</EditorialPageLayout>

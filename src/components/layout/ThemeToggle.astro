@@ -1,0 +1,44 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle dark mode"
+  aria-pressed="false"
+  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-brand-400 hover:text-[var(--link)] cursor-pointer"
+>
+  <span class="dark:hidden">
+    <AppIcon name="moon" class="h-[18px] w-[18px]" />
+  </span>
+  <span class="hidden dark:inline">
+    <AppIcon name="sun" class="h-[18px] w-[18px]" />
+  </span>
+</button>
+
+<script is:inline>
+  (() => {
+    const syncButtons = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      });
+    };
+    syncButtons();
+    if (!window.__ppiThemeBound) {
+      window.__ppiThemeBound = true;
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+        if (!btn) return;
+        const root = document.documentElement;
+        const nextDark = !root.classList.contains('dark');
+        root.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+        } catch {}
+        syncButtons();
+      });
+    }
+  })();
+</script>

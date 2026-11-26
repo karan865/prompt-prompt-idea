@@ -1,0 +1,35 @@
+---
+import { SITE } from '@data/site';
+
+export interface Props {
+  placement: 'in-article' | 'sidebar';
+  slotId?: string;
+  class?: string;
+}
+
+const { placement, slotId = '', class: className = '' } = Astro.props;
+const hasAdSense = Boolean(SITE.adsenseClient);
+const heightClass =
+  placement === 'sidebar'
+    ? 'min-h-[600px]'
+    : 'min-h-[280px] sm:min-h-[250px]';
+---
+
+{hasAdSense && (
+  <aside
+    aria-label="Advertisement"
+    class={`my-8 flex flex-col items-center justify-center rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)]/60 p-3 ${heightClass} ${className}`}
+  >
+    <span class="mb-2 text-[11px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
+      Advertisement
+    </span>
+    <ins
+      class="adsbygoogle block w-full"
+      style="display:block"
+      data-ad-client={SITE.adsenseClient}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+  </aside>
+)}

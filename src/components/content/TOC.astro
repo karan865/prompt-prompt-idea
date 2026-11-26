@@ -1,0 +1,70 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  headings: HeadingItem[];
+  variant?: 'mobile' | 'desktop';
+  class?: string;
+}
+
+const { headings, variant = 'desktop', class: className = '' } = Astro.props;
+const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{filtered.length > 0 && variant === 'mobile' && (
+  <details class={`not-prose my-5 rounded-[16px] border border-[var(--border)] bg-[var(--surface)] lg:hidden ${className}`}>
+    <summary class="flex min-h-[48px] cursor-pointer list-none items-center justify-between px-4 py-3 font-display text-sm font-semibold text-[var(--text)] [&::-webkit-details-marker]:hidden">
+      <span class="inline-flex items-center gap-2">
+        <AppIcon name="list" class="h-4 w-4 text-[var(--link)]" />
+        <span>On this page</span>
+      </span>
+      <AppIcon name="chevron-down" class="h-4 w-4 text-[var(--text-muted)]" />
+    </summary>
+    <nav aria-label="Table of contents" class="border-t border-[var(--border)] px-4 py-3">
+      <ul class="space-y-2 text-sm">
+        {filtered.map((h) => (
+          <li class={h.depth === 3 ? 'pl-4' : ''}>
+            <a
+              href={`#${h.slug}`}
+              class="block py-0.5 text-[var(--text-muted)] hover:text-[var(--link)]"
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+)}
+
+{filtered.length > 0 && variant === 'desktop' && (
+  <nav
+    aria-label="Table of contents"
+    class={`rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-4 ${className}`}
+  >
+    <p class="mb-3 flex items-center gap-2 font-display text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+      <AppIcon name="list" class="h-3.5 w-3.5 text-[var(--link)]" />
+      <span>On this page</span>
+    </p>
+    <ul class="space-y-1.5 text-sm">
+      {filtered.map((h) => (
+        <li class={h.depth === 3 ? 'pl-3' : ''}>
+          <a
+            href={`#${h.slug}`}
+            data-toc-link
+            data-active="false"
+            class="block rounded-lg px-2.5 py-1.5 leading-snug text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)] data-[active=true]:bg-brand-50 data-[active=true]:font-semibold data-[active=true]:text-[var(--link)] dark:data-[active=true]:bg-brand-900/30"
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

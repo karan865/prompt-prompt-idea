@@ -1,0 +1,106 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import Logo from '@components/ui/Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { getPublishedPosts, computeHubCounts, getActivePillars, getActiveOccasions } from '@lib/posts';
+import { pillarUrl, occasionUrl, occasionsIndexUrl } from '@lib/urls';
+
+const posts = await getPublishedPosts();
+const counts = computeHubCounts(posts);
+const activePillars = getActivePillars(counts);
+const activeOccasions = getActiveOccasions(counts);
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header-scroll-border sticky top-0 z-40 h-16 w-full bg-[var(--bg)]/80 backdrop-blur-md">
+  <div class="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <a href="/" class="inline-flex items-center rounded-lg py-1" aria-label="Photo Prompt Ideas Home">
+      <Logo />
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      {activePillars.map((pillar) => {
+        const href = pillarUrl(pillar.slug);
+        const isActive = currentPath.startsWith(href);
+        return (
+          <a
+            href={href}
+            class={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+              isActive
+                ? 'bg-[var(--surface-2)] text-[var(--link)] font-semibold'
+                : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+            }`}
+          >
+            <span>{pillar.shortName}</span>
+          </a>
+        );
+      })}
+
+      <details class="group relative">
+        <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)] [&::-webkit-details-marker]:hidden">
+          <span>Occasions</span>
+          <AppIcon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-150 group-open:rotate-180" />
+        </summary>
+        <div class="absolute left-0 top-full mt-2 w-72 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl">
+          {activeOccasions.length > 0 ? (
+            <ul class="space-y-0.5">
+              {activeOccasions.map((occ) => (
+                <li>
+                  <a
+                    href={occasionUrl(occ.slug)}
+                    class="flex items-center justify-between rounded-[12px] px-3 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--link)]"
+                  >
+                    <span class="inline-flex items-center gap-2.5">
+                      <AppIcon name={occ.icon} class="h-4 w-4 text-[var(--link)]" />
+                      <span>{occ.shortName}</span>
+                    </span>
+                    <span class="text-xs text-[var(--text-muted)]">{occ.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="px-3 py-2 text-xs text-[var(--text-muted)]">
+              Occasion collections appear here as guides are published.
+            </p>
+          )}
+          <div class="mt-1.5 border-t border-[var(--border)] pt-1.5">
+            <a
+              href={occasionsIndexUrl()}
+              class="flex items-center justify-between rounded-[12px] px-3 py-2 text-sm font-semibold text-[var(--link)] hover:bg-[var(--surface-2)]"
+            >
+              <span>All Occasions</span>
+              <AppIcon name="arrow-right" class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-open-search
+        aria-label="Search prompts, wishes, and guides"
+        class="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text-muted)] transition-colors hover:border-brand-400 hover:text-[var(--text)] cursor-pointer sm:px-3.5"
+      >
+        <AppIcon name="search" class="h-4 w-4 shrink-0" />
+        <span class="hidden sm:inline">Search</span>
+        <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] md:inline-block">
+          Ctrl K
+        </kbd>
+      </button>
+
+      <ThemeToggle />
+
+      <button
+        type="button"
+        data-mobile-nav-open
+        aria-label="Open navigation menu"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-brand-400 cursor-pointer lg:hidden"
+      >
+        <AppIcon name="menu" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,71 @@
+---
+import Badge from '@components/ui/Badge.astro';
+import AppIcon from '@components/ui/AppIcon.astro';
+import { getCategory, getPillar } from '@data/taxonomy';
+import { buildHeroImageSet } from '@lib/images';
+import { formatShortDate, getEffectiveDate, getPostCountSummary, type PostEntry } from '@lib/posts';
+import { postUrl } from '@lib/urls';
+
+export interface Props {
+  post: PostEntry;
+  eager?: boolean;
+  class?: string;
+}
+
+const { post, eager = false, class: className = '' } = Astro.props;
+const pillar = getPillar(post.data.pillar);
+const category = getCategory(post.data.pillar, post.data.category);
+const img = await buildHeroImageSet(post.data.hero.src);
+const summary = getPostCountSummary(post);
+const updated = formatShortDate(getEffectiveDate(post));
+---
+
+<article class={`group relative flex flex-col overflow-hidden rounded-[20px] card-elevated ${className}`}>
+  <a
+    href={postUrl(post.data.slug)}
+    class="flex h-full flex-col focus-visible:outline-offset-[-2px]"
+  >
+    <div class="relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface-2)]">
+      <img
+        src={img.src480}
+        srcset={img.srcset}
+        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 23vw"
+        width={img.width}
+        height={img.height}
+        alt={post.data.hero.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+      />
+      <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+        <Badge variant="overlay" class="text-[11px]">
+          <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+          <span>AI-generated</span>
+        </Badge>
+        {post.data.trending && (
+          <Badge variant="sunrise" class="text-[11px]">
+            <AppIcon name="flame" class="h-3 w-3" />
+            <span>Trending</span>
+          </Badge>
+        )}
+      </div>
+    </div>
+
+    <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+      <div>
+        <div class="mb-2 flex items-center gap-2 text-xs font-medium text-[var(--link)]">
+          <span>{category?.shortName ?? pillar?.shortName ?? post.data.category}</span>
+        </div>
+        <h3 class="font-display text-[1.08rem] leading-snug font-semibold text-[var(--text)] line-clamp-2 group-hover:text-[var(--link)]">
+          {post.data.title}
+        </h3>
+      </div>
+
+      <div class="mt-3 flex items-center gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-muted)]">
+        <span class="font-medium text-[var(--text)]">{summary}</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated {updated}</span>
+      </div>
+    </div>
+  </a>
+</article>

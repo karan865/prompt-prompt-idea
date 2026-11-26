@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/seo/Breadcrumbs.astro';
+import AppIcon from '@components/ui/AppIcon.astro';
+import Chip from '@components/ui/Chip.astro';
+import { OCCASIONS } from '@data/taxonomy';
+import { formatHubTitle } from '@lib/seo';
+import { occasionUrl } from '@lib/urls';
+---
+
+<BaseLayout
+  seo={{
+    title: formatHubTitle('Search'),
+    description: 'Search AI photo prompts, festive wishes images, photo pose ideas, and photography guides.',
+    canonicalPath: '/search/',
+    noindex: true,
+  }}
+>
+  <div class="mx-auto max-w-[920px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Search', url: '/search/' }]} />
+
+    <h1 class="text-[var(--text)]">Search Photo Prompt Ideas</h1>
+    <p class="mt-2 text-base text-[var(--text-muted)]">
+      Find copy-paste Gemini &amp; ChatGPT prompts, downloadable wishes, and photo guides.
+    </p>
+
+    <div class="mt-6">
+      <div class="flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-3 shadow-[var(--shadow-card)] focus-within:border-brand-500">
+        <AppIcon name="search" class="h-5 w-5 shrink-0 text-[var(--link)]" />
+        <label for="page-search-input" class="sr-only">Search</label>
+        <input
+          id="page-search-input"
+          type="search"
+          placeholder="Search couple prompts, good morning Hindi, passport photo..."
+          class="w-full bg-transparent text-base text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none"
+          autofocus
+        />
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-[var(--text-muted)]">Popular occasions:</span>
+        {OCCASIONS.slice(0, 5).map((occ) => (
+          <Chip href={occasionUrl(occ.slug)} icon={occ.icon}>{occ.shortName}</Chip>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <p id="page-search-status" class="mb-4 text-sm font-medium text-[var(--text-muted)]">
+        Start typing to search across all published collections.
+      </p>
+      <div id="page-search-results" class="space-y-3"></div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const statusEl = document.getElementById('page-search-status') as HTMLElement | null;
+  const resultsEl = document.getElementById('page-search-results') as HTMLElement | null;
+
+  interface PfResult {
+    url: string;
+    meta?: { title?: string };
+    excerpt?: string;
+  }
+  interface PfApi {
+    init?: () => Promise<void>;
+    search: (q: string) => Promise<{ results: Array<{ data: () => Promise<PfResult> }> }>;
+  }
+
+  let pf: PfApi | null = null;
+  let tried = false;
+
+  async function loadPagefind(): Promise<PfApi | null> {
+    if (pf) return pf;
+    if (tried) return null;
+    tried = true;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      const mod = (await import(/* @vite-ignore */ pfPath)) as PfApi;
+      if (mod.init) await mod.init();
+      pf = mod;
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  function escapeHtml(s: string): string {
+    return s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  async function doSearch(q: string) {
+    if (!statusEl || !resultsEl) return;
+    const trimmed = q.trim();
+    if (!trimmed) {
+      statusEl.textContent = 'Start typing to search across all published collections.';
+      resultsEl.innerHTML = '';
+      return;
+    }
+    const api = await loadPagefind();
+    if (!api) {
+      statusEl.textContent = 'Search index is built during production builds (npm run build).';
+      resultsEl.innerHTML = '';
+      return;
+    }
+    statusEl.textContent = 'Searching...';
+    const res = await api.search(trimmed);
+    const items = await Promise.all(res.results.slice(0, 15).map((r) => r.data()));
+    if (!items.length) {
+      statusEl.textContent = `No results found for "${trimmed}".`;
+      resultsEl.innerHTML = '';
+      return;
+    }
+    statusEl.textContent = `${res.results.length} matching page${res.results.length === 1 ? '' : 's'}`;
+    resultsEl.innerHTML = items
+      .map(
+        (item) => `
+        <a href="${escapeHtml(item.url)}" class="block rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-brand-400">
+          <h2 class="font-display text-lg font-semibold text-[var(--text)]">${escapeHtml(item.meta?.title || item.url)}</h2>
+          ${item.excerpt ? `<p class="mt-1 text-sm text-[var(--text-muted)]">${item.excerpt}</p>` : ''}
+        </a>
+      `,
+      )
+      .join('');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (input && initialQ) {
+    input.value = initialQ;
+    void doSearch(initialQ);
+  }
+
+  let timer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const val = input.value;
+      const url = new URL(window.location.href);
+      if (val.trim()) url.searchParams.set('q', val.trim());
+      else url.searchParams.delete('q');
+      window.history.replaceState({}, '', url);
+      void doSearch(val);
+    }, 180);
+  });
+</script>

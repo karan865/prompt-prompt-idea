@@ -1,0 +1,36 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import type { OccasionMeta } from '@data/taxonomy';
+import { occasionUrl } from '@lib/urls';
+
+export interface Props {
+  occasion: OccasionMeta;
+  count: number;
+}
+
+const { occasion, count } = Astro.props;
+
+const accents = {
+  brand: 'bg-brand-50 text-brand-600 dark:bg-brand-900/50 dark:text-brand-300',
+  accent: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300',
+  rose: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300',
+  emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300',
+};
+---
+
+<a
+  href={occasionUrl(occasion.slug)}
+  class="group flex items-center gap-3.5 rounded-[18px] p-4 card-elevated"
+>
+  <span class={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${accents[occasion.accent]}`}>
+    <AppIcon name={occasion.icon} class="h-5 w-5" />
+  </span>
+  <div class="min-w-0 flex-1">
+    <h3 class="font-display text-base font-semibold text-[var(--text)] group-hover:text-[var(--link)]">
+      {occasion.name}
+    </h3>
+    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+      {count > 0 ? `${count} ${count === 1 ? 'guide' : 'guides'}` : 'Explore hub'}
+    </p>
+  </div>
+</a>

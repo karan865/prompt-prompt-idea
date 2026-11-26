@@ -1,0 +1,119 @@
+---
+import HubLayout from '@layouts/HubLayout.astro';
+import Chip from '@components/ui/Chip.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import PostGrid from '@components/discovery/PostGrid.astro';
+import OccasionCard from '@components/discovery/OccasionCard.astro';
+
+import {
+  PILLARS,
+  getCategoriesForPillar,
+  getOccasion,
+  type PillarMeta,
+} from '@data/taxonomy';
+import { computeHubCounts, getPublishedPosts, isThinHub } from '@lib/posts';
+import { formatHubTitle } from '@lib/seo';
+import {
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+  buildOrganizationSchema,
+} from '@lib/schema';
+import { categoryUrl, pillarUrl } from '@lib/urls';
+
+export async function getStaticPaths() {
+  return PILLARS.map((pillar) => ({
+    params: { pillar: pillar.slug },
+    props: { pillar },
+  }));
+}
+
+interface Props {
+  pillar: PillarMeta;
+}
+
+const { pillar } = Astro.props;
+const allPosts = await getPublishedPosts();
+const counts = computeHubCounts(allPosts);
+const posts = allPosts.filter((p) => p.data.pillar === pillar.slug);
+const categories = getCategoriesForPillar(pillar.slug).filter(
+  (c) => (counts.categories.get(`${pillar.slug}/${c.slug}`) ?? 0) > 0,
+);
+
+const relatedOccasionSlugs = Array.from(
+  new Set(posts.flatMap((p) => p.data.occasions)),
+);
+const popularOccasions = relatedOccasionSlugs
+  .map((slug) => getOccasion(slug))
+  .filter((o): o is NonNullable<typeof o> => Boolean(o));
+
+const canonicalPath = pillarUrl(pillar.slug);
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: pillar.name, url: canonicalPath },
+];
+
+const schemas = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildCollectionPageSchema({
+    name: pillar.name,
+    description: pillar.description,
+    url: canonicalPath,
+    posts: posts.map((p) => ({ title: p.data.title, slug: p.data.slug })),
+  }),
+];
+---
+
+<HubLayout
+  seo={{
+    title: formatHubTitle(pillar.name),
+    description: pillar.description,
+    canonicalPath,
+    noindex: isThinHub(posts.length),
+  }}
+  schemas={schemas}
+  breadcrumbs={breadcrumbs}
+  title={pillar.name}
+  description={pillar.description}
+  eyebrow="Content Pillar"
+  icon={pillar.icon}
+  accent={pillar.accent}
+  postCount={posts.length}
+>
+  {categories.length > 0 && (
+    <div slot="header-extra" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+      {categories.map((cat) => (
+        <Chip href={categoryUrl(pillar.slug, cat.slug)} icon={cat.icon}>
+          {cat.shortName}
+        </Chip>
+      ))}
+    </div>
+  )}
+
+  {posts.length > 0 ? (
+    <PostGrid posts={posts} columns={3} eagerFirst={true} />
+  ) : (
+    <div class="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">
+        Collections coming soon
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-muted)]">
+        We are preparing curated guides for {pillar.name}. Meanwhile, browse our occasions or search the site.
+      </p>
+    </div>
+  )}
+
+  {popularOccasions.length > 0 && (
+    <section class="mt-14 border-t border-[var(--border)] pt-12">
+      <SectionHeading
+        eyebrow="By occasion"
+        title={`Popular Occasions in ${pillar.shortName}`}
+      />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {popularOccasions.map((occ) => (
+          <OccasionCard occasion={occ} count={counts.occasions.get(occ.slug) ?? 0} />
+        ))}
+      </div>
+    </section>
+  )}
+</HubLayout>

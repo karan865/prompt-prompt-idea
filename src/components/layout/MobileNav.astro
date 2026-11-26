@@ -1,0 +1,125 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import Logo from '@components/ui/Logo.astro';
+import { getPublishedPosts, computeHubCounts, getActivePillars, getActiveOccasions } from '@lib/posts';
+import { pillarUrl, occasionUrl, occasionsIndexUrl } from '@lib/urls';
+
+const posts = await getPublishedPosts();
+const counts = computeHubCounts(posts);
+const activePillars = getActivePillars(counts);
+const activeOccasions = getActiveOccasions(counts);
+---
+
+<dialog
+  id="mobile-nav-dialog"
+  aria-label="Mobile navigation"
+  class="m-0 ml-auto h-dvh max-h-dvh w-full max-w-sm border-l border-[var(--border)] bg-[var(--bg)] p-0 text-[var(--text)] backdrop:bg-black/50 backdrop:backdrop-blur-xs"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex h-16 items-center justify-between border-b border-[var(--border)] px-5">
+      <a href="/" class="inline-flex items-center" data-mobile-nav-link>
+        <Logo />
+      </a>
+      <button
+        type="button"
+        data-mobile-nav-close
+        aria-label="Close navigation menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
+      >
+        <AppIcon name="x" class="h-5 w-5" />
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-6 space-y-7">
+      {activePillars.length > 0 && (
+        <div>
+          <p class="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+            Explore
+          </p>
+          <ul class="space-y-1.5">
+            {activePillars.map((pillar) => (
+              <li>
+                <a
+                  href={pillarUrl(pillar.slug)}
+                  data-mobile-nav-link
+                  class="flex min-h-[48px] items-center justify-between rounded-[14px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-medium text-[var(--text)] hover:border-brand-400"
+                >
+                  <span class="inline-flex items-center gap-3">
+                    <AppIcon name={pillar.icon} class="h-5 w-5 text-[var(--link)]" />
+                    <span>{pillar.name}</span>
+                  </span>
+                  <span class="text-xs text-[var(--text-muted)]">{pillar.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        <div class="mb-2.5 flex items-center justify-between">
+          <p class="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+            Occasions
+          </p>
+          <a href={occasionsIndexUrl()} data-mobile-nav-link class="text-xs font-medium text-[var(--link)]">
+            View all
+          </a>
+        </div>
+        {activeOccasions.length > 0 ? (
+          <div class="grid grid-cols-2 gap-2">
+            {activeOccasions.map((occ) => (
+              <a
+                href={occasionUrl(occ.slug)}
+                data-mobile-nav-link
+                class="flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-medium text-[var(--text)] hover:border-brand-400"
+              >
+                <AppIcon name={occ.icon} class="h-4 w-4 shrink-0 text-[var(--link)]" />
+                <span class="truncate">{occ.shortName}</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a
+            href={occasionsIndexUrl()}
+            data-mobile-nav-link
+            class="flex min-h-[48px] items-center gap-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)]"
+          >
+            <AppIcon name="calendar-heart" class="h-4 w-4 text-[var(--link)]" />
+            <span>Browse all occasions</span>
+          </a>
+        )}
+      </div>
+
+      <div class="border-t border-[var(--border)] pt-5">
+        <p class="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+          About & Policies
+        </p>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <a href="/about/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">About</a>
+          <a href="/ai-disclosure/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">AI Disclosure</a>
+          <a href="/image-license/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">Image License</a>
+          <a href="/privacy-policy/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">Privacy Policy</a>
+          <a href="/terms/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">Terms</a>
+          <a href="/contact/" data-mobile-nav-link class="flex min-h-[44px] items-center text-[var(--text-muted)] hover:text-[var(--text)]">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    const dialog = document.getElementById('mobile-nav-dialog');
+    if (!dialog) return;
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t && t.closest && t.closest('[data-mobile-nav-open]')) {
+        if (!dialog.open) dialog.showModal();
+      } else if (t && t.closest && (t.closest('[data-mobile-nav-close]') || t.closest('[data-mobile-nav-link]'))) {
+        if (dialog.open) dialog.close();
+      } else if (t === dialog) {
+        dialog.close();
+      }
+    });
+  })();
+</script>

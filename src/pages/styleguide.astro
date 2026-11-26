@@ -1,0 +1,237 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/seo/Breadcrumbs.astro';
+import Button from '@components/ui/Button.astro';
+import Chip from '@components/ui/Chip.astro';
+import Badge from '@components/ui/Badge.astro';
+import Card from '@components/ui/Card.astro';
+import Callout from '@components/ui/Callout.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import CopyButton from '@components/content/CopyButton.astro';
+import PromptCard from '@components/content/PromptCard.astro';
+import ImageCard from '@components/content/ImageCard.astro';
+import HowToSteps from '@components/content/HowToSteps.astro';
+import KeyTakeaways from '@components/content/KeyTakeaways.astro';
+import Checklist from '@components/content/Checklist.astro';
+import ComparisonTable from '@components/content/ComparisonTable.astro';
+import PoseIdea from '@components/content/PoseIdea.astro';
+import FAQ from '@components/content/FAQ.astro';
+import TOC from '@components/content/TOC.astro';
+import AIDisclosure from '@components/content/AIDisclosure.astro';
+import LastUpdated from '@components/content/LastUpdated.astro';
+import AuthorBox from '@components/content/AuthorBox.astro';
+import ShareBar from '@components/content/ShareBar.astro';
+import Lightbox from '@components/content/Lightbox.astro';
+import PillarCard from '@components/discovery/PillarCard.astro';
+import CategoryCard from '@components/discovery/CategoryCard.astro';
+import OccasionCard from '@components/discovery/OccasionCard.astro';
+
+import sampleImg from '@assets/brand/styleguide-sample.jpg';
+import { getAuthor } from '@data/authors';
+import { CATEGORIES, OCCASIONS, PILLARS } from '@data/taxonomy';
+import { formatHubTitle } from '@lib/seo';
+
+const author = getAuthor('team');
+const tokens = [
+  { name: '--bg', hex: '#FBFAF8 / #0C0B12', swatch: 'bg-[var(--bg)] border border-[var(--border)]' },
+  { name: '--surface', hex: '#FFFFFF / #15131D', swatch: 'bg-[var(--surface)] border border-[var(--border)]' },
+  { name: '--surface-2', hex: '#F4F2EE / #1D1A28', swatch: 'bg-[var(--surface-2)] border border-[var(--border)]' },
+  { name: 'brand-500', hex: '#6E56F8', swatch: 'bg-brand-500' },
+  { name: 'brand-600', hex: '#5B3FE6', swatch: 'bg-brand-600' },
+  { name: 'accent-500', hex: '#F59E0B', swatch: 'bg-accent-500' },
+  { name: 'rose-500', hex: '#F43F5E', swatch: 'bg-rose-500' },
+  { name: 'Sunrise', hex: 'Iris → Orchid → Marigold', swatch: 'bg-sunrise' },
+];
+
+const demoHeadings = [
+  { depth: 2, slug: 'tokens', text: 'Color Tokens' },
+  { depth: 2, slug: 'typography', text: 'Typography Scale' },
+  { depth: 2, slug: 'cards', text: 'Discovery & Content Cards' },
+  { depth: 2, slug: 'editorial', text: 'Editorial & Guide Blocks' },
+];
+---
+
+<BaseLayout
+  seo={{
+    title: formatHubTitle('Design System & Styleguide'),
+    description: 'Internal component library and design system showcase for Photo Prompt Ideas.',
+    canonicalPath: '/styleguide/',
+    noindex: true,
+  }}
+  hasDevanagari={true}
+  hasCopy={true}
+  hasLightbox={true}
+  hasToc={true}
+  hasShare={true}
+>
+  <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8 space-y-14">
+    <header class="border-b border-[var(--border)] pb-8">
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Styleguide', url: '/styleguide/' }]} />
+      <Badge variant="sunrise" class="mb-3">Internal Styleguide</Badge>
+      <h1>Photo Prompt Ideas Design System</h1>
+      <p class="mt-3 max-w-2xl text-[var(--text-muted)]">
+        Every token, typography scale, and interactive component tested in light &amp; dark modes across 375px, 768px, and 1280px viewports.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-4">
+        <LastUpdated date={new Date('2026-11-27')} />
+        <AIDisclosure inline={true} />
+      </div>
+    </header>
+
+    <section id="tokens">
+      <SectionHeading title="Color Tokens" eyebrow="Palette" />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {tokens.map((t) => (
+          <Card padding="sm" elevated={false}>
+            <div class={`h-16 w-full rounded-[12px] ${t.swatch}`}></div>
+            <p class="mt-3 font-mono text-xs font-semibold text-[var(--text)]">{t.name}</p>
+            <p class="text-xs text-[var(--text-muted)]">{t.hex}</p>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <section id="typography">
+      <SectionHeading title="Typography Scale" eyebrow="Fonts" />
+      <Card elevated={false} class="space-y-4">
+        <h1>H1 Display — Bricolage Grotesque Variable</h1>
+        <h2>H2 Section Heading — Editorial &amp; Clean</h2>
+        <h3>H3 Card Title — Balanced Hierarchy</h3>
+        <p class="max-w-prose">
+          Body text in Inter Variable (17px, 1.65 line-height). Built for crisp readability on mobile screens in slow 4G conditions.
+        </p>
+        <p lang="hi" class="rounded-[12px] bg-[var(--surface-2)] p-4 text-base">
+          सुप्रभात! आपका आज का दिन शुभ, खुशियों से भरा और सफलता देने वाला हो।
+        </p>
+        <pre class="rounded-[12px] bg-[var(--surface-2)] p-4 font-mono text-[15px]">Cinematic 4:5 portrait prompt in JetBrains Mono Variable</pre>
+      </Card>
+    </section>
+
+    <section>
+      <SectionHeading title="Buttons, Chips, Badges & Callouts" eyebrow="UI Primitives" />
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <Button variant="primary">Primary Action</Button>
+          <Button variant="sunrise">Sunrise CTA</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <CopyButton text="Sample copied prompt from styleguide!" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <Chip icon="heart" active={true}>Active Chip</Chip>
+          <Chip icon="sparkles">Couple Prompts</Chip>
+          <Chip icon="sun">Good Morning</Chip>
+          <Badge variant="default">Default</Badge>
+          <Badge variant="brand">Brand</Badge>
+          <Badge variant="accent">Festive</Badge>
+          <Badge variant="rose">Popular</Badge>
+          <Badge variant="success">Verified</Badge>
+          <Badge variant="sunrise">Trending</Badge>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+          <Callout variant="info"><p>Info callout for helpful context.</p></Callout>
+          <Callout variant="tip"><p>Pro tip callout for lighting tweaks.</p></Callout>
+          <Callout variant="warning"><p>Warning callout for passport rules.</p></Callout>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards">
+      <SectionHeading title="Discovery & Content Cards" eyebrow="Gallery & Hubs" />
+      <div class="grid gap-5 md:grid-cols-3 mb-8">
+        <PillarCard pillar={PILLARS[0]} count={12} />
+        <CategoryCard category={CATEGORIES[0]} count={8} />
+        <OccasionCard occasion={OCCASIONS[1]} count={14} />
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <PromptCard
+          src={sampleImg}
+          alt="Sample couple portrait in warm golden hour light"
+          title="Golden Hour Couple Portrait"
+          prompt="Create a realistic 4:5 portrait of the uploaded couple walking along a quiet tree-lined street during golden hour, warm natural sunlight, shallow depth of field, 50mm lens aesthetic, crisp skin tones."
+          model="gemini"
+          tip="Upload a front-facing photo where both faces are clear."
+          slug="styleguide"
+          index={0}
+        />
+        <ImageCard
+          item={{
+            src: sampleImg,
+            alt: 'Sample Good Morning greeting card with sunrise theme',
+            title: 'Morning Blessings Card',
+            quote: 'सुप्रभात! हर नया सवेरा एक नई उम्मीद लेकर आता है।',
+            lang: 'hi',
+            downloadable: true,
+          }}
+          slug="styleguide-wish"
+          index={0}
+        />
+      </div>
+
+      <PoseIdea
+        number={1}
+        title="Over-the-Shoulder Golden Hour Walk"
+        image={sampleImg}
+        alt="Sample maternity and couple pose idea in golden sunlight"
+        tips={[
+          'Walk slowly toward natural backlight and glance back toward the lens.',
+          'Keep shoulders relaxed and place one hand gently near the waist or bouquet.',
+          'Shoot at 50mm–85mm focal length for flattering compression.',
+        ]}
+        prompt="Create a candid 4:5 golden hour walking portrait looking over the shoulder with soft backlit hair glow."
+      />
+    </section>
+
+    <section id="editorial">
+      <SectionHeading title="Editorial & Guide Blocks" eyebrow="Guides & FAQs" />
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <TOC headings={demoHeadings} variant="desktop" />
+        </div>
+        <div class="lg:col-span-8 space-y-6">
+          <KeyTakeaways
+            items={[
+              'Use a plain off-white or white wall with soft front lighting.',
+              'Keep head height between 50% and 69% of the 2x2 frame.',
+            ]}
+          />
+          <HowToSteps tool="gemini" />
+          <Checklist
+            title="Pre-shoot Checklist"
+            items={[
+              'Wipe phone camera lens before shooting',
+              'Turn off beauty filters for sharper AI reference photos',
+            ]}
+          />
+          <ComparisonTable
+            headers={['Spec', 'US Passport', 'India Passport']}
+            rows={[
+              ['Dimensions', '2 × 2 inches', '2 × 2 inches (51 × 51 mm)'],
+              ['Digital Size', '600 × 600 px min', 'Up to 1 MB JPEG'],
+              ['Background', 'Plain white / off-white', 'Plain white'],
+            ]}
+          />
+          <FAQ
+            items={[
+              {
+                q: 'Does this styleguide get indexed by Google?',
+                a: 'No. It carries noindex, follow and is excluded from sitemap-index.xml.',
+              },
+              {
+                q: 'Do copy and lightbox work with keyboard only?',
+                a: 'Yes. Tab to any button, press Enter or Space, and use Esc or arrow keys inside the Lightbox.',
+              },
+            ]}
+          />
+          <ShareBar title="Photo Prompt Ideas Styleguide" pathname="/styleguide/" />
+          <AuthorBox author={author} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Lightbox />
+</BaseLayout>

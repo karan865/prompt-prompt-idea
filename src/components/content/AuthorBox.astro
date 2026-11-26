@@ -1,0 +1,44 @@
+---
+import type { AuthorMeta } from '@data/authors';
+import { authorUrl } from '@lib/urls';
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface Props {
+  author: AuthorMeta;
+  class?: string;
+}
+
+const { author, class: className = '' } = Astro.props;
+---
+
+<aside
+  aria-label="About the author"
+  class={`my-10 flex flex-col gap-4 rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:p-6 ${className}`}
+>
+  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sunrise font-display text-lg font-bold text-white shadow-sm">
+    {author.initials}
+  </div>
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <a
+        href={authorUrl(author.id)}
+        class="font-display text-lg font-bold text-[var(--text)] hover:text-[var(--link)]"
+      >
+        {author.name}
+      </a>
+      <span class="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]">
+        {author.role}
+      </span>
+    </div>
+    <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+      {author.bio}
+    </p>
+    <a
+      href={authorUrl(author.id)}
+      class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] hover:underline"
+    >
+      <span>View all guides by {author.id === 'team' ? 'Editorial Team' : author.name}</span>
+      <AppIcon name="arrow-right" class="h-3.5 w-3.5" />
+    </a>
+  </div>
+</aside>

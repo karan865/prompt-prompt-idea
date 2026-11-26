@@ -1,0 +1,91 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/seo/Breadcrumbs.astro';
+import Chip from '@components/ui/Chip.astro';
+import PostGrid from '@components/discovery/PostGrid.astro';
+import { AUTHORS, type AuthorMeta } from '@data/authors';
+import { getPublishedPosts } from '@lib/posts';
+import { formatHubTitle } from '@lib/seo';
+import {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+  buildProfilePageSchema,
+} from '@lib/schema';
+import { authorUrl } from '@lib/urls';
+
+export async function getStaticPaths() {
+  return AUTHORS.map((author) => ({
+    params: { author: author.id },
+    props: { author },
+  }));
+}
+
+interface Props {
+  author: AuthorMeta;
+}
+
+const { author } = Astro.props;
+const allPosts = await getPublishedPosts();
+const posts = allPosts.filter((p) => p.data.author === author.id);
+
+const canonicalPath = authorUrl(author.id);
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: author.name, url: canonicalPath },
+];
+
+const schemas = [
+  buildOrganizationSchema(),
+  buildBreadcrumbSchema(breadcrumbs),
+  buildProfilePageSchema(author),
+];
+---
+
+<BaseLayout
+  seo={{
+    title: formatHubTitle(author.name),
+    description: author.bio,
+    canonicalPath,
+    noindex: posts.length === 0,
+  }}
+  schemas={schemas}
+>
+  <div class="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <section class="rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-sunrise font-display text-2xl font-bold text-white shadow-sm">
+          {author.initials}
+        </div>
+        <div>
+          <p class="text-xs font-semibold tracking-wider text-[var(--link)] uppercase">
+            {author.role}
+          </p>
+          <h1 class="mt-1 text-3xl font-bold text-[var(--text)] sm:text-4xl">
+            {author.name}
+          </h1>
+          <p class="mt-2.5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+            {author.bio}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {author.expertise.map((topic) => (
+              <Chip>{topic}</Chip>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="mb-6 font-display text-2xl font-bold text-[var(--text)]">
+        Published Guides &amp; Collections ({posts.length})
+      </h2>
+      {posts.length > 0 ? (
+        <PostGrid posts={posts} columns={3} eagerFirst={true} />
+      ) : (
+        <p class="text-sm text-[var(--text-muted)]">No published articles yet.</p>
+      )}
+    </section>
+  </div>
+</BaseLayout>

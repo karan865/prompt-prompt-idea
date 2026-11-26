@@ -1,0 +1,22 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import { formatFullDate } from '@lib/posts';
+
+export interface Props {
+  date: Date;
+  label?: string;
+  class?: string;
+}
+
+const { date, label = 'Updated', class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] ${className}`}>
+  <AppIcon name="calendar" class="h-4 w-4 shrink-0" />
+  <span>
+    {label}{' '}
+    <time datetime={date.toISOString()} class="font-medium text-[var(--text)]">
+      {formatFullDate(date)}
+    </time>
+  </span>
+</span>

@@ -1,0 +1,69 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface StepItem {
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+export interface Props {
+  tool?: 'gemini' | 'chatgpt' | 'both';
+  title?: string;
+  steps?: StepItem[];
+  class?: string;
+}
+
+const { tool = 'gemini', title, steps, class: className = '' } = Astro.props;
+
+const toolLabel =
+  tool === 'chatgpt' ? 'ChatGPT' : tool === 'both' ? 'Gemini or ChatGPT' : 'Google Gemini';
+
+const defaultSteps: StepItem[] = [
+  {
+    icon: 'upload',
+    title: 'Upload a clear photo',
+    description: `Open ${toolLabel} and upload a well-lit photo where faces are clearly visible without heavy filters.`,
+  },
+  {
+    icon: 'copy',
+    title: 'Copy & paste the prompt',
+    description: 'Tap the Copy prompt button below any style you like and paste it directly into the chat box.',
+  },
+  {
+    icon: 'sliders-horizontal',
+    title: 'Customize small details',
+    description: 'Adjust outfit colors, location, or aspect ratio (like 4:5 portrait) before hitting send.',
+  },
+  {
+    icon: 'download',
+    title: 'Generate & save HD',
+    description: 'Wait a few seconds for the render, regenerate if needed, and download your favorite result.',
+  },
+];
+
+const list = steps?.length ? steps : defaultSteps;
+const heading = title || `How to use these prompts in ${toolLabel}`;
+---
+
+<section class={`not-prose my-8 rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 ${className}`}>
+  <h2 class="font-display text-xl font-bold text-[var(--text)] sm:text-2xl">{heading}</h2>
+  <ol class="mt-5 grid gap-4 sm:grid-cols-2">
+    {list.map((step, idx) => (
+      <li class="flex items-start gap-3.5 rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)]/70 p-4">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 font-display text-sm font-bold text-white">
+          {idx + 1}
+        </span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 font-display text-base font-semibold text-[var(--text)]">
+            {step.icon && <AppIcon name={step.icon} class="h-4 w-4 text-[var(--link)]" />}
+            <span>{step.title}</span>
+          </div>
+          <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
+            {step.description}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

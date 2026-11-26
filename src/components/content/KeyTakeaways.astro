@@ -1,0 +1,31 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface Props {
+  title?: string;
+  items: string[];
+  class?: string;
+}
+
+const { title = 'Key Takeaways', items, class: className = '' } = Astro.props;
+---
+
+<aside
+  class={`not-prose my-6 rounded-[20px] border border-brand-200 bg-brand-50/60 p-5 sm:p-6 dark:border-brand-800/60 dark:bg-brand-900/20 ${className}`}
+  aria-label={title}
+>
+  <div class="flex items-center gap-2 font-display text-lg font-bold text-[var(--text)]">
+    <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-white">
+      <AppIcon name="zap" class="h-4 w-4" />
+    </span>
+    <h2>{title}</h2>
+  </div>
+  <ul class="mt-4 space-y-2.5">
+    {items.map((item) => (
+      <li class="flex items-start gap-2.5 text-[0.95rem] leading-relaxed text-[var(--text)]">
+        <AppIcon name="check-circle-2" class="mt-1 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-300" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</aside>

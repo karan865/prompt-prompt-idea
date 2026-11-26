@@ -1,0 +1,24 @@
+---
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import PostGrid from './PostGrid.astro';
+import type { PostEntry } from '@lib/posts';
+
+export interface Props {
+  posts: PostEntry[];
+  title?: string;
+}
+
+const { posts, title = 'You might also like' } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <section aria-labelledby="related-posts-heading" class="mt-14 border-t border-[var(--border)] pt-12">
+    <SectionHeading
+      id="related-posts-heading"
+      eyebrow="Keep exploring"
+      title={title}
+      subtitle="Hand-picked prompts, greeting galleries, and shoot guides from matching occasions."
+    />
+    <PostGrid posts={posts} columns={3} />
+  </section>
+)}

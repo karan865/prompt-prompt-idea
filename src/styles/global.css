@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #F3F1FF;
+  --color-brand-100: #E8E4FF;
+  --color-brand-200: #D2CBFF;
+  --color-brand-300: #B3A8FF;
+  --color-brand-400: #8F7CFF;
+  --color-brand-500: #6E56F8;
+  --color-brand-600: #5B3FE6;
+  --color-brand-700: #4B31C4;
+  --color-brand-800: #3D299E;
+  --color-brand-900: #2F2278;
+
+  --color-accent-400: #FFB547;
+  --color-accent-500: #F59E0B;
+  --color-accent-600: #D97706;
+
+  --color-rose-500: #F43F5E;
+  --color-success-600: #16A34A;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-link: var(--link);
+
+  --font-sans: "Inter Variable", "Inter Fallback", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-devanagari: "Noto Sans Devanagari", "Inter Variable", system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial Bold"), local("Segoe UI Semibold"), local("Arial");
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #FBFAF8;
+  --surface: #FFFFFF;
+  --surface-2: #F4F2EE;
+  --border: #E7E3DC;
+  --text: #17151F;
+  --text-muted: #5E5A6B;
+  --link: #4B31C4;
+  --gradient-sunrise: linear-gradient(135deg, #6E56F8 0%, #C845E8 50%, #FF8A3D 100%);
+  --shadow-card: 0 1px 2px rgb(23 21 31 / 0.06), 0 8px 24px -12px rgb(23 21 31 / 0.14);
+  --shadow-card-hover: 0 6px 14px rgb(23 21 31 / 0.08), 0 18px 36px -14px rgb(23 21 31 / 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0C0B12;
+  --surface: #15131D;
+  --surface-2: #1D1A28;
+  --border: #2A2638;
+  --text: #EEECF5;
+  --text-muted: #A6A1B8;
+  --link: #8F7CFF;
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 26px -14px rgb(0 0 0 / 0.7);
+  --shadow-card-hover: 0 0 0 1px rgb(143 124 255 / 0.25), 0 18px 36px -12px rgb(0 0 0 / 0.85);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--text);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 1.5rem + 3vw, 3.75rem);
+    line-height: 1.07;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.4rem);
+    line-height: 1.12;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.15rem + 0.6vw, 1.5rem);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #8F7CFF;
+    outline-offset: 2px;
+  }
+
+  :lang(hi), :lang(mr) {
+    font-family: var(--font-devanagari);
+    line-height: 1.75;
+  }
+}
+
+/* Signature Sunrise Utilities */
+.bg-sunrise {
+  background-image: var(--gradient-sunrise);
+}
+
+.text-sunrise {
+  background-image: var(--gradient-sunrise);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Subtle dot-grid backdrop for hero */
+.bg-hero-mesh {
+  background-image:
+    radial-gradient(60% 50% at 75% 15%, rgb(110 86 248 / 0.12) 0%, transparent 70%),
+    radial-gradient(45% 45% at 15% 20%, rgb(255 138 61 / 0.1) 0%, transparent 65%),
+    radial-gradient(40% 40% at 50% 80%, rgb(200 69 232 / 0.08) 0%, transparent 70%);
+}
+
+.dark .bg-hero-mesh {
+  background-image:
+    radial-gradient(60% 50% at 75% 15%, rgb(110 86 248 / 0.2) 0%, transparent 70%),
+    radial-gradient(45% 45% at 15% 20%, rgb(255 138 61 / 0.12) 0%, transparent 65%),
+    radial-gradient(40% 40% at 50% 80%, rgb(200 69 232 / 0.12) 0%, transparent 70%);
+}
+
+/* Scrollbar hiding for horizontal rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prose styling aligned with design tokens */
+.prose-editorial {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--text);
+  --tw-prose-lead: var(--text-muted);
+  --tw-prose-links: var(--link);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: var(--text-muted);
+  --tw-prose-bullets: var(--color-brand-500);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--color-brand-500);
+  --tw-prose-captions: var(--text-muted);
+  --tw-prose-code: var(--text);
+  --tw-prose-pre-bg: var(--surface-2);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+  max-width: 68ch;
+}
+
+.prose-editorial :where(h2, h3) {
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-editorial :where(a):not(.not-prose *) {
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Subtle floating animation for hero collage */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-gentle 7s ease-in-out 1.4s infinite;
+}
+
+/* Pure CSS scroll-linked hairline on sticky header where supported */
+@supports (animation-timeline: scroll()) {
+  @keyframes header-border-reveal {
+    from { border-bottom-color: transparent; }
+    to { border-bottom-color: var(--border); }
+  }
+  .header-scroll-border {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: transparent;
+    animation: header-border-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 40px;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .header-scroll-border {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card-elevated:hover {
+    transform: none;
+  }
+}

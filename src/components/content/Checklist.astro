@@ -1,0 +1,25 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface Props {
+  title?: string;
+  items: string[];
+  class?: string;
+}
+
+const { title = 'Quick Checklist', items, class: className = '' } = Astro.props;
+---
+
+<section class={`not-prose my-7 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 ${className}`}>
+  <h3 class="font-display text-lg font-bold text-[var(--text)]">{title}</h3>
+  <ul class="mt-4 space-y-3">
+    {items.map((item) => (
+      <li class="flex items-start gap-3 text-[0.95rem] leading-relaxed text-[var(--text)]">
+        <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <AppIcon name="check" class="h-3.5 w-3.5" />
+        </span>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,224 @@
+---
+import type { ImageMetadata } from 'astro';
+import Badge from '@components/ui/Badge.astro';
+import AppIcon from '@components/ui/AppIcon.astro';
+import CopyButton from './CopyButton.astro';
+import DownloadButton from './DownloadButton.astro';
+import { buildGalleryImageSet } from '@lib/images';
+import { getPublishedPosts } from '@lib/posts';
+
+export interface PromptGalleryItem {
+  src: ImageMetadata | string;
+  alt: string;
+  title?: string;
+  prompt?: string;
+  model?: 'gemini' | 'chatgpt' | 'other';
+  tip?: string;
+  downloadable?: boolean;
+  lang?: string;
+}
+
+export interface Props {
+  item?: PromptGalleryItem;
+  src?: ImageMetadata | string;
+  alt?: string;
+  title?: string;
+  prompt?: string;
+  model?: 'gemini' | 'chatgpt' | 'other';
+  tip?: string;
+  downloadable?: boolean;
+  slug?: string;
+  index?: number;
+  eager?: boolean;
+}
+
+const {
+  item,
+  src,
+  alt,
+  title,
+  prompt,
+  model,
+  tip,
+  downloadable,
+  slug,
+  index = 0,
+  eager = false,
+} = Astro.props;
+
+let resolvedItem: PromptGalleryItem | undefined = item;
+let resolvedSlug = slug;
+
+if (!resolvedItem || typeof resolvedItem.src === 'string' || (typeof src === 'string') || (!resolvedItem && !src)) {
+  const pathSlug = Astro.url.pathname.replace(/^\/|\/$/g, '');
+  const targetSlug = resolvedSlug || pathSlug;
+  if (targetSlug) {
+    const posts = await getPublishedPosts();
+    const match = posts.find((p) => p.data.slug === targetSlug);
+    if (match) {
+      resolvedSlug = match.data.slug;
+      const fromGallery = match.data.gallery[index];
+      if (fromGallery) {
+        resolvedItem = {
+          ...fromGallery,
+          ...(resolvedItem && typeof resolvedItem.src !== 'string' ? resolvedItem : {}),
+        };
+      }
+    }
+  }
+}
+
+const rawSrc = resolvedItem?.src ?? src;
+const imgSrc = rawSrc && typeof rawSrc !== 'string' ? rawSrc : undefined;
+const imgAlt = resolvedItem?.alt ?? alt ?? 'AI-generated portrait example';
+const cardTitle = resolvedItem?.title ?? title ?? `Prompt #${index + 1}`;
+const promptText = prompt ?? resolvedItem?.prompt ?? '';
+const cardModel = model ?? resolvedItem?.model ?? 'gemini';
+const cardTip = tip ?? resolvedItem?.tip;
+const canDownload = downloadable ?? resolvedItem?.downloadable ?? true;
+const finalSlug = resolvedSlug || 'prompt';
+
+if (!imgSrc) {
+  throw new Error(`PromptCard could not resolve ImageMetadata for slug "${finalSlug}" index ${index}.`);
+}
+
+const optimized = await buildGalleryImageSet(imgSrc);
+const filename = `${finalSlug}-${String(index + 1).padStart(2, '0')}.jpg`;
+const isLongPrompt = promptText.length > 260;
+const modelLabels: Record<string, string> = {
+  gemini: 'Gemini · ChatGPT',
+  chatgpt: 'ChatGPT · Gemini',
+  other: 'Gemini · ChatGPT',
+};
+---
+
+<article
+  id={`prompt-${index + 1}`}
+  class="not-prose flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
+>
+  <div class="relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface-2)]">
+    <button
+      type="button"
+      data-lightbox-trigger
+      data-lb-src={optimized.src960}
+      data-lb-alt={imgAlt}
+      data-lb-title={cardTitle}
+      data-lb-prompt={promptText}
+      data-lb-model={cardModel}
+      data-lb-download={canDownload ? optimized.downloadJpg : ''}
+      data-lb-filename={filename}
+      aria-label={`Preview ${cardTitle} in lightbox`}
+      class="group block h-full w-full text-left cursor-zoom-in"
+    >
+      <img
+        src={optimized.src480}
+        srcset={optimized.srcset}
+        sizes="(max-width: 767px) 94vw, 360px"
+        width={optimized.width}
+        height={optimized.height}
+        alt={imgAlt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <span class="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+        <AppIcon name="expand" class="h-4 w-4" />
+      </span>
+    </button>
+    <span class="pointer-events-none absolute top-3 left-3">
+      <Badge variant="overlay" class="text-[11px]">
+        <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+        <span>AI-generated</span>
+      </Badge>
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="font-display text-lg font-bold text-[var(--text)]">
+        <span class="mr-1.5 text-[var(--link)]">#{index + 1}</span>
+        {cardTitle}
+      </h3>
+      <span class="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+        Works with: {modelLabels[cardModel] ?? 'Gemini · ChatGPT'}
+      </span>
+    </div>
+
+    {promptText && (
+      <div class="mt-3 flex-1">
+        {isLongPrompt ? (
+          <details class="group/prompt rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+            <summary class="list-none cursor-pointer [&::-webkit-details-marker]:hidden">
+              <p class="line-clamp-5 group-open/prompt:line-clamp-none font-mono text-[14.5px] leading-[1.68] text-[var(--text)] select-all sm:text-[15px]">
+                {promptText}
+              </p>
+              <span class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] group-open/prompt:hidden">
+                <span>Show full prompt</span>
+                <AppIcon name="chevron-down" class="h-3.5 w-3.5" />
+              </span>
+              <span class="mt-2 hidden items-center gap-1 text-xs font-semibold text-[var(--link)] group-open/prompt:inline-flex">
+                <span>Show less</span>
+                <AppIcon name="chevron-up" class="h-3.5 w-3.5" />
+              </span>
+            </summary>
+          </details>
+        ) : (
+          <div class="rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+            <p class="font-mono text-[14.5px] leading-[1.68] text-[var(--text)] select-all sm:text-[15px]">
+              {promptText}
+            </p>
+          </div>
+        )}
+      </div>
+    )}
+
+    {cardTip && (
+      <p class="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[var(--text-muted)]">
+        <AppIcon name="lightbulb" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
+        <span><strong class="font-semibold text-[var(--text)]">Tip:</strong> {cardTip}</span>
+      </p>
+    )}
+
+    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+      {promptText && (
+        <CopyButton
+          text={promptText}
+          label="Copy prompt"
+          copiedLabel="Copied!"
+          class="flex-1"
+        />
+      )}
+      {canDownload && (
+        <DownloadButton
+          href={optimized.downloadJpg}
+          filename={filename}
+          label="Download"
+        />
+      )}
+    </div>
+
+    <div class="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--text-muted)]">
+      <span>Try directly in:</span>
+      <div class="flex items-center gap-3 font-medium">
+        <a
+          href="https://gemini.google.com/app"
+          target="_blank"
+          rel="nofollow noopener"
+          class="inline-flex items-center gap-1 text-[var(--link)] hover:underline"
+        >
+          <span>Open Gemini</span>
+          <AppIcon name="external-link" class="h-3 w-3" />
+        </a>
+        <a
+          href="https://chatgpt.com/"
+          target="_blank"
+          rel="nofollow noopener"
+          class="inline-flex items-center gap-1 text-[var(--link)] hover:underline"
+        >
+          <span>Open ChatGPT</span>
+          <AppIcon name="external-link" class="h-3 w-3" />
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

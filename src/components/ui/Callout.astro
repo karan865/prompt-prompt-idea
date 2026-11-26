@@ -1,0 +1,54 @@
+---
+import AppIcon from './AppIcon.astro';
+
+export interface Props {
+  variant?: 'info' | 'tip' | 'warning';
+  title?: string;
+  class?: string;
+}
+
+const { variant = 'info', title, class: className = '' } = Astro.props;
+
+const config = {
+  info: {
+    icon: 'info',
+    wrapper:
+      'border-brand-200 bg-brand-50/70 dark:border-brand-800/60 dark:bg-brand-900/20',
+    iconColor: 'text-brand-600 dark:text-brand-300',
+    defaultTitle: 'Good to know',
+  },
+  tip: {
+    icon: 'lightbulb',
+    wrapper:
+      'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/30',
+    iconColor: 'text-emerald-600 dark:text-emerald-300',
+    defaultTitle: 'Pro Tip',
+  },
+  warning: {
+    icon: 'alert-triangle',
+    wrapper:
+      'border-amber-200 bg-amber-50/80 dark:border-amber-800/60 dark:bg-amber-950/30',
+    iconColor: 'text-amber-600 dark:text-amber-300',
+    defaultTitle: 'Important Requirement',
+  },
+}[variant];
+---
+
+<aside
+  class={`not-prose my-6 rounded-[14px] border p-4 sm:p-5 ${config.wrapper} ${className}`}
+  role="note"
+>
+  <div class="flex items-start gap-3">
+    <span class={`mt-0.5 shrink-0 ${config.iconColor}`}>
+      <AppIcon name={config.icon} class="h-5 w-5" />
+    </span>
+    <div class="min-w-0 flex-1 text-[0.95rem] leading-relaxed text-[var(--text)]">
+      <p class="font-display font-semibold text-[var(--text)]">
+        {title || config.defaultTitle}
+      </p>
+      <div class="mt-1 text-[var(--text-muted)] [&>p]:m-0">
+        <slot />
+      </div>
+    </div>
+  </div>
+</aside>

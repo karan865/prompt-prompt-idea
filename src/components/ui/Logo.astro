@@ -1,0 +1,36 @@
+---
+export interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-2.5 select-none ${className}`}>
+  <svg
+    class="h-8 w-8 shrink-0 rounded-[9px] shadow-sm"
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="ppi-logo-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#6E56F8" />
+        <stop offset="52%" stop-color="#C845E8" />
+        <stop offset="100%" stop-color="#FF8A3D" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ppi-logo-grad)" />
+    <circle cx="32" cy="32" r="14" stroke="#FFFFFF" stroke-width="3.5" stroke-opacity="0.95" />
+    <path
+      d="M32 19L34.4 29.6L45 32L34.4 34.4L32 45L29.6 34.4L19 32L29.6 29.6L32 19Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+  {!compact && (
+    <span class="font-display text-lg font-bold tracking-tight text-[var(--text)] sm:text-[1.15rem]">
+      Photo Prompt <span class="text-sunrise">Ideas</span>
+    </span>
+  )}
+</span>

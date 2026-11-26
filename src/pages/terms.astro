@@ -1,0 +1,36 @@
+---
+import EditorialPageLayout from '@layouts/EditorialPageLayout.astro';
+import { SITE } from '@data/site';
+---
+<!-- Review before launch -->
+<EditorialPageLayout
+  title="Terms of Use"
+  description="Terms governing your access to Photo Prompt Ideas, prompt usage, downloadable greeting images, and site content."
+  canonicalPath="/terms/"
+  eyebrow="Legal"
+  updatedLabel="November 2026"
+>
+  <p>
+    By accessing <strong>{SITE.name}</strong>, you agree to these Terms of Use. If you do not agree with any part of these terms, please discontinue using the website.
+  </p>
+
+  <h2>Permitted use of prompts and guides</h2>
+  <p>
+    You are free to copy, modify, and use text prompts published on this site in AI image tools for personal and creative projects. Republishing full articles or scraping our entire prompt database for competing directories without permission is not allowed.
+  </p>
+
+  <h2>Downloadable images</h2>
+  <p>
+    Usage rights for downloadable greeting cards and sample images are governed by our <a href="/image-license/">Image License</a>.
+  </p>
+
+  <h2>Third-party AI tools</h2>
+  <p>
+    Links to external platforms such as Google Gemini and ChatGPT are provided for convenience. Each external service operates under its own terms of service, content policies, and age restrictions.
+  </p>
+
+  <h2>Changes to these terms</h2>
+  <p>
+    We may update these terms periodically. Continued use of the website after updates constitutes acceptance of the revised terms.
+  </p>
+</EditorialPageLayout>

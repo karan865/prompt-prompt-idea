@@ -1,0 +1,37 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import type { CategoryMeta } from '@data/taxonomy';
+import { categoryUrl } from '@lib/urls';
+
+export interface Props {
+  category: CategoryMeta;
+  count: number;
+}
+
+const { category, count } = Astro.props;
+
+const accents = {
+  brand: 'bg-brand-50 text-brand-600 dark:bg-brand-900/50 dark:text-brand-300',
+  accent: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300',
+  rose: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300',
+  emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300',
+};
+---
+
+<a
+  href={categoryUrl(category.pillar, category.slug)}
+  class="group flex items-center gap-4 rounded-[18px] p-4 card-elevated"
+>
+  <span class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${accents[category.accent]}`}>
+    <AppIcon name={category.icon} class="h-5 w-5" />
+  </span>
+  <div class="min-w-0 flex-1">
+    <h3 class="truncate font-display text-base font-semibold text-[var(--text)] group-hover:text-[var(--link)]">
+      {category.shortName}
+    </h3>
+    <p class="text-xs text-[var(--text-muted)]">
+      {count} {count === 1 ? 'collection' : 'collections'}
+    </p>
+  </div>
+  <AppIcon name="chevron-right" class="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--link)]" />
+</a>

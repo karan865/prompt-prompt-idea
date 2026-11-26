@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sunrise-mark" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6E56F8"/>
+      <stop offset="52%" stop-color="#C845E8"/>
+      <stop offset="100%" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#sunrise-mark)"/>
+  <circle cx="32" cy="32" r="14" stroke="#FFFFFF" stroke-width="3.5" stroke-opacity="0.95"/>
+  <path d="M32 19L34.4 29.6L45 32L34.4 34.4L32 45L29.6 34.4L19 32L29.6 29.6L32 19Z" fill="#FFFFFF"/>
+</svg>

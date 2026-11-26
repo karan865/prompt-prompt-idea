@@ -1,0 +1,17 @@
+{
+  "name": "Photo Prompt Ideas",
+  "short_name": "PhotoPrompts",
+  "description": "AI photo prompts, festive wishes images, creative photo ideas, and practical photography guides for every occasion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBFAF8",
+  "theme_color": "#6E56F8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
