@@ -32,7 +32,7 @@ const optimized = image ? await buildGalleryImageSet(image) : null;
           data-lb-prompt={prompt ?? ''}
           data-lb-download={optimized.downloadJpg}
           aria-label={`Preview ${title}`}
-          class="block h-full w-full cursor-zoom-in"
+          class="absolute inset-0 block h-full w-full cursor-zoom-in"
         >
           <img
             src={optimized.src480}
