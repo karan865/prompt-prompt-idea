@@ -9,6 +9,8 @@ import Callout from '@components/ui/Callout.astro';
 import SectionHeading from '@components/ui/SectionHeading.astro';
 import CopyButton from '@components/content/CopyButton.astro';
 import PromptCard from '@components/content/PromptCard.astro';
+import PromptGenerator from '@components/content/PromptGenerator.astro';
+import ChipNav from '@components/content/ChipNav.astro';
 import ImageCard from '@components/content/ImageCard.astro';
 import HowToSteps from '@components/content/HowToSteps.astro';
 import KeyTakeaways from '@components/content/KeyTakeaways.astro';
@@ -140,6 +142,15 @@ const demoHeadings = [
 
     <section id="cards">
       <SectionHeading title="Discovery & Content Cards" eyebrow="Gallery & Hubs" />
+      <ChipNav
+        items={[
+          { label: 'Tokens', href: '#tokens' },
+          { label: 'Typography', href: '#typography' },
+          { label: 'Cards', href: '#cards' },
+          { label: 'Generator', href: '#generator' },
+          { label: 'Editorial', href: '#editorial' },
+        ]}
+      />
       <div class="grid gap-5 md:grid-cols-3 mb-8">
         <PillarCard pillar={PILLARS[0]} count={12} />
         <CategoryCard category={CATEGORIES[0]} count={8} />
@@ -170,6 +181,8 @@ const demoHeadings = [
           index={0}
         />
       </div>
+
+      <PromptGenerator headingId="cards" />
 
       <PoseIdea
         number={1}

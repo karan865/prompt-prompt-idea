@@ -53,7 +53,11 @@ document.addEventListener('click', async (event) => {
   }
   if (!text && btn.dataset.copyTarget) {
     const el = document.getElementById(btn.dataset.copyTarget);
-    text = el?.textContent?.trim() ?? '';
+    const raw =
+      el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement
+        ? el.value
+        : el?.textContent;
+    text = raw?.trim() ?? '';
   }
   if (!text) return;
 

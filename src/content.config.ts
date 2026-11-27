@@ -8,6 +8,9 @@ const posts = defineCollection({
     z.object({
       title: z.string().min(20).max(70),
       seoTitle: z.string().max(60).optional(),
+      subhead: z.string().optional(),
+      aiNote: z.string().optional(),
+      faqTitle: z.string().optional(),
       description: z.string().min(120).max(160),
       slug: z.string().regex(/^[a-z0-9-]+$/),
       type: z.enum(['prompts', 'wishes', 'ideas', 'guide']),
@@ -30,6 +33,10 @@ const posts = defineCollection({
       gallery: z
         .array(
           z.object({
+            id: z.string().regex(/^[a-z0-9-]+$/).optional(),
+            section: z.string().optional(),
+            uploads: z.union([z.literal(1), z.literal(2)]).optional(),
+            aspect: z.enum(['4:5', '9:16', '1:1']).optional(),
             src: image(),
             alt: z.string().min(15),
             title: z.string().optional(),

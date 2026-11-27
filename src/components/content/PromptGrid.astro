@@ -6,12 +6,22 @@ import { getPublishedPosts } from '@lib/posts';
 export interface Props {
   items?: PromptGalleryItem[];
   slug?: string;
+  section?: string;
+  ads?: boolean;
   startIndex?: number;
   count?: number;
   class?: string;
 }
 
-const { items, slug, startIndex = 0, count, class: className = '' } = Astro.props;
+const {
+  items,
+  slug,
+  section,
+  ads = true,
+  startIndex = 0,
+  count,
+  class: className = '',
+} = Astro.props;
 
 let resolvedItems = items;
 let resolvedSlug = slug;
@@ -33,12 +43,21 @@ if (needsResolve) {
   }
 }
 
-const list = resolvedItems ?? [];
+const allItems = resolvedItems ?? [];
+const indexedItems = allItems
+  .map((item, idx) => ({ item, globalIndex: startIndex + idx }))
+  .filter((entry) => (!section ? true : entry.item.section === section));
+
 const finalSlug = resolvedSlug || 'prompt';
 
-const chunks: Array<{ items: PromptGalleryItem[]; offset: number }> = [];
-for (let i = 0; i < list.length; i += 6) {
-  chunks.push({ items: list.slice(i, i + 6), offset: startIndex + i });
+type IndexedChunk = Array<{ item: PromptGalleryItem; globalIndex: number }>;
+const chunks: IndexedChunk[] = [];
+if (ads) {
+  for (let i = 0; i < indexedItems.length; i += 6) {
+    chunks.push(indexedItems.slice(i, i + 6));
+  }
+} else if (indexedItems.length > 0) {
+  chunks.push(indexedItems);
 }
 ---
 
@@ -46,16 +65,16 @@ for (let i = 0; i < list.length; i += 6) {
   {chunks.map((chunk, chunkIdx) => (
     <>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {chunk.items.map((item, idx) => (
+        {chunk.map((entry) => (
           <PromptCard
-            item={item}
+            item={entry.item}
             slug={finalSlug}
-            index={chunk.offset + idx}
+            index={entry.globalIndex}
             eager={false}
           />
         ))}
       </div>
-      {chunkIdx < chunks.length - 1 && <AdSlot placement="in-article" />}
+      {ads && chunkIdx < chunks.length - 1 && <AdSlot placement="in-article" />}
     </>
   ))}
 </div>

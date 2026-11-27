@@ -4,6 +4,7 @@ import { PILLARS, CATEGORIES, OCCASIONS } from './taxonomy-slugs.mjs';
 
 const ROOT = process.cwd();
 const POSTS_DIR = path.join(ROOT, 'src/content/posts');
+const DIST_DIR = path.join(ROOT, 'dist');
 const INCLUDE_DRAFTS = process.env.INCLUDE_DRAFTS === 'true';
 
 const RESERVED = new Set([
@@ -27,6 +28,7 @@ const RESERVED = new Set([
 const PILLAR_SET = new Set(PILLARS);
 const CATEGORY_SET = new Set(CATEGORIES);
 const OCCASION_SET = new Set(OCCASIONS);
+const UNEXPANDED_TOKEN_RE = /\[LOCK2?\]|\[NEGT?\]|\{LOCK2?\}/;
 
 function parseYamlFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -86,12 +88,16 @@ function parseYamlFrontmatter(raw) {
     } else if (section === 'gallery') {
       if (/^\s+-\s/.test(line)) {
         if (currentGallery) fm.gallery.push(currentGallery);
-        currentGallery = { alt: '', title: '' };
+        currentGallery = { id: '', alt: '', title: '' };
         const inline = line.replace(/^\s+-\s+/, '').trim();
-        if (inline.startsWith('alt:')) {
+        if (inline.startsWith('id:')) {
+          currentGallery.id = unquote(inline.slice(3).trim());
+        } else if (inline.startsWith('alt:')) {
           currentGallery.alt = unquote(inline.slice(4).trim());
         }
       } else if (currentGallery) {
+        const idM = line.match(/^\s+id:\s*(.+)$/);
+        if (idM) currentGallery.id = unquote(idM[1].trim());
         const altM = line.match(/^\s+alt:\s*(.+)$/);
         if (altM) currentGallery.alt = unquote(altM[1].trim());
         const titleM = line.match(/^\s+title:\s*(.+)$/);
@@ -109,6 +115,16 @@ function unquote(s) {
     return s.slice(1, -1);
   }
   return s;
+}
+
+function walkHtml(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, out);
+    else if (entry.isFile() && entry.name.endsWith('.html')) out.push(full);
+  }
+  return out;
 }
 
 function run() {
@@ -135,6 +151,12 @@ function run() {
 
     totalPosts++;
     const raw = fs.readFileSync(filePath, 'utf8');
+
+    // Token guard in post source files
+    if (UNEXPANDED_TOKEN_RE.test(raw)) {
+      errors.push(`${dir.name}: Unexpanded token ([LOCK]/[NEG]/{LOCK}) found in ${path.basename(filePath)}`);
+    }
+
     const fm = parseYamlFrontmatter(raw);
     if (!fm) {
       errors.push(`${dir.name}: Missing or invalid YAML frontmatter`);
@@ -177,11 +199,12 @@ function run() {
       errors.push(`${dir.name}: Hero alt text missing or < 15 chars`);
     }
 
-    if (fm.gallery.length > 24) {
-      errors.push(`${dir.name}: Too many gallery images (${fm.gallery.length} > 24 max)`);
+    if (fm.gallery.length > 100) {
+      errors.push(`${dir.name}: Too many gallery images (${fm.gallery.length} > 100 max)`);
     }
 
     const alts = new Set();
+    const ids = new Set();
     fm.gallery.forEach((item, idx) => {
       if (!item.alt || item.alt.length < 15) {
         errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
@@ -189,7 +212,24 @@ function run() {
         errors.push(`${dir.name}: Duplicate alt text in gallery item #${idx + 1}`);
       }
       alts.add(item.alt);
+
+      if (fm.type === 'prompts' && item.id) {
+        if (ids.has(item.id)) {
+          errors.push(`${dir.name}: Duplicate gallery id "${item.id}"`);
+        }
+        ids.add(item.id);
+      }
     });
+
+    if (fm.type === 'prompts') {
+      const numMatch = fm.title.match(/\b(\d+)\+?\b/);
+      if (numMatch) {
+        const claimedCount = Number(numMatch[1]);
+        if (claimedCount > fm.gallery.length) {
+          warnings.push(`${dir.name}: Title claims "${numMatch[0]}" prompts, but gallery has only ${fm.gallery.length} items`);
+        }
+      }
+    }
 
     if (!fm.draft || INCLUDE_DRAFTS) {
       publishedPosts++;
@@ -197,7 +237,15 @@ function run() {
     }
   }
 
-  // Projected file count: ~3 files per gallery image + 2 per hero + ~120 base pages/assets
+  // Token guard on built dist/*.html if dist/ already exists (or post-build check)
+  const htmlFiles = walkHtml(DIST_DIR);
+  for (const htmlFile of htmlFiles) {
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    if (UNEXPANDED_TOKEN_RE.test(html)) {
+      errors.push(`${path.relative(ROOT, htmlFile)}: Unexpanded token ([LOCK]/[NEG]/{LOCK}) found in built HTML`);
+    }
+  }
+
   const projectedFiles = 120 + publishedPosts * 3 + totalImages * 3;
   if (projectedFiles > 15000) {
     warnings.push(`Projected dist/ file count (${projectedFiles}) exceeds 15,000 warning threshold (Cloudflare limit: 20,000). Plan R2 migration.`);

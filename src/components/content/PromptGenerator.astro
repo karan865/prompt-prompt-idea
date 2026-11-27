@@ -1,0 +1,268 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import CopyButton from './CopyButton.astro';
+import { LOCK, LOCK2, NEG } from '@data/prompt-snippets';
+
+export interface Props {
+  headingId?: string;
+  class?: string;
+}
+
+const { headingId = 'free-couple-prompt-generator', class: className = '' } = Astro.props;
+
+const photosOptions = [
+  { value: '1', label: 'One photo of both of us' },
+  { value: '2', label: 'Two separate photos' },
+];
+
+const styleOptions = [
+  { value: 'romantic', label: 'Romantic' },
+  { value: 'traditional Indian', label: 'Traditional Indian' },
+  { value: 'cinematic', label: 'Cinematic' },
+  { value: 'realistic candid', label: 'Realistic candid' },
+  { value: 'retro 90s Bollywood', label: 'Retro 90s Bollywood' },
+  { value: 'black and white classic', label: 'Black & white classic' },
+  { value: '3D cartoon', label: '3D cartoon' },
+  { value: 'watercolour illustration', label: 'Watercolour illustration' },
+];
+
+const outfitsOptions = [
+  { value: 'their current outfits', label: 'Keep our current outfits' },
+  { value: 'a red saree and cream kurta', label: 'Red saree and cream kurta' },
+  { value: 'a pastel lehenga and sherwani', label: 'Pastel lehenga and sherwani' },
+  { value: 'matching black outfits', label: 'Matching black outfits' },
+  { value: 'casual denim and white tees', label: 'Casual denim and white tees' },
+  { value: 'cozy winter sweaters', label: 'Cozy winter sweaters' },
+  { value: 'traditional wedding outfits', label: 'Wedding outfits' },
+];
+
+const placeOptions = [
+  { value: 'a beach at sunset', label: 'Beach at sunset' },
+  { value: 'a mountain viewpoint', label: 'Mountain viewpoint' },
+  { value: 'a cozy café', label: 'Cozy café' },
+  { value: 'a royal haveli courtyard', label: 'Royal haveli courtyard' },
+  { value: 'a city street at night', label: 'City street at night' },
+  { value: 'a flower garden', label: 'Flower garden' },
+  { value: 'a plain studio backdrop', label: 'Plain studio backdrop' },
+  { value: 'a rooftop with fairy lights', label: 'Rooftop with fairy lights' },
+];
+
+const poseOptions = [
+  { value: 'holding hands and walking', label: 'Holding hands and walking' },
+  { value: 'sharing a back hug', label: 'Back hug' },
+  { value: 'touching foreheads and smiling', label: 'Forehead touch' },
+  { value: 'sitting close and laughing', label: 'Sitting close and laughing' },
+  { value: "looking into each other's eyes", label: "Looking into each other's eyes" },
+  { value: 'dancing together', label: 'Dancing' },
+];
+
+const lightOptions = [
+  { value: 'golden hour', label: 'Golden hour' },
+  { value: 'soft daylight', label: 'Soft daylight' },
+  { value: 'warm candlelight', label: 'Candlelight' },
+  { value: 'neon night', label: 'Neon night' },
+  { value: 'studio softbox', label: 'Studio softbox' },
+];
+
+const sizeOptions = [
+  { value: '4:5', label: '4:5 Instagram post' },
+  { value: '9:16', label: '9:16 Story / wallpaper' },
+  { value: '1:1', label: '1:1 square' },
+  { value: '16:9', label: '16:9 wide' },
+];
+
+const defaultPrompt = `${LOCK} Create a ${styleOptions[0].value} photo of the couple ${poseOptions[0].value}, wearing ${outfitsOptions[0].value}, at ${placeOptions[0].value}, with ${lightOptions[0].value} lighting. Realistic skin texture, natural expressions, 50mm lens, shallow depth of field. Aspect ratio ${sizeOptions[0].value}. ${NEG}`;
+---
+
+<section
+  id="generator"
+  aria-labelledby={headingId}
+  class={`not-prose my-8 rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-card)] sm:p-7 ${className}`}
+>
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-sunrise text-white shadow-xs">
+        <AppIcon name="wand-sparkles" class="h-5 w-5" />
+      </span>
+      <div>
+        <p class="font-display text-base font-bold text-[var(--text)]">Couple Prompt Builder</p>
+        <p class="text-xs text-[var(--text-muted)]">Face-lock and negative rules added automatically</p>
+      </div>
+    </div>
+    <span class="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
+      Gemini &amp; ChatGPT ready
+    </span>
+  </div>
+
+  <form
+    id="couple-prompt-generator-form"
+    data-lock={LOCK}
+    data-lock2={LOCK2}
+    data-neg={NEG}
+    class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+  >
+    <div>
+      <label for="gen-photos" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Photos
+      </label>
+      <select
+        id="gen-photos"
+        name="photos"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {photosOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="gen-style" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Style
+      </label>
+      <select
+        id="gen-style"
+        name="style"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {styleOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="gen-outfits" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Outfits
+      </label>
+      <select
+        id="gen-outfits"
+        name="outfits"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {outfitsOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="gen-place" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Place
+      </label>
+      <select
+        id="gen-place"
+        name="place"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {placeOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="gen-pose" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Pose
+      </label>
+      <select
+        id="gen-pose"
+        name="pose"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {poseOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div>
+      <label for="gen-light" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Light
+      </label>
+      <select
+        id="gen-light"
+        name="light"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)]"
+      >
+        {lightOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+
+    <div class="sm:col-span-2 lg:col-span-3">
+      <label for="gen-size" class="mb-1.5 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase">
+        Size
+      </label>
+      <select
+        id="gen-size"
+        name="size"
+        class="min-h-[44px] w-full rounded-[14px] border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--text)] sm:max-w-xs"
+      >
+        {sizeOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </div>
+  </form>
+
+  <div class="mt-6">
+    <label for="generator-output" class="mb-2 block text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+      Your Ready-to-Paste Prompt
+    </label>
+    <textarea
+      id="generator-output"
+      readonly
+      rows="6"
+      class="w-full rounded-[16px] border border-[var(--border)] bg-[var(--surface-2)] p-4 font-mono text-[14px] leading-relaxed text-[var(--text)] sm:text-[14.5px]"
+    >{defaultPrompt}</textarea>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <CopyButton
+        targetId="generator-output"
+        label="Copy generated prompt"
+        copiedLabel="Copied!"
+        toastMessage="Copied! Generated prompt copied to clipboard"
+        ariaLabel="Copy generated prompt"
+      />
+      <div class="flex items-center gap-4 text-xs font-medium">
+        <a
+          href="https://gemini.google.com/app"
+          target="_blank"
+          rel="nofollow noopener"
+          class="inline-flex items-center gap-1 text-[var(--link)] hover:underline"
+        >
+          <span>Open Gemini</span>
+          <AppIcon name="external-link" class="h-3 w-3" />
+        </a>
+        <a
+          href="https://chatgpt.com/"
+          target="_blank"
+          rel="nofollow noopener"
+          class="inline-flex items-center gap-1 text-[var(--link)] hover:underline"
+        >
+          <span>Open ChatGPT</span>
+          <AppIcon name="external-link" class="h-3 w-3" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('couple-prompt-generator-form');
+    const output = document.getElementById('generator-output');
+    if (!form || !output) return;
+    const lock = form.dataset.lock || '';
+    const lock2 = form.dataset.lock2 || '';
+    const neg = form.dataset.neg || '';
+
+    const rebuild = () => {
+      const photos = form.querySelector('#gen-photos')?.value || '1';
+      const style = form.querySelector('#gen-style')?.value || 'romantic';
+      const outfits = form.querySelector('#gen-outfits')?.value || 'their current outfits';
+      const place = form.querySelector('#gen-place')?.value || 'a beach at sunset';
+      const pose = form.querySelector('#gen-pose')?.value || 'holding hands and walking';
+      const light = form.querySelector('#gen-light')?.value || 'golden hour';
+      const size = form.querySelector('#gen-size')?.value || '4:5';
+
+      const prefix = photos === '2' ? lock2 : lock;
+      const isIllustrated = style === '3D cartoon' || style === 'watercolour illustration';
+      const qualityLine = isIllustrated
+        ? 'Keep both faces clearly recognisable in this style.'
+        : 'Realistic skin texture, natural expressions, 50mm lens, shallow depth of field.';
+
+      output.value = `${prefix} Create a ${style} photo of the couple ${pose}, wearing ${outfits}, at ${place}, with ${light} lighting. ${qualityLine} Aspect ratio ${size}. ${neg}`;
+    };
+
+    form.addEventListener('change', rebuild);
+  })();
+</script>

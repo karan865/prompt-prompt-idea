@@ -8,6 +8,7 @@ export interface Props {
   label?: string;
   copiedLabel?: string;
   toastMessage?: string;
+  ariaLabel?: string;
   variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'sm' | 'md';
   class?: string;
@@ -19,7 +20,8 @@ const {
   copyUrl = false,
   label = 'Copy prompt',
   copiedLabel = 'Copied!',
-  toastMessage = 'Prompt copied to clipboard',
+  toastMessage = 'Copied! Prompt copied to clipboard',
+  ariaLabel,
   variant = 'primary',
   size = 'md',
   class: className = '',
@@ -51,6 +53,7 @@ const variants = {
   data-copied-label={copiedLabel}
   data-toast-message={toastMessage}
   data-copied="false"
+  aria-label={ariaLabel}
   class={`group ${base} ${sizes[size]} ${variants[variant]} ${className}`}
 >
   <span class="group-data-[copied=true]:hidden inline-flex items-center">

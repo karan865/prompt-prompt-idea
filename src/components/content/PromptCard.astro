@@ -8,6 +8,10 @@ import { buildGalleryImageSet } from '@lib/images';
 import { getPublishedPosts } from '@lib/posts';
 
 export interface PromptGalleryItem {
+  id?: string;
+  section?: string;
+  uploads?: 1 | 2;
+  aspect?: '4:5' | '9:16' | '1:1';
   src: ImageMetadata | string;
   alt: string;
   title?: string;
@@ -20,6 +24,9 @@ export interface PromptGalleryItem {
 
 export interface Props {
   item?: PromptGalleryItem;
+  id?: string;
+  uploads?: 1 | 2;
+  aspect?: '4:5' | '9:16' | '1:1';
   src?: ImageMetadata | string;
   alt?: string;
   title?: string;
@@ -34,6 +41,9 @@ export interface Props {
 
 const {
   item,
+  id,
+  uploads,
+  aspect,
   src,
   alt,
   title,
@@ -49,7 +59,7 @@ const {
 let resolvedItem: PromptGalleryItem | undefined = item;
 let resolvedSlug = slug;
 
-if (!resolvedItem || typeof resolvedItem.src === 'string' || (typeof src === 'string') || (!resolvedItem && !src)) {
+if (!resolvedItem || typeof resolvedItem.src === 'string' || typeof src === 'string' || (!resolvedItem && !src)) {
   const pathSlug = Astro.url.pathname.replace(/^\/|\/$/g, '');
   const targetSlug = resolvedSlug || pathSlug;
   if (targetSlug) {
@@ -71,10 +81,13 @@ if (!resolvedItem || typeof resolvedItem.src === 'string' || (typeof src === 'st
 const rawSrc = resolvedItem?.src ?? src;
 const imgSrc = rawSrc && typeof rawSrc !== 'string' ? rawSrc : undefined;
 const imgAlt = resolvedItem?.alt ?? alt ?? 'AI-generated portrait example';
+const cardId = id ?? resolvedItem?.id ?? `prompt-${index + 1}`;
 const cardTitle = resolvedItem?.title ?? title ?? `Prompt #${index + 1}`;
 const promptText = prompt ?? resolvedItem?.prompt ?? '';
 const cardModel = model ?? resolvedItem?.model ?? 'gemini';
 const cardTip = tip ?? resolvedItem?.tip;
+const cardUploads = uploads ?? resolvedItem?.uploads;
+const cardAspect = aspect ?? resolvedItem?.aspect ?? '4:5';
 const canDownload = downloadable ?? resolvedItem?.downloadable ?? true;
 const finalSlug = resolvedSlug || 'prompt';
 
@@ -83,20 +96,28 @@ if (!imgSrc) {
 }
 
 const optimized = await buildGalleryImageSet(imgSrc);
-const filename = `${finalSlug}-${String(index + 1).padStart(2, '0')}.jpg`;
+const filename = `${finalSlug}-${cardId}.jpg`;
 const isLongPrompt = promptText.length > 260;
-const modelLabels: Record<string, string> = {
-  gemini: 'Gemini · ChatGPT',
-  chatgpt: 'ChatGPT · Gemini',
-  other: 'Gemini · ChatGPT',
+
+const bestModelLabel: Record<string, string> = {
+  gemini: 'Best in Gemini',
+  chatgpt: 'Best in ChatGPT',
+  other: 'Gemini & ChatGPT',
 };
+
+const aspectBoxClass =
+  cardAspect === '9:16'
+    ? 'aspect-[9/16] max-h-[540px]'
+    : cardAspect === '1:1'
+      ? 'aspect-square'
+      : 'aspect-[4/5]';
 ---
 
 <article
-  id={`prompt-${index + 1}`}
-  class="not-prose flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
+  id={cardId}
+  class="not-prose flex scroll-mt-24 flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
 >
-  <div class="relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface-2)]">
+  <div class={`relative ${aspectBoxClass} w-full overflow-hidden bg-[var(--surface-2)]`}>
     <button
       type="button"
       data-lightbox-trigger
@@ -134,14 +155,26 @@ const modelLabels: Record<string, string> = {
   </div>
 
   <div class="flex flex-1 flex-col p-4 sm:p-5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="font-display text-lg font-bold text-[var(--text)]">
-        <span class="mr-1.5 text-[var(--link)]">#{index + 1}</span>
-        {cardTitle}
-      </h3>
-      <span class="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-        Works with: {modelLabels[cardModel] ?? 'Gemini · ChatGPT'}
-      </span>
+    <h3 class="font-display text-lg font-bold text-[var(--text)]">
+      <span class="mr-1.5 text-[var(--link)]">#{index + 1}</span>
+      {cardTitle}
+    </h3>
+
+    <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+      {cardUploads && (
+        <Badge variant="default" class="text-[11px]">
+          <AppIcon name="camera" class="h-3 w-3" />
+          <span>{cardUploads} {cardUploads === 1 ? 'photo' : 'photos'}</span>
+        </Badge>
+      )}
+      {cardAspect && (
+        <Badge variant="default" class="text-[11px]">
+          <span>{cardAspect}</span>
+        </Badge>
+      )}
+      <Badge variant={cardModel === 'chatgpt' ? 'success' : 'brand'} class="text-[11px]">
+        <span>{bestModelLabel[cardModel] ?? 'Best in Gemini'}</span>
+      </Badge>
     </div>
 
     {promptText && (
@@ -185,6 +218,8 @@ const modelLabels: Record<string, string> = {
           text={promptText}
           label="Copy prompt"
           copiedLabel="Copied!"
+          toastMessage={`Copied ${cardTitle} prompt`}
+          ariaLabel={`Copy prompt for ${cardTitle}`}
           class="flex-1"
         />
       )}
@@ -198,7 +233,7 @@ const modelLabels: Record<string, string> = {
     </div>
 
     <div class="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--text-muted)]">
-      <span>Try directly in:</span>
+      <span>Works with: Gemini &amp; ChatGPT</span>
       <div class="flex items-center gap-3 font-medium">
         <a
           href="https://gemini.google.com/app"
