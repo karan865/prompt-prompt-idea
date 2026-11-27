@@ -20,7 +20,9 @@ export const GET: APIRoute = async () => {
       const pageUrl = absoluteUrl(postUrl(post.data.slug));
       const hero = await buildHeroImageSet(post.data.hero.src);
       const gallery = await Promise.all(
-        post.data.gallery.map(async (g) => buildGalleryImageSet(g.src)),
+        post.data.gallery
+          .filter((g) => Boolean(g.src))
+          .map(async (g) => buildGalleryImageSet(g.src!)),
       );
 
       const imageLocs = [

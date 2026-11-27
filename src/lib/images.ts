@@ -41,15 +41,16 @@ export async function buildHeroImageSet(image: ImageMetadata): Promise<{
   width: number;
   height: number;
 }> {
-  const [w480, w960] = await Promise.all([
-    getImage({ src: image, width: Math.min(480, image.width), format: 'webp', quality: 82 }),
-    getImage({ src: image, width: Math.min(960, image.width), format: 'webp', quality: 85 }),
+  const [w480, w680, w960] = await Promise.all([
+    getImage({ src: image, width: Math.min(480, image.width), format: 'webp', quality: 76 }),
+    getImage({ src: image, width: Math.min(680, image.width), format: 'webp', quality: 76 }),
+    getImage({ src: image, width: Math.min(960, image.width), format: 'webp', quality: 78 }),
   ]);
 
   return {
     src480: w480.src,
     src960: w960.src,
-    srcset: `${w480.src} 480w, ${w960.src} 960w`,
+    srcset: `${w480.src} 480w, ${w680.src} 680w, ${w960.src} 960w`,
     width: w960.attributes.width ? Number(w960.attributes.width) : image.width,
     height: w960.attributes.height ? Number(w960.attributes.height) : image.height,
   };

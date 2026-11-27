@@ -181,7 +181,7 @@ export function buildProfilePageSchema(author: AuthorMeta): Record<string, unkno
 
 export function buildPromptItemListSchema(params: {
   url: string;
-  items: Array<{ id?: string; title?: string; image: string }>;
+  items: Array<{ id?: string; title?: string; image?: string }>;
 }): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -192,7 +192,7 @@ export function buildPromptItemListSchema(params: {
       position: idx + 1,
       name: item.title || `Prompt #${idx + 1}`,
       url: absoluteUrl(`${params.url}#${item.id || `prompt-${idx + 1}`}`),
-      image: absoluteUrl(item.image),
+      ...(item.image ? { image: absoluteUrl(item.image) } : {}),
     })),
   };
 }

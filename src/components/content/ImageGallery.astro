@@ -4,8 +4,8 @@ import ImageCard from './ImageCard.astro';
 import { getPublishedPosts } from '@lib/posts';
 
 export interface RawGalleryItem {
-  src: ImageMetadata | string;
-  alt: string;
+  src?: ImageMetadata | string;
+  alt?: string;
   title?: string;
   prompt?: string;
   model?: 'gemini' | 'chatgpt' | 'other';
@@ -42,7 +42,7 @@ if (needsResolve) {
 }
 
 const list = (resolvedItems ?? []).filter(
-  (g): g is RawGalleryItem & { src: ImageMetadata } => typeof g.src !== 'string',
+  (g): g is RawGalleryItem & { src: ImageMetadata } => Boolean(g.src) && typeof g.src !== 'string',
 );
 const finalSlug = resolvedSlug || 'gallery';
 ---

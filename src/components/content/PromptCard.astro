@@ -12,8 +12,8 @@ export interface PromptGalleryItem {
   section?: string;
   uploads?: 1 | 2;
   aspect?: '4:5' | '9:16' | '1:1';
-  src: ImageMetadata | string;
-  alt: string;
+  src?: ImageMetadata | string;
+  alt?: string;
   title?: string;
   prompt?: string;
   model?: 'gemini' | 'chatgpt' | 'other';
@@ -88,14 +88,10 @@ const cardModel = model ?? resolvedItem?.model ?? 'gemini';
 const cardTip = tip ?? resolvedItem?.tip;
 const cardUploads = uploads ?? resolvedItem?.uploads;
 const cardAspect = aspect ?? resolvedItem?.aspect ?? '4:5';
-const canDownload = downloadable ?? resolvedItem?.downloadable ?? true;
+const canDownload = Boolean(imgSrc) && (downloadable ?? resolvedItem?.downloadable ?? true);
 const finalSlug = resolvedSlug || 'prompt';
 
-if (!imgSrc) {
-  throw new Error(`PromptCard could not resolve ImageMetadata for slug "${finalSlug}" index ${index}.`);
-}
-
-const optimized = await buildGalleryImageSet(imgSrc);
+const optimized = imgSrc ? await buildGalleryImageSet(imgSrc) : null;
 const filename = `${finalSlug}-${cardId}.jpg`;
 const isLongPrompt = promptText.length > 260;
 
@@ -117,42 +113,54 @@ const aspectBoxClass =
   id={cardId}
   class="not-prose flex scroll-mt-24 flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
 >
-  <div class={`relative ${aspectBoxClass} w-full overflow-hidden bg-[var(--surface-2)]`}>
-    <button
-      type="button"
-      data-lightbox-trigger
-      data-lb-src={optimized.src960}
-      data-lb-alt={imgAlt}
-      data-lb-title={cardTitle}
-      data-lb-prompt={promptText}
-      data-lb-model={cardModel}
-      data-lb-download={canDownload ? optimized.downloadJpg : ''}
-      data-lb-filename={filename}
-      aria-label={`Preview ${cardTitle} in lightbox`}
-      class="group absolute inset-0 block h-full w-full text-left cursor-zoom-in"
-    >
-      <img
-        src={optimized.src480}
-        srcset={optimized.srcset}
-        sizes="(max-width: 767px) 94vw, 360px"
-        width={optimized.width}
-        height={optimized.height}
-        alt={imgAlt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-      />
-      <span class="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
-        <AppIcon name="expand" class="h-4 w-4" />
+  {optimized ? (
+    <div class={`relative ${aspectBoxClass} w-full overflow-hidden bg-[var(--surface-2)]`}>
+      <button
+        type="button"
+        data-lightbox-trigger
+        data-lb-src={optimized.src960}
+        data-lb-alt={imgAlt}
+        data-lb-title={cardTitle}
+        data-lb-prompt={promptText}
+        data-lb-model={cardModel}
+        data-lb-download={canDownload ? optimized.downloadJpg : ''}
+        data-lb-filename={filename}
+        aria-label={`Preview ${cardTitle} in lightbox`}
+        class="group absolute inset-0 block h-full w-full text-left cursor-zoom-in"
+      >
+        <img
+          src={optimized.src480}
+          srcset={optimized.srcset}
+          sizes="(max-width: 767px) 94vw, 360px"
+          width={optimized.width}
+          height={optimized.height}
+          alt={imgAlt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+        <span class="pointer-events-none absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
+          <AppIcon name="expand" class="h-4 w-4" />
+        </span>
+      </button>
+      <span class="pointer-events-none absolute top-3 left-3">
+        <Badge variant="overlay" class="text-[11px]">
+          <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+          <span>AI-generated</span>
+        </Badge>
       </span>
-    </button>
-    <span class="pointer-events-none absolute top-3 left-3">
-      <Badge variant="overlay" class="text-[11px]">
-        <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
-        <span>AI-generated</span>
-      </Badge>
-    </span>
-  </div>
+    </div>
+  ) : (
+    <div class="flex min-h-[168px] flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--border)] bg-[var(--surface-2)]/65 px-5 py-6 text-center">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
+        <AppIcon name="image" class="h-5 w-5" />
+      </span>
+      <p class="font-display text-sm font-semibold text-[var(--text)]">Sample photo coming soon</p>
+      <p class="max-w-[26ch] text-xs text-[var(--text-muted)]">
+        Prompt is ready to copy &amp; test in Gemini or ChatGPT.
+      </p>
+    </div>
+  )}
 
   <div class="flex flex-1 flex-col p-4 sm:p-5">
     <h3 class="font-display text-lg font-bold text-[var(--text)]">
@@ -223,7 +231,7 @@ const aspectBoxClass =
           class="flex-1"
         />
       )}
-      {canDownload && (
+      {canDownload && optimized && (
         <DownloadButton
           href={optimized.downloadJpg}
           filename={filename}

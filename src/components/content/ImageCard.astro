@@ -8,7 +8,7 @@ import { buildGalleryImageSet } from '@lib/images';
 
 export interface GalleryItem {
   src: ImageMetadata;
-  alt: string;
+  alt?: string;
   title?: string;
   prompt?: string;
   model?: 'gemini' | 'chatgpt' | 'other';
@@ -28,7 +28,8 @@ const { item, slug = 'wishes', index = 0, eager = false } = Astro.props;
 const optimized = await buildGalleryImageSet(item.src);
 const filename = `${slug}-${String(index + 1).padStart(2, '0')}.jpg`;
 const canDownload = item.downloadable ?? true;
-const title = item.title ?? item.alt;
+const altText = item.alt || item.title || 'AI-generated greeting image';
+const title = item.title ?? altText;
 ---
 
 <figure class="not-prose mb-5 break-inside-avoid overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]">
@@ -37,7 +38,7 @@ const title = item.title ?? item.alt;
       type="button"
       data-lightbox-trigger
       data-lb-src={optimized.src960}
-      data-lb-alt={item.alt}
+      data-lb-alt={altText}
       data-lb-title={title}
       data-lb-prompt={item.prompt ?? ''}
       data-lb-model={item.model ?? ''}
@@ -52,7 +53,7 @@ const title = item.title ?? item.alt;
         sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 24vw"
         width={optimized.width}
         height={optimized.height}
-        alt={item.alt}
+        alt={altText}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         class="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

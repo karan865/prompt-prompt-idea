@@ -115,39 +115,7 @@ async function generateBrandIcons() {
 }
 
 async function generateDemoPostsMedia() {
-  // 1. demo-couple-photo-prompts (1 hero + 8 portraits)
-  const coupleDir = path.join(POSTS_DIR, 'demo-couple-photo-prompts');
-  await generateCard({
-    outPath: path.join(coupleDir, 'couple-photo-prompts-hero.jpg'),
-    width: 1200,
-    height: 630,
-    label: 'Couple AI Photo Prompts',
-    sublabel: 'Demo Preview · Gemini & ChatGPT',
-    paletteIndex: 2,
-  });
-
-  const coupleLabels = [
-    'Couple · Rain · 01',
-    'Couple · Golden Hour · 02',
-    'Couple · Retro Cafe · 03',
-    'Couple · Rooftop Sunset · 04',
-    'Couple · Polaroid Vintage · 05',
-    'Couple · Festive Lights · 06',
-    'Couple · Beach Walk · 07',
-    'Couple · Winter Cozy · 08',
-  ];
-  for (let i = 0; i < coupleLabels.length; i++) {
-    await generateCard({
-      outPath: path.join(coupleDir, `couple-photo-prompt-0${i + 1}.jpg`),
-      width: 1080,
-      height: 1350,
-      label: coupleLabels[i],
-      sublabel: '4:5 Portrait · AI Demo',
-      paletteIndex: i,
-    });
-  }
-
-  // 2. demo-good-morning-images-hindi (1 hero + 12 wishes cards)
+  // 1. demo-good-morning-images-hindi (1 hero + 12 wishes cards)
   const morningDir = path.join(POSTS_DIR, 'demo-good-morning-images-hindi');
   await generateCard({
     outPath: path.join(morningDir, 'good-morning-hindi-hero.jpg'),

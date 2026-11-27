@@ -227,6 +227,12 @@
   text-underline-offset: 3px;
 }
 
+/* Defer layout/paint of off-screen prompt & image cards on long roundup pages */
+.prose-editorial article.card-elevated {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 /* Subtle floating animation for hero collage */
 @keyframes float-gentle {
   0%, 100% { transform: translateY(0px); }

@@ -57,7 +57,7 @@ const [heroImg, ogImg, galleryOptimized] = await Promise.all([
   Promise.all(
     data.gallery.map(async (item) => ({
       item,
-      optimized: await buildGalleryImageSet(item.src),
+      optimized: item.src ? await buildGalleryImageSet(item.src) : null,
     })),
   ),
 ]);
@@ -80,7 +80,10 @@ const hasToc = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0;
 
 const schemaImages = [
   ogImg.src,
-  ...galleryOptimized.slice(0, 4).map((g) => g.optimized.src960),
+  ...galleryOptimized
+    .map((g) => g.optimized?.src960)
+    .filter((s): s is string => Boolean(s))
+    .slice(0, 4),
 ];
 
 const schemas: Array<Record<string, unknown>> = [
@@ -98,13 +101,18 @@ const schemas: Array<Record<string, unknown>> = [
   }),
 ];
 
-if (galleryOptimized.length > 0) {
+const withImages = galleryOptimized.filter(
+  (g): g is { item: (typeof galleryOptimized)[number]['item']; optimized: NonNullable<(typeof galleryOptimized)[number]['optimized']> } =>
+    Boolean(g.optimized),
+);
+
+if (withImages.length > 0) {
   schemas.push(
     ...buildImageObjectSchemas(
-      galleryOptimized.slice(0, 12).map((g, i) => ({
+      withImages.slice(0, 12).map((g, i) => ({
         contentUrl: g.optimized.downloadJpg,
         name: g.item.title || `${data.title} — Image ${i + 1}`,
-        caption: g.item.alt,
+        caption: g.item.alt || g.item.title || data.title,
       })),
     ),
   );
@@ -117,7 +125,7 @@ if (data.type === 'prompts' && galleryOptimized.length >= 3) {
       items: galleryOptimized.map((g, i) => ({
         id: g.item.id || `prompt-${i + 1}`,
         title: g.item.title,
-        image: g.optimized.src960,
+        image: g.optimized?.src960,
       })),
     }),
   );

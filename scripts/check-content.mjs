@@ -29,6 +29,7 @@ const PILLAR_SET = new Set(PILLARS);
 const CATEGORY_SET = new Set(CATEGORIES);
 const OCCASION_SET = new Set(OCCASIONS);
 const UNEXPANDED_TOKEN_RE = /\[LOCK2?\]|\[NEGT?\]|\{LOCK2?\}/;
+const UNEXPANDED_MDX_RE = /\[LOCK2?\]|\[NEGT?\]/;
 
 function parseYamlFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -88,16 +89,20 @@ function parseYamlFrontmatter(raw) {
     } else if (section === 'gallery') {
       if (/^\s+-\s/.test(line)) {
         if (currentGallery) fm.gallery.push(currentGallery);
-        currentGallery = { id: '', alt: '', title: '' };
+        currentGallery = { id: '', src: '', alt: '', title: '' };
         const inline = line.replace(/^\s+-\s+/, '').trim();
         if (inline.startsWith('id:')) {
           currentGallery.id = unquote(inline.slice(3).trim());
+        } else if (inline.startsWith('src:')) {
+          currentGallery.src = unquote(inline.slice(4).trim());
         } else if (inline.startsWith('alt:')) {
           currentGallery.alt = unquote(inline.slice(4).trim());
         }
       } else if (currentGallery) {
         const idM = line.match(/^\s+id:\s*(.+)$/);
         if (idM) currentGallery.id = unquote(idM[1].trim());
+        const srcM = line.match(/^\s+src:\s*(.+)$/);
+        if (srcM) currentGallery.src = unquote(srcM[1].trim());
         const altM = line.match(/^\s+alt:\s*(.+)$/);
         if (altM) currentGallery.alt = unquote(altM[1].trim());
         const titleM = line.match(/^\s+title:\s*(.+)$/);
@@ -152,8 +157,9 @@ function run() {
     totalPosts++;
     const raw = fs.readFileSync(filePath, 'utf8');
 
-    // Token guard in post source files
-    if (UNEXPANDED_TOKEN_RE.test(raw)) {
+    // Token guard in post source files (frontmatter checks {LOCK} too; MDX body allows JSX {LOCK} expression)
+    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (UNEXPANDED_MDX_RE.test(raw) || (fmMatch && UNEXPANDED_TOKEN_RE.test(fmMatch[1]))) {
       errors.push(`${dir.name}: Unexpanded token ([LOCK]/[NEG]/{LOCK}) found in ${path.basename(filePath)}`);
     }
 
@@ -205,13 +211,23 @@ function run() {
 
     const alts = new Set();
     const ids = new Set();
+    let pendingImages = 0;
     fm.gallery.forEach((item, idx) => {
+      if (!item.src) {
+        if (!fm.draft) {
+          errors.push(`${dir.name}: Gallery item #${idx + 1} missing src image in published post`);
+        } else {
+          pendingImages++;
+        }
+      }
       if (!item.alt || item.alt.length < 15) {
-        errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
+        if (!fm.draft || item.src) {
+          errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
+        }
       } else if (alts.has(item.alt)) {
         errors.push(`${dir.name}: Duplicate alt text in gallery item #${idx + 1}`);
       }
-      alts.add(item.alt);
+      if (item.alt) alts.add(item.alt);
 
       if (fm.type === 'prompts' && item.id) {
         if (ids.has(item.id)) {
@@ -220,6 +236,10 @@ function run() {
         ids.add(item.id);
       }
     });
+
+    if (pendingImages > 0) {
+      warnings.push(`${dir.name} (draft): ${pendingImages} of ${fm.gallery.length} gallery images still pending generation`);
+    }
 
     if (fm.type === 'prompts') {
       const numMatch = fm.title.match(/\b(\d+)\+?\b/);
