@@ -264,5 +264,8 @@ const defaultPrompt = `${LOCK} Create a ${styleOptions[0].value} photo of the co
     };
 
     form.addEventListener('change', rebuild);
+    // Browsers can restore old select values on back/forward navigation; keep the output in sync.
+    rebuild();
+    window.addEventListener('pageshow', rebuild);
   })();
 </script>
