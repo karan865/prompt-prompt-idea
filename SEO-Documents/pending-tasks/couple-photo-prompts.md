@@ -2,7 +2,7 @@
 
 - **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx`
 - **Status:** `draft: true` (Local preview: `http://localhost:4321/couple-photo-prompts/`)
-- **Progress:** Content & QA complete (74 prompts, Generator, ChipNav, 4 AdSlots, FAQs, Lighthouse mobile 91 / LCP 2.3s / 100 SEO). **7 of 74** sample images done; **67 images + owner inputs + final publish** remaining.
+- **Progress:** Content & QA complete (74 prompts, Generator, ChipNav, 4 AdSlots, FAQs, Lighthouse mobile 91 / LCP 2.3s / 100 SEO). **7 imported in post + 20 newly generated & QA-verified in artifacts** (`generated-artifacts-manifest.json`, run `node scripts/import-wave-images.mjs && node scripts/make-collage.mjs` to import all 20 + build final Hero collage); **47 images + owner inputs + final publish** still to generate.
 
 ---
 
@@ -45,7 +45,38 @@ Do **not** regenerate unless improving quality. Saved in `src/content/posts/coup
 
 ---
 
-## 3. Pending Sample Images (67 / 74 Remaining)
+## 2B. Newly Generated & QA-Passed in Artifacts (20 Ready to Import)
+
+Saved in `C:\Users\sky4u\.gemini\antigravity\brain\0ade4e74-1645-4872-9eeb-09d2063316fd\` and mapped in `SEO-Documents/pending-tasks/generated-artifacts-manifest.json`.
+Run inside `D:\1_programmins\6. photopromptideas-web`:
+```powershell
+node scripts/import-wave-images.mjs
+node scripts/make-collage.mjs
+```
+- [x] `#2` `polaroid-scrapbook` (`4:5`, gemini) → `p02_polaroid_scrapbook_1795884512622.jpg`
+- [x] `#3` `y2k-digital-camera-flash` (`4:5`, gemini) → `p03_y2k_digital_camera_flash_1795884513276.jpg`
+- [x] `#4` `rainy-street-umbrella` (`4:5`, gemini) → `p04_rainy_street_umbrella_1795884565139.jpg`
+- [x] `#5` `double-exposure-portrait` (`4:5`, chatgpt) → `p05_double_exposure_portrait_1795884516161.jpg`
+- [x] `#8` `candlelight-rooftop-dinner` (`4:5`, gemini) → `p08_candlelight_rooftop_dinner_1795884602631.jpg` *(usable; shows 3 juice glasses vs 2 in prompt — optional retry)*
+- [x] `#9` `forehead-kiss-sunset-beach` (`4:5`, gemini) → `p09_forehead_kiss_sunset_beach_1795884604502.jpg`
+- [x] `#10` `rose-petal-rain-studio` (`4:5`, gemini) → `p10_rose_petal_rain_studio_1795884601011.jpg`
+- [x] `#13` `slow-dance-grand-hall` (`4:5`, chatgpt) → `p13_slow_dance_grand_hall_1795884610096.jpg`
+- [x] `#14` `red-rim-light-closeup` (`4:5`, gemini) → `p14_red_rim_light_closeup_1795885251620.jpg`
+- [x] `#17` `piggyback-park` (`4:5`, gemini) → `p17_piggyback_park_1795885247961.jpg`
+- [x] `#18` `cheek-kiss-selfie` (`4:5`, gemini) → `p18_cheek_kiss_selfie_1795885256276.jpg`
+- [x] `#19` `matching-hoodies-cuddle` (`4:5`, gemini) → `p19_matching_hoodies_cuddle_1795885280858.jpg`
+- [x] `#20` `railway-platform-hug` (`4:5`, chatgpt) → `p20_railway_platform_hug_1795885287422.jpg`
+- [x] `#21` `red-saree-cream-kurta-haveli` (`4:5`, gemini, `couple-b`) → `p21_red_saree_haveli_1795884517323.jpg` *(hero collage panel #2!)*
+- [x] `#22` `rajasthani-poshak-safa` (`4:5`, gemini, `couple-b`) → `p22_rajasthani_poshak_safa_1795885392401.jpg`
+- [x] `#23` `punjabi-phulkari-couple` (`4:5`, gemini, `couple-b`) → `p23_punjabi_phulkari_couple_1795885423675.jpg`
+- [x] `#24` `kerala-kasavu-backwaters` (`4:5`, gemini, `couple-b`) → `p24_kerala_kasavu_backwaters_1795885381991.jpg`
+- [x] `#25` `tamil-silk-saree-veshti` (`4:5`, gemini, `couple-b`) → `p25_tamil_silk_saree_veshti_1795885387142.jpg`
+- [x] `#26` `bengali-laal-paar-saree` (`4:5`, gemini, `couple-b`) → `p26_bengali_laal_paar_saree_1795885416685.jpg`
+- [x] `#41` `90s-bollywood-poster` (`4:5`, chatgpt, `couple-c`) → `p41_90s_bollywood_poster_1795884539874.jpg` *(hero collage panel #3!)*
+
+---
+
+## 3. Pending Sample Images (47 / 74 Still to Generate)
 
 Generate using stand-in references in `assets-src/stand-ins/` (`couple-a.jpg`, `couple-b.jpg`, `couple-c.jpg`, `couple-d.jpg`, plus `couple-a-left.jpg` + `couple-a-right.jpg` for two-photo prompts).
 
@@ -53,29 +84,11 @@ Generate using stand-in references in `assets-src/stand-ins/` (`couple-a.jpg`, `
 **Sizes:** `4:5` → `1080×1350`, `9:16` → `1080×1920` (JPG q≈90).  
 **After each accepted image:** inspect visually (faces match stand-in, 2 adults, natural hands, no watermarks/unwanted text, matches prompt) and add `src` + descriptive `alt` (per `PAGE SPEC §8`) to that item in `src/content/posts/couple-photo-prompts/index.mdx`.
 
-### Batch A — Stand-in `couple-a.jpg` (14 pending of #1–#20)
-- [ ] `#2` `polaroid-scrapbook` (`4:5`, gemini) — Polaroid Scrapbook Collage
-- [ ] `#3` `y2k-digital-camera-flash` (`4:5`, gemini) — Y2K Digital Camera Night Flash *(check orange date stamp cleanly)*
-- [ ] `#4` `rainy-street-umbrella` (`4:5`, gemini) — Rainy Street Under One Umbrella
-- [ ] `#5` `double-exposure-portrait` (`4:5`, chatgpt) — Double Exposure Love Portrait
-- [ ] `#8` `candlelight-rooftop-dinner` (`4:5`, gemini) — Candlelight Rooftop Dinner
-- [ ] `#9` `forehead-kiss-sunset-beach` (`4:5`, gemini) — Forehead Kiss at Sunset Beach
-- [ ] `#10` `rose-petal-rain-studio` (`4:5`, gemini) — Rose Petal Rain Studio Portrait
-- [ ] `#13` `slow-dance-grand-hall` (`4:5`, chatgpt) — Slow Dance in a Grand Hall
-- [ ] `#14` `red-rim-light-closeup` (`4:5`, gemini) — Red Rim Light Close-Up
-- [ ] `#15` `morning-back-hug-window` (`4:5`, gemini) — Morning Back Hug at the Window
-- [ ] `#17` `piggyback-park` (`4:5`, gemini) — Piggyback Ride in the Park
-- [ ] `#18` `cheek-kiss-selfie` (`4:5`, gemini) — Cheek Kiss Selfie Moment
-- [ ] `#19` `matching-hoodies-cuddle` (`4:5`, gemini) — Matching Hoodies Sofa Cuddle
-- [ ] `#20` `railway-platform-hug` (`4:5`, chatgpt) — Railway Platform Running Hug
+### Batch A — Stand-in `couple-a.jpg` (1 remaining of #1–#20)
+- [ ] `#15` `morning-back-hug-window` (`4:5`, gemini) — Morning Back Hug at the Window *(1st attempt rejected for extra arm artifact; retry cleanly)*
+- *(Optional retry)* `#8` `candlelight-rooftop-dinner` (`4:5`, gemini) — 3 juice glasses instead of 2
 
-### Batch B — Stand-in `couple-b.jpg` (14 pending: #21–#34)
-- [ ] `#21` `red-saree-cream-kurta-haveli` (`4:5`, gemini) — Red Banarasi Saree & Cream Kurta in a Haveli *(needed for final Hero collage!)*
-- [ ] `#22` `rajasthani-poshak-safa` (`4:5`, gemini) — Rajasthani Poshak & Safa at a Palace
-- [ ] `#23` `punjabi-phulkari-couple` (`4:5`, gemini) — Punjabi Phulkari Suit & Kurta Pyjama
-- [ ] `#24` `kerala-kasavu-backwaters` (`4:5`, gemini) — Kerala Kasavu Saree & Mundu by the Backwaters
-- [ ] `#25` `tamil-silk-saree-veshti` (`4:5`, gemini) — Tamil Silk Saree & Veshti in a Stone Corridor
-- [ ] `#26` `bengali-laal-paar-saree` (`4:5`, gemini) — Bengali Laal Paar Saree & Dhoti
+### Batch B — Stand-in `couple-b.jpg` (8 remaining of #21–#34)
 - [ ] `#27` `marathi-nauvari-pheta` (`4:5`, gemini) — Marathi Nauvari & Pheta on Fort Steps
 - [ ] `#28` `pastel-lehenga-sherwani-mandap` (`4:5`, gemini) — Pastel Lehenga & Sherwani in a Garden Mandap
 - [ ] `#29` `varmala-moment` (`4:5`, gemini) — Varmala Moment on the Stage
@@ -85,14 +98,13 @@ Generate using stand-in references in `assets-src/stand-ins/` (`couple-a.jpg`, `
 - [ ] `#33` `husband-wife-swing` (`4:5`, gemini) — Husband & Wife on an Old Wooden Swing
 - [ ] `#34` `sparkler-exit` (`4:5`, chatgpt) — Wedding Night Sparkler Exit
 
-### Batch C — Stand-in `couple-c.jpg` (24 pending: #35–#58)
+### Batch C — Stand-in `couple-c.jpg` (23 remaining of #35–#58)
 - [ ] `#35` `candid-cafe-window` (`4:5`, gemini) — Candid Café Window Seat
 - [ ] `#36` `street-food-date` (`4:5`, gemini) — Street Food Date
 - [ ] `#37` `morning-chai-terrace` (`4:5`, gemini) — Morning Chai on the Terrace
 - [ ] `#38` `scooter-ride-city` (`4:5`, gemini) — Scooter Ride Through the City
 - [ ] `#39` `vegetable-market-candid` (`4:5`, gemini) — Vegetable Market Candid
 - [ ] `#40` `bookstore-aisle-candid` (`4:5`, gemini) — Bookstore Aisle Candid
-- [ ] `#41` `90s-bollywood-poster` (`4:5`, chatgpt) — 90s Bollywood Movie Poster Look *(needed for final Hero collage!)*
 - [ ] `#42` `80s-laser-studio` (`4:5`, chatgpt) — 80s Studio Portrait with Laser Background
 - [ ] `#43` `1960s-black-white` (`4:5`, gemini) — 1960s Black & White Classic
 - [ ] `#44` `old-studio-painted-backdrop` (`4:5`, gemini) — Old Photo Studio Painted Backdrop
