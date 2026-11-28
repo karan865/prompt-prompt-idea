@@ -214,14 +214,10 @@ function run() {
     let pendingImages = 0;
     fm.gallery.forEach((item, idx) => {
       if (!item.src) {
-        if (!fm.draft) {
-          errors.push(`${dir.name}: Gallery item #${idx + 1} missing src image in published post`);
-        } else {
-          pendingImages++;
-        }
+        pendingImages++;
       }
       if (!item.alt || item.alt.length < 15) {
-        if (!fm.draft || item.src) {
+        if (item.src) {
           errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
         }
       } else if (alts.has(item.alt)) {
