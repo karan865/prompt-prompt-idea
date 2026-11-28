@@ -5,9 +5,13 @@ import AppIcon from '@components/ui/AppIcon.astro';
 import CopyButton from './CopyButton.astro';
 import DownloadButton from './DownloadButton.astro';
 import { buildGalleryImageSet } from '@lib/images';
+import { absoluteUrl, postUrl } from '@lib/urls';
 
 export interface GalleryItem {
-  src: ImageMetadata;
+  id?: string;
+  section?: string;
+  aspect?: '4:5' | '9:16' | '1:1';
+  src?: ImageMetadata | string;
   alt?: string;
   title?: string;
   prompt?: string;
@@ -25,49 +29,92 @@ export interface Props {
 }
 
 const { item, slug = 'wishes', index = 0, eager = false } = Astro.props;
-const optimized = await buildGalleryImageSet(item.src);
-const filename = `${slug}-${String(index + 1).padStart(2, '0')}.jpg`;
-const canDownload = item.downloadable ?? true;
+const imgSrc = item.src && typeof item.src !== 'string' ? item.src : undefined;
+const optimized = imgSrc ? await buildGalleryImageSet(imgSrc) : null;
+const filename = item.id
+  ? `${slug}-${item.id}.jpg`
+  : `${slug}-${String(index + 1).padStart(2, '0')}.jpg`;
+const canDownload = Boolean(optimized) && (item.downloadable ?? true);
 const altText = item.alt || item.title || 'AI-generated greeting image';
 const title = item.title ?? altText;
+const shareUrl = `${absoluteUrl(postUrl(slug))}${item.id ? `#${item.id}` : ''}`;
+
+const sizeBadgeLabel =
+  item.aspect === '1:1'
+    ? '1:1 · DP'
+    : item.aspect === '9:16'
+      ? '9:16 · Status'
+      : item.aspect === '4:5'
+        ? '4:5'
+        : '';
+
+const placeholderAspectClass =
+  item.aspect === '9:16'
+    ? 'aspect-[9/16]'
+    : item.aspect === '1:1'
+      ? 'aspect-square'
+      : 'aspect-[4/5]';
 ---
 
-<figure class="not-prose mb-5 break-inside-avoid overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+<figure
+  id={item.id || undefined}
+  class="not-prose mb-5 scroll-mt-24 break-inside-avoid overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-card-hover)]"
+>
   <div class="relative overflow-hidden bg-[var(--surface-2)]">
-    <button
-      type="button"
-      data-lightbox-trigger
-      data-lb-src={optimized.src960}
-      data-lb-alt={altText}
-      data-lb-title={title}
-      data-lb-prompt={item.prompt ?? ''}
-      data-lb-model={item.model ?? ''}
-      data-lb-download={canDownload ? optimized.downloadJpg : ''}
-      data-lb-filename={filename}
-      aria-label={`Open ${title} preview`}
-      class="group block w-full cursor-zoom-in"
-    >
-      <img
-        src={optimized.src480}
-        srcset={optimized.srcset}
-        sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 24vw"
-        width={optimized.width}
-        height={optimized.height}
-        alt={altText}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        class="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-      />
-    </button>
-    <span class="pointer-events-none absolute top-2.5 left-2.5">
-      <Badge variant="overlay" class="text-[11px]">
-        <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
-        <span>AI-generated</span>
-      </Badge>
-    </span>
+    {optimized ? (
+      <button
+        type="button"
+        data-lightbox-trigger
+        data-lb-src={optimized.src960}
+        data-lb-alt={altText}
+        data-lb-title={title}
+        data-lb-prompt={item.prompt ?? ''}
+        data-lb-model={item.model ?? ''}
+        data-lb-download={canDownload ? optimized.downloadJpg : ''}
+        data-lb-filename={filename}
+        aria-label={`Open ${title} preview`}
+        class="group block w-full cursor-zoom-in"
+      >
+        <img
+          src={optimized.src480}
+          srcset={optimized.srcset}
+          sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 24vw"
+          width={optimized.width}
+          height={optimized.height}
+          alt={altText}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          class="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </button>
+    ) : (
+      <div class={`flex ${placeholderAspectClass} w-full flex-col items-center justify-center gap-2 border-b border-dashed border-[var(--border)] px-3 py-6 text-center`}>
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)]">
+          <AppIcon name="image" class="h-4 w-4" />
+        </span>
+        <p class="font-display text-xs font-semibold text-[var(--text)]">Artwork coming soon</p>
+      </div>
+    )}
+
+    {optimized && (
+      <span class="pointer-events-none absolute top-2.5 left-2.5">
+        <Badge variant="overlay" class="text-[11px]">
+          <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+          <span>AI-generated</span>
+        </Badge>
+      </span>
+    )}
+
+    {sizeBadgeLabel && (
+      <span class="pointer-events-none absolute bottom-2.5 left-2.5">
+        <Badge variant="overlay" class="text-[11px]">
+          <span>{sizeBadgeLabel}</span>
+        </Badge>
+      </span>
+    )}
   </div>
 
-  <figcaption class="p-3.5 sm:p-4">
+  <figcaption class="p-3 sm:p-4">
     {item.title && (
       <p class="font-display text-sm font-semibold text-[var(--text)] sm:text-[0.95rem]">
         {item.title}
@@ -77,42 +124,65 @@ const title = item.title ?? altText;
     {item.quote && (
       <blockquote
         lang={item.lang || undefined}
+        data-wish-quote
         class="mt-2 rounded-[12px] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm leading-relaxed text-[var(--text)]"
       >
         {item.quote}
       </blockquote>
     )}
 
-    <div class="mt-3 flex flex-wrap items-center gap-2">
-      {canDownload && (
+    <div class="mt-3 flex flex-col gap-2">
+      {canDownload && optimized && (
         <DownloadButton
           href={optimized.downloadJpg}
           filename={filename}
           label="Download HD"
-          size="sm"
+          size="md"
           variant="primary"
-          class="flex-1"
+          class="w-full"
         />
       )}
-      {item.quote && (
-        <CopyButton
-          text={item.quote}
-          label="Copy text"
-          copiedLabel="Copied!"
-          toastMessage="Quote copied to clipboard"
-          variant="secondary"
-          size="sm"
-        />
-      )}
-      {item.prompt && !item.quote && (
-        <CopyButton
-          text={item.prompt}
-          label="Copy prompt"
-          copiedLabel="Copied!"
-          toastMessage="Prompt copied to clipboard"
-          variant="secondary"
-          size="sm"
-        />
+
+      {(item.quote || item.prompt || item.id) && (
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          {item.quote && (
+            <CopyButton
+              text={item.quote}
+              label="Copy"
+              copiedLabel="Copied!"
+              toastMessage="Quote copied to clipboard"
+              ariaLabel={`Copy quote for ${title}`}
+              variant="secondary"
+              size="sm"
+              class="min-h-[44px] flex-1 px-2.5! text-xs! sm:px-3.5! sm:text-sm!"
+            />
+          )}
+          {item.prompt && !item.quote && (
+            <CopyButton
+              text={item.prompt}
+              label="Copy"
+              copiedLabel="Copied!"
+              toastMessage="Prompt copied to clipboard"
+              ariaLabel={`Copy prompt for ${title}`}
+              variant="secondary"
+              size="sm"
+              class="min-h-[44px] flex-1 px-2.5! text-xs! sm:px-3.5! sm:text-sm!"
+            />
+          )}
+          <button
+            type="button"
+            data-image-share
+            data-share-file={optimized?.downloadJpg || ''}
+            data-share-filename={filename}
+            data-share-text={item.quote || title}
+            data-share-url={shareUrl}
+            aria-label={`Share ${title} on WhatsApp`}
+            class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 cursor-pointer whitespace-nowrap sm:px-3.5 sm:text-sm"
+          >
+            <AppIcon name="share-2" class="h-3.5 w-3.5 shrink-0" />
+            <span>Share</span>
+          </button>
+        </div>
       )}
     </div>
   </figcaption>

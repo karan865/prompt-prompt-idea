@@ -1,0 +1,73 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+import CopyButton from './CopyButton.astro';
+
+export interface WishGroup {
+  title: string;
+  lang: 'hi' | 'en' | 'bn' | 'bn-Latn';
+  items: string[];
+}
+
+export interface Props {
+  idPrefix: string;
+  groups: WishGroup[];
+  class?: string;
+}
+
+const { idPrefix, groups, class: className = '' } = Astro.props;
+let runningIndex = 0;
+---
+
+<div class={`not-prose my-6 space-y-8 ${className}`}>
+  {groups.map((group) => (
+    <section>
+      {group.title && (
+        <h3 class="mb-3 font-display text-lg font-semibold text-[var(--text)]">
+          {group.title}
+        </h3>
+      )}
+      <ul class="space-y-3">
+        {group.items.map((rawLine) => {
+          runningIndex++;
+          const num = runningIndex;
+          const parts = rawLine.split(' / ');
+          const copyText = parts.join('\n');
+          const waHref = `https://wa.me/?text=${encodeURIComponent(copyText)}`;
+          return (
+            <li
+              id={`${idPrefix}-${num}`}
+              data-wish-line
+              class="flex flex-col gap-3 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p lang={group.lang} class="flex-1 text-[0.975rem] leading-relaxed text-[var(--text)]">
+                {parts.map((part, idx) => (idx > 0 ? <><br />{part}</> : part))}
+              </p>
+              <div class="flex shrink-0 flex-wrap items-center gap-2">
+                <CopyButton
+                  text={copyText}
+                  label="Copy"
+                  copiedLabel="Copied!"
+                  toastMessage="Wish copied to clipboard"
+                  ariaLabel={`Copy wish #${num}`}
+                  variant="secondary"
+                  size="sm"
+                  class="min-h-[44px]"
+                />
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="nofollow noopener"
+                  aria-label="Send on WhatsApp"
+                  class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 whitespace-nowrap"
+                >
+                  <AppIcon name="message-circle" class="h-4 w-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
