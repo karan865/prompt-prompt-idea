@@ -1,0 +1,28 @@
+---
+import bn400 from '@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-400-normal.woff2?url';
+import bn600 from '@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-600-normal.woff2?url';
+
+const css = `
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('${bn400}') format('woff2');
+  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Bengali';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('${bn600}') format('woff2');
+  unicode-range: U+0980-09FF, U+200C-200D, U+25CC;
+}
+:lang(bn) {
+  font-family: 'Noto Sans Bengali', var(--font-sans, sans-serif);
+}
+`.trim();
+---
+
+<style is:inline set:html={css}></style>

@@ -13,12 +13,14 @@ import Footer from '@components/layout/Footer.astro';
 import SearchModal from '@components/discovery/SearchModal.astro';
 import Toast from '@components/ui/Toast.astro';
 import DevanagariFont from '@components/layout/DevanagariFont.astro';
+import BengaliFont from '@components/layout/BengaliFont.astro';
 import { SITE } from '@data/site';
 
 export interface Props {
   seo: SeoProps;
   schemas?: Array<Record<string, unknown>>;
   hasDevanagari?: boolean;
+  hasBengali?: boolean;
   hasCopy?: boolean;
   hasLightbox?: boolean;
   hasToc?: boolean;
@@ -35,6 +37,7 @@ const {
   seo,
   schemas = [],
   hasDevanagari = false,
+  hasBengali = false,
   hasCopy = false,
   hasLightbox = false,
   hasToc = false,
@@ -85,6 +88,7 @@ const {
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
 
     {hasDevanagari && <DevanagariFont />}
+    {hasBengali && <BengaliFont />}
 
     <SEO {...seo} />
     {schemas.length > 0 && <JsonLd data={schemas} />}

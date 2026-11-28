@@ -25,6 +25,7 @@ const posts = defineCollection({
       updatedDate: z.coerce.date().optional(),
       author: z.string().default('team'),
       hasDevanagari: z.boolean().default(false),
+      hasBengali: z.boolean().default(false),
       hero: z
         .object({
           src: image().optional(),
@@ -57,6 +58,8 @@ const posts = defineCollection({
           z.object({
             q: z.string(),
             a: z.string(),
+            lang: z.string().optional(),
+            qLang: z.string().optional(),
           }),
         )
         .default([]),
