@@ -44,6 +44,7 @@ const posts = defineCollection({
             title: z.string().optional(),
             prompt: z.string().optional(),
             model: z.enum(['gemini', 'chatgpt', 'other']).optional(),
+            spec: z.string().max(220).optional(),
             tip: z.string().optional(),
             quote: z.string().optional(),
             downloadable: z.boolean().default(true),

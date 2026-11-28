@@ -17,6 +17,7 @@ export interface PromptGalleryItem {
   title?: string;
   prompt?: string;
   model?: 'gemini' | 'chatgpt' | 'other';
+  spec?: string;
   tip?: string;
   downloadable?: boolean;
   lang?: string;
@@ -32,6 +33,7 @@ export interface Props {
   title?: string;
   prompt?: string;
   model?: 'gemini' | 'chatgpt' | 'other';
+  spec?: string;
   tip?: string;
   downloadable?: boolean;
   slug?: string;
@@ -49,6 +51,7 @@ const {
   title,
   prompt,
   model,
+  spec,
   tip,
   downloadable,
   slug,
@@ -85,6 +88,7 @@ const cardId = id ?? resolvedItem?.id ?? `prompt-${index + 1}`;
 const cardTitle = resolvedItem?.title ?? title ?? `Prompt #${index + 1}`;
 const promptText = prompt ?? resolvedItem?.prompt ?? '';
 const cardModel = model ?? resolvedItem?.model ?? 'gemini';
+const cardSpec = spec ?? resolvedItem?.spec;
 const cardTip = tip ?? resolvedItem?.tip;
 const cardUploads = uploads ?? resolvedItem?.uploads;
 const cardAspect = aspect ?? resolvedItem?.aspect ?? '4:5';
@@ -167,6 +171,12 @@ const aspectBoxClass =
       <span class="mr-1.5 text-[var(--link)]">#{index + 1}</span>
       {cardTitle}
     </h3>
+
+    {cardSpec && (
+      <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+        <strong class="font-semibold text-[var(--text)]">Saree:</strong> {cardSpec}
+      </p>
+    )}
 
     <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
       {cardUploads && (

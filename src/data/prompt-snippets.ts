@@ -10,6 +10,8 @@ export const LOCKM =
 export const LOCKW =
   'Use the uploaded photo only as the face reference for me. Keep my face, skin tone, hairstyle, age and body shape exactly the same. Do not slim, reshape or lighten me.';
 
+export const SKIN = 'Natural skin texture with visible pores, no beauty filter.';
+
 export const NEG =
   'Avoid: changed or blended faces, extra people, extra fingers, distorted hands, plastic or over-smoothed skin, text, logos, watermark.';
 
