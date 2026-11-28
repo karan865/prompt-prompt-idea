@@ -1,0 +1,79 @@
+---
+import AppIcon from '@components/ui/AppIcon.astro';
+
+export interface TodayDayItem {
+  key: 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
+  label: string;
+  deity: string;
+  href: string;
+}
+
+export interface Props {
+  days: TodayDayItem[];
+  class?: string;
+}
+
+const { days, class: className = '' } = Astro.props;
+---
+
+<section
+  data-today-box
+  class={`not-prose my-6 rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--shadow-card)] ${className}`}
+  aria-label="Today Special Good Morning God Images"
+>
+  <h3 class="font-display text-lg font-bold text-[var(--text)]">
+    Today Special Good Morning God Images
+  </h3>
+  <p class="mt-1 text-sm text-[var(--text-muted)]">Pick today's day:</p>
+
+  <p data-today-status class="mt-1.5 min-h-[1.5rem] text-sm font-medium text-[var(--link)]"></p>
+
+  <div class="mt-2.5 flex flex-wrap gap-2" data-today-chips>
+    {days.map((day, idx) => (
+      <a
+        href={day.href}
+        data-day-key={day.key}
+        data-day-label={day.label}
+        data-day-deity={day.deity}
+        style={`order: ${idx + 1};`}
+        class="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-brand-400 hover:text-[var(--link)]"
+      >
+        <span data-today-badge class="hidden rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-semibold text-white">
+          Today
+        </span>
+        <span>{day.label} · {day.deity}</span>
+        <AppIcon name="arrow-right" class="h-3.5 w-3.5 text-[var(--text-muted)]" />
+      </a>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const keys = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const todayKey = keys[new Date().getDay()];
+    document.querySelectorAll('[data-today-box]').forEach((box) => {
+      const chips = box.querySelectorAll('[data-day-key]');
+      const status = box.querySelector('[data-today-status]');
+      chips.forEach((chip) => {
+        if (chip.getAttribute('data-day-key') === todayKey) {
+          chip.style.order = '0';
+          chip.classList.add('border-brand-500', 'bg-brand-50', 'dark:bg-brand-900/30');
+          const badge = chip.querySelector('[data-today-badge]');
+          if (badge) badge.classList.remove('hidden');
+          const label = chip.getAttribute('data-day-label');
+          const deity = chip.getAttribute('data-day-deity');
+          const href = chip.getAttribute('href');
+          if (status && label && deity && href) {
+            const link = document.createElement('a');
+            link.href = href;
+            link.className = 'underline hover:opacity-80';
+            link.textContent = `Today is ${label}: see ${deity} good morning images →`;
+            status.textContent = '';
+            status.appendChild(link);
+          }
+        }
+      });
+    });
+  })();
+</script>
