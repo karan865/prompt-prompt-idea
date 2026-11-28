@@ -15,6 +15,17 @@
 - **M3 (`men-m3.jpg`, #31–#45):** `#32–#45` (14 images; note `#33` is 9:16, `#41` & `#45` are 1:1)
 - **M4 (`men-m4.jpg`, #46–#60):** `#46–#60` (15 images)
 
+## Review notes (29 Nov 2026, Claude Code review of the 7 accepted images)
+- [ ] **Regenerate `#2 y2k-flash-street-night`.**
+  - Stand-in M1 has a clear trimmed beard. This image shows only light stubble and looks younger, which breaks the page's "beard stays the same" promise.
+  - The graphic tee also has pseudo-letter scribbles.
+  - Regenerate with M1, keeping his trimmed beard, and add "graphic tee with abstract shapes only, no letters" to the scene for this run.
+  - Update the alt text after viewing the new image.
+- [x] `#4 blinds-shadow-window-portrait`: the image shows a plain white **t-shirt**. The prompt (MDX + page-spec) and the alt text were changed from "shirt" to "t-shirt" so they match the image. No regeneration needed.
+- [ ] `#31 classic-motorcycle-mountain-road`: OK to keep. The road markings and mountains look North American, which is acceptable because the prompt doesn't name a country. Optional: regenerate later with "Himalayan mountain road" for a more Indian feel, and update the prompt to match.
+- [ ] **Before publishing:** the trending H2 says "(November 2026)". Change it to the real publish month, and update the matching `ChipNav` href (`#trending-prompts-for-men-<month>-2026`).
+- [x] Sitemap: author pages with 0 published posts (e.g. `/authors/team/`) were noindex but still in `sitemap-0.xml`. They are now excluded in `astro.config.mjs`.
+
 ## Pending Checks (after all 60 images are ready)
 - [ ] Optional IPTC AI metadata (`scripts/tag-ai-images.mjs`)
 - [ ] Verify H2 ids match `ChipNav` hrefs in `dist/ai-photo-prompts-for-men/index.html` (`INCLUDE_DRAFTS=true`)

@@ -41,6 +41,9 @@ export default defineConfig({
         const pathname = new URL(page).pathname;
         if (meta.excludedPaths.has(pathname)) return false;
         if (thinHubPaths.has(pathname)) return false;
+        // Author pages with no published posts are noindex; keep them out of the sitemap too.
+        const authorMatch = pathname.match(/^\/authors\/([^/]+)\/$/);
+        if (authorMatch && !(meta.authorCounts?.get(authorMatch[1]) > 0)) return false;
         return true;
       },
       serialize: (item) => {

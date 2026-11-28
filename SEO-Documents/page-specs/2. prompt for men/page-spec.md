@@ -232,7 +232,7 @@ Tip: `Best for: Instagram story. Remove "date stamp" for a clean image.`
 Tip: `Best for: a fun DP. Swap "blue-grey" for a "laser backdrop" for an 80s version.`
 
 **4. Window Blind Shadow Portrait**: `blinds-shadow-window-portrait` · 4:5 · gemini
-> [LOCKM] Create a moody indoor portrait of me standing next to a window with venetian blinds. Warm late-afternoon sun throws sharp striped shadows across my face and a plain white shirt. I look calmly past the camera. Dark warm background, high contrast, realistic skin texture, 85mm lens. Aspect ratio 4:5. [NEG1]
+> [LOCKM] Create a moody indoor portrait of me standing next to a window with venetian blinds. Warm late-afternoon sun throws sharp striped shadows across my face and a plain white t-shirt. I look calmly past the camera. Dark warm background, high contrast, realistic skin texture, 85mm lens. Aspect ratio 4:5. [NEG1]
 
 Tip: `Best for: Instagram post. Write "cool blue morning light" for a colder mood.`
 
