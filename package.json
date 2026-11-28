@@ -32,6 +32,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
+    "exiftool-vendored": "^39.4.0",
     "pagefind": "^1.6.0",
     "sharp": "^0.35.5",
     "typescript": "^6.0.3"

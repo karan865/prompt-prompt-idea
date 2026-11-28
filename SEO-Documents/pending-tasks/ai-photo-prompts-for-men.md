@@ -26,8 +26,8 @@
 - [ ] **Before publishing:** the trending H2 says "(November 2026)". Change it to the real publish month, and update the matching `ChipNav` href (`#trending-prompts-for-men-<month>-2026`).
 - [x] Sitemap: author pages with 0 published posts (e.g. `/authors/team/`) were noindex but still in `sitemap-0.xml`. They are now excluded in `astro.config.mjs`.
 
-## Pending Checks (after all 60 images are ready)
-- [ ] Optional IPTC AI metadata (`scripts/tag-ai-images.mjs`)
-- [ ] Verify H2 ids match `ChipNav` hrefs in `dist/ai-photo-prompts-for-men/index.html` (`INCLUDE_DRAFTS=true`)
-- [ ] Phase 5 QA (Lighthouse mobile ≥ 90 perf / 100 SEO, Schema validator, `check-links.mjs`, raw HTML text checks)
+## Pending Checks (remaining after all 60 images are ready)
+- [x] Optional IPTC AI metadata (`scripts/tag-ai-images.mjs` created using `exiftool-vendored` dev dep and run on all 8 existing Men JPGs; run again as remaining 53 are added)
+- [x] Verify `ChipNav` hrefs, `check-links`, JSON-LD (`BlogPosting`, `BreadcrumbList`, `ItemList`, `FAQPage`), and all 60 raw HTML prompt blocks under `INCLUDE_DRAFTS=true`
+- [ ] Re-run IPTC + full Phase 5 QA (Lighthouse mobile ≥ 90 perf / 100 SEO, image sitemap, contact sheet, 360px screenshots) after remaining 53 images are added
 - [ ] Phase 6 Publish (`draft: false` after Kishan approves preview)
