@@ -19,7 +19,7 @@ export const AUTHORS: AuthorMeta[] = [
     id: 'team',
     name: 'Photo Prompt Ideas Editorial Team',
     role: 'Prompt Engineers & Visual Designers',
-    bio: 'Our editorial team tests every AI prompt across Gemini and ChatGPT, curates downloadable wishes graphics, and verifies photography size standards before publishing.',
+    bio: 'Creates original AI photo prompts, downloadable greeting graphics, and practical photography guides checked against published size standards.',
     expertise: ['Gemini Image Prompts', 'ChatGPT Portrait Editing', 'Festive Greeting Design', 'Print & ID Photo Specs'],
     initials: 'PP',
   },

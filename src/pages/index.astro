@@ -31,20 +31,20 @@ const latestPosts = allPosts.slice(0, 8);
 
 const permanentCollageSpecs = [
   {
-    slug: 'couple-photo-prompts',
+    href: postUrl('couple-photo-prompts'),
     title: '70+ Couple AI Photo Prompts for Gemini & ChatGPT',
     alt: 'Indian couple in red saree and cream kurta standing in a heritage haveli archway',
     src: heroCoupleImg,
   },
   {
-    slug: 'demo-good-morning-images-hindi',
-    title: 'Good Morning Images in Hindi',
+    href: '/wishes-images/good-morning/',
+    title: 'Good Morning Wishes Images',
     alt: 'Good Morning Hindi wishes card preview',
     src: heroMorningImg,
   },
   {
-    slug: 'demo-us-passport-photo-requirements',
-    title: 'US Passport Photo Requirements 2x2 Guide',
+    href: '/photo-guides/passport-photos/',
+    title: 'Passport Photo Requirements Guide',
     alt: 'US Passport Photo 2x2 inch guide preview',
     src: heroPassportImg,
   },
@@ -52,7 +52,7 @@ const permanentCollageSpecs = [
 
 const collageImages = await Promise.all(
   permanentCollageSpecs.map(async (item) => ({
-    slug: item.slug,
+    href: item.href,
     title: item.title,
     alt: item.alt,
     img: await buildHeroImageSet(item.src),
@@ -177,7 +177,7 @@ const fallbackCollageCards = [
             <div class="space-y-3 sm:space-y-4">
               <div class="animate-float-slow overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
                 {collageImages[0] ? (
-                  <a href={postUrl(collageImages[0].slug)} class="block aspect-[4/5] relative">
+                  <a href={collageImages[0].href} class="block aspect-[4/5] relative">
                     <img
                       src={collageImages[0].img.src480}
                       srcset={collageImages[0].img.srcset}
@@ -200,7 +200,7 @@ const fallbackCollageCards = [
               </div>
               <div class="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
                 {collageImages[3] ? (
-                  <a href={postUrl(collageImages[3].slug)} class="block aspect-[4/5]">
+                  <a href={collageImages[3].href} class="block aspect-[4/5]">
                     <img
                       src={collageImages[3].img.src480}
                       width={collageImages[3].img.width}
@@ -223,7 +223,7 @@ const fallbackCollageCards = [
             <div class="animate-float-delayed -mt-4 space-y-3 sm:-mt-6 sm:space-y-4">
               <div class="overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card-hover)]">
                 {collageImages[1] ? (
-                  <a href={postUrl(collageImages[1].slug)} class="block aspect-[4/5]">
+                  <a href={collageImages[1].href} class="block aspect-[4/5]">
                     <img
                       src={collageImages[1].img.src480}
                       width={collageImages[1].img.width}
@@ -250,7 +250,7 @@ const fallbackCollageCards = [
             <div class="space-y-3 sm:space-y-4">
               <div class="animate-float-slow overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
                 {collageImages[2] ? (
-                  <a href={postUrl(collageImages[2].slug)} class="block aspect-[4/5]">
+                  <a href={collageImages[2].href} class="block aspect-[4/5]">
                     <img
                       src={collageImages[2].img.src480}
                       width={collageImages[2].img.width}
@@ -270,7 +270,7 @@ const fallbackCollageCards = [
               </div>
               <div class="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
                 {collageImages[4] ? (
-                  <a href={postUrl(collageImages[4].slug)} class="block aspect-[4/5]">
+                  <a href={collageImages[4].href} class="block aspect-[4/5]">
                     <img
                       src={collageImages[4].img.src480}
                       width={collageImages[4].img.width}
