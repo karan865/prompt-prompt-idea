@@ -15,7 +15,7 @@ export interface Props {
 const { post, eager = false, class: className = '' } = Astro.props;
 const pillar = getPillar(post.data.pillar);
 const category = getCategory(post.data.pillar, post.data.category);
-const img = await buildHeroImageSet(post.data.hero.src);
+const img = post.data.hero?.src ? await buildHeroImageSet(post.data.hero.src) : null;
 const summary = getPostCountSummary(post);
 const updated = formatShortDate(getEffectiveDate(post));
 ---
@@ -26,17 +26,23 @@ const updated = formatShortDate(getEffectiveDate(post));
     class="flex h-full flex-col focus-visible:outline-offset-[-2px]"
   >
     <div class="relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface-2)]">
-      <img
-        src={img.src480}
-        srcset={img.srcset}
-        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 23vw"
-        width={img.width}
-        height={img.height}
-        alt={post.data.hero.alt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-      />
+      {img ? (
+        <img
+          src={img.src480}
+          srcset={img.srcset}
+          sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 23vw"
+          width={img.width}
+          height={img.height}
+          alt={post.data.hero?.alt ?? post.data.title}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div class="flex h-full w-full items-center justify-center p-6 text-center text-xs font-medium text-[var(--text-muted)]">
+          Draft preview — images pending
+        </div>
+      )}
       <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
         <Badge variant="overlay" class="text-[11px]">
           <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />

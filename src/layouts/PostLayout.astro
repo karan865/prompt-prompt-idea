@@ -51,9 +51,10 @@ const effectiveDate = getEffectiveDate(post);
 const readTime = getPostReadingTime(post);
 const canonicalPath = postUrl(data.slug);
 
+const ogSrc = data.ogImage ?? data.hero?.src;
 const [heroImg, ogImg, galleryOptimized] = await Promise.all([
-  buildHeroImageSet(data.hero.src),
-  buildOgImage(data.ogImage ?? data.hero.src),
+  data.hero?.src ? buildHeroImageSet(data.hero.src) : Promise.resolve(null),
+  ogSrc ? buildOgImage(ogSrc) : Promise.resolve(null),
   Promise.all(
     data.gallery.map(async (item) => ({
       item,
@@ -79,7 +80,7 @@ const hasCopy = true;
 const hasToc = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 0;
 
 const schemaImages = [
-  ogImg.src,
+  ...(ogImg ? [ogImg.src] : []),
   ...galleryOptimized
     .map((g) => g.optimized?.src960)
     .filter((s): s is string => Boolean(s))
@@ -151,8 +152,8 @@ const countryLabels: Record<string, string> = {
     canonicalPath,
     noindex: data.noindex,
     ogType: 'article',
-    ogImage: ogImg.src,
-    ogImageAlt: data.hero.alt,
+    ...(ogImg ? { ogImage: ogImg.src } : {}),
+    ...(data.hero?.alt ? { ogImageAlt: data.hero.alt } : {}),
     publishedTime: data.publishDate,
     modifiedTime: effectiveDate,
     articleSection: category?.name ?? pillar?.name ?? data.category,
@@ -163,11 +164,13 @@ const countryLabels: Record<string, string> = {
   hasLightbox={hasGalleryLightbox}
   hasToc={hasToc}
   hasShare={true}
-  preloadImage={{
-    href: heroImg.src480,
-    imagesrcset: heroImg.srcset,
-    imagesizes: '(max-width: 767px) 94vw, 1260px',
-  }}
+  preloadImage={heroImg
+    ? {
+        href: heroImg.src480,
+        imagesrcset: heroImg.srcset,
+        imagesizes: '(max-width: 767px) 94vw, 1260px',
+      }
+    : undefined}
 >
   <article class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
     <Breadcrumbs items={breadcrumbs} />
@@ -219,28 +222,30 @@ const countryLabels: Record<string, string> = {
           </p>
         )}
 
-        <figure class="mt-6 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-2)] shadow-[var(--shadow-card)]">
-          <div class="relative aspect-[16/10] sm:aspect-[16/9]">
-            <img
-              src={heroImg.src960}
-              srcset={heroImg.srcset}
-              sizes="(max-width: 767px) 94vw, 1260px"
-              width={heroImg.width}
-              height={heroImg.height}
-              alt={data.hero.alt}
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
-              class="h-full w-full object-cover"
-            />
-            <span class="pointer-events-none absolute top-3.5 left-3.5">
-              <Badge variant="overlay">
-                <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
-                <span>AI-generated</span>
-              </Badge>
-            </span>
-          </div>
-        </figure>
+        {heroImg && (
+          <figure class="mt-6 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-2)] shadow-[var(--shadow-card)]">
+            <div class="relative aspect-[16/10] sm:aspect-[16/9]">
+              <img
+                src={heroImg.src960}
+                srcset={heroImg.srcset}
+                sizes="(max-width: 767px) 94vw, 1260px"
+                width={heroImg.width}
+                height={heroImg.height}
+                alt={data.hero?.alt ?? data.title}
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="h-full w-full object-cover"
+              />
+              <span class="pointer-events-none absolute top-3.5 left-3.5">
+                <Badge variant="overlay">
+                  <AppIcon name="sparkles" class="h-3 w-3 text-amber-300" />
+                  <span>AI-generated</span>
+                </Badge>
+              </span>
+            </div>
+          </figure>
+        )}
 
         <TOC headings={headings} variant="mobile" />
 
@@ -256,7 +261,7 @@ const countryLabels: Record<string, string> = {
             <ShareBar
               title={data.title}
               pathname={canonicalPath}
-              mediaUrl={ogImg.src}
+              mediaUrl={ogImg?.src ?? '/og-default.jpg'}
             />
             <AuthorBox author={author} />
             <AIDisclosure />

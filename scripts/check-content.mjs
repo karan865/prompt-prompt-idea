@@ -29,8 +29,8 @@ const RESERVED = new Set([
 const PILLAR_SET = new Set(PILLARS);
 const CATEGORY_SET = new Set(CATEGORIES);
 const OCCASION_SET = new Set(OCCASIONS);
-const UNEXPANDED_TOKEN_RE = /\[(LOCK\w*|NEG\w*)\]|\{LOCK\w*\}/;
-const UNEXPANDED_MDX_RE = /\[(LOCK\w*|NEG\w*)\]/;
+const UNEXPANDED_TOKEN_RE = /\[(LOCK\w*|NEG\w*|SKIN)\]|\{LOCK\w*\}/;
+const UNEXPANDED_MDX_RE = /\[(LOCK\w*|NEG\w*|SKIN)\]/;
 
 function parseYamlFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -94,24 +94,17 @@ function parseYamlFrontmatter(raw) {
     } else if (section === 'gallery') {
       if (/^\s+-\s/.test(line)) {
         if (currentGallery) fm.gallery.push(currentGallery);
-        currentGallery = { id: '', src: '', alt: '', title: '' };
+        currentGallery = { id: '', src: '', alt: '', title: '', quote: '', lang: '' };
         const inline = line.replace(/^\s+-\s+/, '').trim();
-        if (inline.startsWith('id:')) {
-          currentGallery.id = unquote(inline.slice(3).trim());
-        } else if (inline.startsWith('src:')) {
-          currentGallery.src = unquote(inline.slice(4).trim());
-        } else if (inline.startsWith('alt:')) {
-          currentGallery.alt = unquote(inline.slice(4).trim());
+        const kv = inline.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
+        if (kv && kv[1] in currentGallery) {
+          currentGallery[kv[1]] = unquote(kv[2].trim());
         }
       } else if (currentGallery) {
-        const idM = line.match(/^\s+id:\s*(.+)$/);
-        if (idM) currentGallery.id = unquote(idM[1].trim());
-        const srcM = line.match(/^\s+src:\s*(.+)$/);
-        if (srcM) currentGallery.src = unquote(srcM[1].trim());
-        const altM = line.match(/^\s+alt:\s*(.+)$/);
-        if (altM) currentGallery.alt = unquote(altM[1].trim());
-        const titleM = line.match(/^\s+title:\s*(.+)$/);
-        if (titleM) currentGallery.title = unquote(titleM[1].trim());
+        const kv = line.match(/^\s+([a-zA-Z0-9_]+):\s*(.*)$/);
+        if (kv && kv[1] in currentGallery) {
+          currentGallery[kv[1]] = unquote(kv[2].trim());
+        }
       }
     }
   }
@@ -121,10 +114,18 @@ function parseYamlFrontmatter(raw) {
 }
 
 function unquote(s) {
-  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
-    return s.slice(1, -1);
+  if (s.startsWith('"') && s.endsWith('"')) {
+    return s.slice(1, -1).replaceAll('\\"', '"').replaceAll('\\\\', '\\');
+  }
+  if (s.startsWith("'") && s.endsWith("'")) {
+    return s.slice(1, -1).replaceAll("''", "'");
   }
   return s;
+}
+
+function firstNumber(str) {
+  const m = (str || '').match(/\b(\d+)\b/);
+  return m ? Number(m[1]) : 0;
 }
 
 function walkHtml(dir, out = []) {
@@ -212,17 +213,27 @@ function run() {
       errors.push(`${dir.name}: Description length (${fm.description.length}) must be 120–160 chars`);
     }
 
-    if (!fm.heroAlt || fm.heroAlt.length < 15) {
-      errors.push(`${dir.name}: Hero alt text missing or < 15 chars`);
+    if (!fm.draft) {
+      if (!fm.heroSrc) errors.push(`${dir.name}: Hero image src is required for published posts`);
+      if (!fm.heroAlt || fm.heroAlt.length < 15) {
+        errors.push(`${dir.name}: Hero alt text missing or < 15 chars`);
+      }
+    } else {
+      if (!fm.heroSrc) {
+        warnings.push(`${dir.name} (draft): Hero image still pending generation`);
+      } else if (!fm.heroAlt || fm.heroAlt.length < 15) {
+        errors.push(`${dir.name}: Hero alt text missing or < 15 chars`);
+      }
     }
 
-    if (fm.gallery.length > 100) {
-      errors.push(`${dir.name}: Too many gallery images (${fm.gallery.length} > 100 max)`);
+    if (fm.gallery.length > 120) {
+      errors.push(`${dir.name}: Too many gallery images (${fm.gallery.length} > 120 max)`);
     }
 
     const alts = new Set();
     const ids = new Set();
     const srcs = new Set();
+    const quotes = new Set();
     let pendingImages = 0;
     let itemsWithSrc = 0;
 
@@ -244,6 +255,9 @@ function run() {
     fm.gallery.forEach((item, idx) => {
       if (!item.src) {
         pendingImages++;
+        if (!fm.draft && fm.type === 'wishes') {
+          errors.push(`${dir.name}: Gallery item #${idx + 1} missing src image`);
+        }
       } else {
         itemsWithSrc++;
         const srcKey = path.basename(item.src).toLowerCase();
@@ -253,8 +267,9 @@ function run() {
         srcs.add(srcKey);
         recordImageHash(item.src, `gallery #${idx + 1}`);
       }
+
       if (!item.alt || item.alt.length < 15) {
-        if (item.src) {
+        if (item.src || (!fm.draft && fm.type === 'wishes')) {
           errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
         }
       } else if (alts.has(item.alt)) {
@@ -262,11 +277,26 @@ function run() {
       }
       if (item.alt) alts.add(item.alt);
 
-      if (fm.type === 'prompts' && item.id) {
+      if (item.id) {
         if (ids.has(item.id)) {
           errors.push(`${dir.name}: Duplicate gallery id "${item.id}"`);
         }
         ids.add(item.id);
+      } else if (!fm.draft && fm.type === 'wishes') {
+        errors.push(`${dir.name}: Wishes gallery item #${idx + 1} missing id`);
+      }
+
+      if (fm.type === 'wishes') {
+        const qNorm = (item.quote || '').trim();
+        if (!qNorm) {
+          if (!fm.draft) {
+            errors.push(`${dir.name}: Wishes gallery item #${idx + 1} missing quote`);
+          }
+        } else if (quotes.has(qNorm)) {
+          errors.push(`${dir.name}: Duplicate quote in wishes gallery item #${idx + 1}: "${qNorm.slice(0, 40)}..."`);
+        } else {
+          quotes.add(qNorm);
+        }
       }
     });
 
@@ -274,16 +304,13 @@ function run() {
       warnings.push(`${dir.name}${fm.draft ? ' (draft)' : ''}: ${pendingImages} of ${fm.gallery.length} gallery images still pending generation`);
     }
 
-    if (fm.type === 'prompts') {
-      const titleNum = fm.title.match(/\b(\d+)\+?\b/);
-      const subheadNum = fm.subhead.match(/\b(\d+)\+?\b/);
-      const claimedCount = Math.max(
-        titleNum ? Number(titleNum[1]) : 0,
-        subheadNum ? Number(subheadNum[1]) : 0,
-      );
+    if (fm.type === 'prompts' || fm.type === 'wishes') {
+      const titleNum = firstNumber(fm.title);
+      const subheadNum = firstNumber(fm.subhead);
+      const claimedCount = Math.max(titleNum, subheadNum);
       if (claimedCount > 0) {
         if (claimedCount > fm.gallery.length) {
-          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" prompts, but gallery has only ${fm.gallery.length} items`;
+          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" items, but gallery has only ${fm.gallery.length} items`;
           if (!fm.draft) errors.push(msg);
           else warnings.push(msg);
         }
@@ -291,8 +318,8 @@ function run() {
           `${fm.subhead} ${fm.description}`,
         );
         if (!fm.draft && claimedCount > itemsWithSrc) {
-          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" prompts, but only ${itemsWithSrc} gallery items have a src image`;
-          if (claimsPhotoPerPrompt) errors.push(msg);
+          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" items, but only ${itemsWithSrc} gallery items have a src image`;
+          if (fm.type === 'wishes' || claimsPhotoPerPrompt) errors.push(msg);
           else warnings.push(msg);
         }
       }

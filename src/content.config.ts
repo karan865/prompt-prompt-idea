@@ -25,10 +25,12 @@ const posts = defineCollection({
       updatedDate: z.coerce.date().optional(),
       author: z.string().default('team'),
       hasDevanagari: z.boolean().default(false),
-      hero: z.object({
-        src: image(),
-        alt: z.string().min(15),
-      }),
+      hero: z
+        .object({
+          src: image().optional(),
+          alt: z.string().min(15).optional(),
+        })
+        .optional(),
       ogImage: image().optional(),
       gallery: z
         .array(

@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
   const urlNodes = await Promise.all(
     posts.map(async (post) => {
       const pageUrl = absoluteUrl(postUrl(post.data.slug));
-      const hero = await buildHeroImageSet(post.data.hero.src);
+      const hero = post.data.hero?.src ? await buildHeroImageSet(post.data.hero.src) : null;
       const gallery = await Promise.all(
         post.data.gallery
           .filter((g) => Boolean(g.src))
@@ -26,9 +26,10 @@ export const GET: APIRoute = async () => {
       );
 
       const imageLocs = [
-        absoluteUrl(hero.src960),
+        ...(hero ? [absoluteUrl(hero.src960)] : []),
         ...gallery.map((g) => absoluteUrl(g.downloadJpg)),
       ];
+      if (imageLocs.length === 0) return '';
 
       const imageTags = imageLocs
         .map(
@@ -48,7 +49,7 @@ ${imageTags}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urlNodes.join('\n')}
+${urlNodes.filter(Boolean).join('\n')}
 </urlset>`;
 
   return new Response(xml, {

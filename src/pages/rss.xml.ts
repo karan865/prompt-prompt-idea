@@ -12,17 +12,22 @@ export async function GET(context: APIContext) {
 
   const items = await Promise.all(
     posts.map(async (post) => {
-      const og = await buildOgImage(post.data.ogImage ?? post.data.hero.src);
+      const ogSrc = post.data.ogImage ?? post.data.hero?.src;
+      const og = ogSrc ? await buildOgImage(ogSrc) : null;
       return {
         title: post.data.title,
         description: post.data.description,
         link: postUrl(post.data.slug),
         pubDate: getEffectiveDate(post),
-        enclosure: {
-          url: absoluteUrl(og.src),
-          length: 0,
-          type: 'image/jpeg',
-        },
+        ...(og
+          ? {
+              enclosure: {
+                url: absoluteUrl(og.src),
+                length: 0,
+                type: 'image/jpeg',
+              },
+            }
+          : {}),
       };
     }),
   );
