@@ -214,7 +214,6 @@
   --tw-prose-pre-bg: var(--surface-2);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
-  max-width: 68ch;
 }
 
 .prose-editorial :where(h2, h3) {

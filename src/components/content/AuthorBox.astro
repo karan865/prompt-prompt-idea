@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { AuthorMeta } from '@data/authors';
 import { authorUrl } from '@lib/urls';
 import AppIcon from '@components/ui/AppIcon.astro';
@@ -15,9 +16,19 @@ const { author, class: className = '' } = Astro.props;
   aria-label="About the author"
   class={`my-10 flex flex-col gap-4 rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:p-6 ${className}`}
 >
-  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sunrise font-display text-lg font-bold text-white shadow-sm">
-    {author.initials}
-  </div>
+  {author.avatar ? (
+    <Image
+      src={author.avatar}
+      alt={author.name}
+      width={112}
+      height={112}
+      class="h-14 w-14 shrink-0 rounded-2xl object-cover shadow-sm"
+    />
+  ) : (
+    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sunrise font-display text-lg font-bold text-white shadow-sm">
+      {author.initials}
+    </div>
+  )}
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
       <a
@@ -33,12 +44,25 @@ const { author, class: className = '' } = Astro.props;
     <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
       {author.bio}
     </p>
-    <a
-      href={authorUrl(author.id)}
-      class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] hover:underline"
-    >
-      <span>View all guides by {author.id === 'team' ? 'Editorial Team' : author.name}</span>
-      <AppIcon name="arrow-right" class="h-3.5 w-3.5" />
-    </a>
+    <div class="mt-2 flex flex-wrap items-center gap-4">
+      <a
+        href={authorUrl(author.id)}
+        class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--link)] hover:underline"
+      >
+        <span>View all guides by {author.id === 'team' ? 'Editorial Team' : author.name}</span>
+        <AppIcon name="arrow-right" class="h-3.5 w-3.5" />
+      </a>
+      {author.socials?.instagram && (
+        <a
+          href={author.socials.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--link)] hover:underline"
+        >
+          <span>Instagram</span>
+          <AppIcon name="external-link" class="h-3 w-3" />
+        </a>
+      )}
+    </div>
   </div>
 </aside>

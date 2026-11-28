@@ -93,6 +93,9 @@ export function buildBlogPostingSchema(params: {
           '@type': 'Person',
           name: params.author.name,
           url: absoluteUrl(authorUrl(params.author.id)),
+          ...(params.author.socials?.instagram
+            ? { sameAs: [params.author.socials.instagram] }
+            : {}),
         },
     publisher: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: {
@@ -175,6 +178,9 @@ export function buildProfilePageSchema(author: AuthorMeta): Record<string, unkno
       name: author.name,
       description: author.bio,
       url: absoluteUrl(authorUrl(author.id)),
+      ...(!isOrg && author.socials?.instagram
+        ? { sameAs: [author.socials.instagram] }
+        : {}),
     },
   };
 }

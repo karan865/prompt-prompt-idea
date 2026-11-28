@@ -64,7 +64,7 @@ if (ads) {
 <div class={`not-prose my-7 space-y-8 ${className}`}>
   {chunks.map((chunk, chunkIdx) => (
     <>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
         {chunk.map((entry) => (
           <PromptCard
             item={entry.item}

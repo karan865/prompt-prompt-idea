@@ -1,6 +1,6 @@
 # India Target Keywords: PhotoPromptIdeas.com
 
-**Date:** 27 Nov 2026
+**Date:** 27 Nov 2026 · **SERP check update:** 29 Nov 2026 (10 P1 topics, dekho [Section 2B](#2b-serp-check-results-29-nov-2026))
 **Source:** `raw-keywords/india/` ke 40 Semrush CSV (database `in`, snapshot 7 Nov 2026). 3,921 unique keywords dobara scan kiye.
 **Result:** **109 post/page topics**. Har topic me 1 main keyword + supporting keywords, total **1,183 keywords**.
 **Saath wali file:** `india-target-keywords.csv` me yahi sab data hai (Excel/Semrush ke liye).
@@ -63,52 +63,87 @@
 
 ---
 
+## 2B. SERP check results (29 Nov 2026)
+
+P1 ke 10 top topics ka Google India SERP check kiya gaya. Har keyword ke top 10 results dekhe gaye (DR, age, UGC), aur competitor pages ko live khol ke content check kiya gaya. Poori report: [india-serp-analysis-report.md](../../reports/india-serp-analysis-report.md). Raw SERP data: `india - SERP data/` folder.
+
+**Status ka matlab:**
+
+| Status | Matlab |
+|---|---|
+| ✅ **WRITE** | Post likhna hai. Top 10 realistic hai |
+| ⚠️ **WRITE (long-tail first)** | Post likhna hai, lekin head term ka top 10 6+ mahine me aayega. Pehle long-tail par rank karega |
+| ❌ **NO POST (skip)** | Abhi post nahi likhna. Reason topic section me hai |
+| ❌ **NO POST (merge)** | Alag post nahi likhna. Keywords dusre post me merge karne hain |
+| 🟢 **PUBLISHED** | Post live hai |
+
+| Order | ID | Main keyword | Vol | Semrush KD | SBMM KD | Abhi | Weak slots | Top-5 weak | Beatable slots | Top 10 chance | Status | Reason (short) |
+|---|---|---|---:|---:|---:|---:|---|---|---|---|---|---|
+| 1 | [A37](#a37) | `prompt for men` | 2,400 | 4 | 42 | 67% | **10/10** | **5/5** | 7-8 | **High** (#3-6) | ✅ **WRITE · Week 1** | Top 10 ki saari sites DR 0-25 aur 1-8 mahine purani hain. SBMM: "Very easy win" |
+| 2 | [A35](#a35) | `saree prompt for gemini` | 8,100 | 7 | 44 | 35% | 6/8 | 4/5 | 4 | **High** (#1-5) | ✅ **WRITE · Week 1** | #1 DR 5, #2 DR 1, #4 DR 0 (login wall). Trend gir raha hai, isliye jaldi likhna hai |
+| 3 | [B01](#b01) | `shiv good morning images` | 8,100 | 8 | 54 | 83% | 5/7 | **5/5** | 3 | **High** (#4-7) | ✅ **WRITE · Week 2** | #2 par DR 0 site hai. Evergreen. Competitors purane (2022-2024) hain |
+| 4 | [B18](#b18) | `good night image in bengali` | 1,000 | 6 | 61 | 100% | 7/10 | 4/5 | 2-3 | **Medium-High** | ✅ **WRITE · Week 2** (sirf GN) | Competitors sirf images ya sirf text dete hain, aur count jhoota hai (999+ bolke ~28 images). #4 ab betting site hai. GM Bengali alag post banega |
+| 5 | [B06](#b06) | `good morning image god` | 1,900 | 13 | 72 | 79% | 6/10 | 4/5 | 3 | **Medium** | ✅ **WRITE · Week 3** (hub) | `pikxal.in` 1 mahine purani hokar #3 par hai. 2 dedicated pages kamzor hain |
+| 6 | [B08](#b08) | `sunday good morning images with quotes` | 1,600 | 10 | 65 | 47% | 5/7 | 4/5 | 2 | **Medium** | ✅ **WRITE · Week 3** | Competitors ke paas quotes nahi hain, sirf images/captions |
+| 7 | [B13](#b13) | `good morning images in hindi` | 135,000 | 13 | 71 | 81% | 6/10 | 4/5 | 2-3 | **Low** (head) / **Medium** (long-tail) | ⚠️ **WRITE (long-tail first) · Week 5-6** | Bahut bada volume, page 2 tak bhari competition. Cluster banne ke baad likho |
+| — | [A52](#a52) | `instagram prompts` | 6,600 | 9 | 61 | 28% | 4/10 | 3/5 | 2 | **Low** | ❌ **NO POST (skip)** | Trend gir raha hai (28%), intent mixed hai, `meta.ai` (DR 86) jaise strong domains top 5 me hain |
+| — | [A08](#a08) | `couple prompt chatgpt` | 14,800 | 12 | 37 | 52% | 5/9 | 3/5 | — | — | ❌ **NO POST (merge into A09)** | Cannibalization: published A09 post isi keyword ko target kar rahi hai, aur dono SERPs me 6 sites common hain |
+| — | [A09](#a09) | `couple prompt` | 49,500 | 10 | — | 55% | — | — | — | — | 🟢 **PUBLISHED** | `couple-photo-prompts` live hai. A08 ke keywords isme jodne hain |
+
+**Weak slot** = DR ≤ 20, ya UGC (Pinterest/Instagram/ShareChat/Facebook), ya off-topic page, ya 12 mahine se nayi site.
+**Beatable slots** = top 10 ke woh dedicated (non-UGC) pages jo low DR, nayi site ya kamzor content ki wajah se hamari achhi post se haar sakte hain. Pinterest slots hata nahi sakte, isliye unhe yahan nahi gina.
+**Semrush KD vs SBMM KD:** SBMM KD me Pinterest (DR 97) aur Facebook (DR 100) ki authority bhi judti hai, isliye greeting keywords me woh 61-72 dikhata hai. Un slots ke neeche DR 0-10 sites rank kar rahi hain, to asli competition Semrush KD ke kareeb hai.
+
+> **Pending SERP check:** B18 ke Good Morning Bengali keywords (`bangla good morning image`, `good morning image bengali`, `good morning image in bengali`, 12,100 har ek) aur B06 ke din-wise god keywords (KD 28). Inka SERP alag check karna hai.
+
+---
+
 ## 3. Writing order (index)
 
 ### P1: Main KD 0-14. Sabse pehle likho (Month 1-2).
 
-| ID | Post topic | Main keyword | Vol | KD | Abhi | Keywords | Topic volume |
-|---|---|---|---|---|---|---|---|
-| [A09](#a09) | Gemini AI Couple Photo Prompts (PILLAR) | `couple prompt` | 49,500 | 10 | 55% | 60 | 370,070 |
-| [B13](#b13) | Good Morning Images in Hindi (PILLAR) | `good morning images in hindi` | 135,000 | 13 | 81% | 7 | 172,590 |
-| [B06](#b06) | God Good Morning Images (Hub) | `good morning image god` | 1,900 | 13 | 79% | 15 | 76,650 |
-| [B18](#b18) | Bengali Good Morning & Good Night Images | `good night image in bengali` | 1,000 | 6 | 100% | 7 | 75,600 |
-| [A52](#a52) | Instagram Trending / Viral Prompts | `instagram prompts` | 6,600 | 9 | 28% | 33 | 71,810 |
-| [B08](#b08) | Sunday Good Morning Images with Quotes | `sunday good morning images with quotes` | 1,600 | 10 | 47% | 5 | 53,490 |
-| [A08](#a08) | ChatGPT Couple Photo Prompts | `couple prompt chatgpt` | 14,800 | 12 | 52% | 25 | 45,190 |
-| [B01](#b01) | Shiv / Mahadev Good Morning Images | `shiv good morning images` | 8,100 | 8 | 83% | 7 | 41,810 |
-| [A35](#a35) | Saree Photo Prompts | `saree prompt for gemini` | 8,100 | 7 | 35% | 6 | 30,020 |
-| [A37](#a37) | Gemini AI Prompts for Men / Boys | `prompt for men` | 2,400 | 4 | 67% | 12 | 25,450 |
-| [A34](#a34) | Hairstyle Prompts for Men | `chatgpt hairstyle prompt male` | 2,900 | 11 | 68% | 14 | 25,420 |
-| [B24](#b24) | Attitude Girl Images, DP & Shayari | `stylish attitude girl images for fb profile pic` | 3,600 | 3 | 71% | 7 | 24,280 |
-| [B10](#b10) | Wednesday Good Morning Images with Quotes | `wednesday good morning images with quotes` | 590 | 13 | 67% | 2 | 18,690 |
-| [B26](#b26) | Love Shayari Images | `romantic love shayari image` | 1,000 | 14 | 40% | 2 | 15,800 |
-| [A50](#a50) | Aesthetic & Stylish Photo Prompts | `aesthetic prompt` | 3,600 | 14 | 81% | 10 | 15,480 |
-| [A17](#a17) | Brother & Sister Prompts | `brother sister prompt` | 4,400 | 11 | 40% | 12 | 13,630 |
-| [A45](#a45) | 4K / HD Photo Enhance Prompts (Blur to Clear) | `4k photo prompt` | 720 | 9 | 63% | 16 | 10,370 |
-| [B25](#b25) | Sad Shayari Images | `sad shayari image boy` | 880 | 14 | 42% | 4 | 10,180 |
-| [A04](#a04) | Indian Wedding / Marriage Couple Prompts | `marriage prompt gemini` | 1,000 | 3 | 29% | 10 | 9,650 |
-| [A18](#a18) | Friends / Best Friend Prompts | `friends prompt for gemini` | 1,600 | 13 | 30% | 7 | 9,610 |
-| [G1](#g1) | Best Free AI Image Generators (Guide) | `best image generating ai` | 3,600 | 11 | 100% | 3 | 9,600 |
-| [A48](#a48) | Selfie / Mirror Selfie Prompts | `chatgpt prompts for pictures of yourself` | 1,600 | 11 | 29% | 5 | 8,210 |
-| [A43](#a43) | Oil Painting / Art Style Prompts | `oil painting prompt` | 1,900 | 13 | 51% | 3 | 7,890 |
-| [B04](#b04) | Hanuman Ji Good Morning Images | `good morning images with hanuman ji` | 590 | 2 | 94% | 3 | 7,790 |
-| [A02](#a02) | Passport Size Photo AI Prompt (Gemini) | `prompt for passport size photo` | 720 | 14 | 89% | 7 | 7,580 |
-| [A46](#a46) | Background Change Prompts | `background change prompt for gemini` | 880 | 12 | 53% | 7 | 6,440 |
-| [A39](#a39) | Car & Bike Photo Prompts | `car prompt` | 1,300 | 12 | 61% | 5 | 5,860 |
-| [C6](#c6) | Captions for Candid Photos | `captions for candid photos` | 2,900 | 11 | 38% | 3 | 5,080 |
-| [C9](#c9) | Marathi Comments for Photos | `marathi photo status attitude` | 1,600 | 14 | 94% | 4 | 4,480 |
-| [A44](#a44) | Cinematic Photo Prompts | `cinematic prompt` | 1,600 | 14 | 83% | 3 | 4,390 |
-| [A49](#a49) | DP / Profile Picture Prompts | `dp prompt` | 1,900 | 7 | 55% | 3 | 3,680 |
-| [B15](#b15) | Good Morning Images in Kannada | `good morning kannada images` | 3,600 | 12 | 81% | 1 | 3,600 |
-| [A24](#a24) | Mahadev / Shiva & Mahashivratri Prompts | `mahadev prompt` | 1,000 | 11 | 51% | 5 | 3,560 |
-| [G2](#g2) | Image to Animation AI (Guide) | `image to animation ai` | 2,900 | 8 | 64% | 1 | 2,900 |
-| [C3](#c3) | Indian Engagement / Reception / Pre-Wedding Photo Poses & Captions | `reception photo pose` | 880 | 12 | 60% | 3 | 2,760 |
-| [B16](#b16) | Good Morning Images in Punjabi | `good morning images in punjabi` | 2,400 | 6 | 83% | 1 | 2,400 |
-| [A03](#a03) | Anniversary Photo Prompts | `anniversary prompt` | 1,000 | 10 | 20% | 4 | 2,350 |
-| [A36](#a36) | AI Photo Prompts for Women / Girls | `prompt for women` | 1,300 | 7 | 36% | 2 | 2,300 |
-| [C8](#c8) | Photo Memory Quotes | `timeline cover photo quotes` | 880 | 12 | 81% | 2 | 1,760 |
-| [A38](#a38) | Gym Photo Prompts | `gym prompt for gemini` | 720 | 10 | 36% | 2 | 1,600 |
+| ID | Post topic | Main keyword | Vol | KD | Abhi | Keywords | Topic volume | SERP status (29 Nov) |
+|---|---|---|---|---|---|---|---|---|
+| [A09](#a09) | Gemini AI Couple Photo Prompts (PILLAR) | `couple prompt` | 49,500 | 10 | 55% | 60 | 370,070 | **🟢 PUBLISHED** |
+| [B13](#b13) | Good Morning Images in Hindi (PILLAR) | `good morning images in hindi` | 135,000 | 13 | 81% | 7 | 172,590 | **⚠️ WRITE (long-tail first) · Wk 5-6** |
+| [B06](#b06) | God Good Morning Images (Hub) | `good morning image god` | 1,900 | 13 | 79% | 15 | 76,650 | **✅ WRITE (hub) · Wk 3** |
+| [B18](#b18) | Bengali Good Morning & Good Night Images | `good night image in bengali` | 1,000 | 6 | 100% | 7 | 75,600 | **✅ WRITE (sirf GN) · Wk 2** |
+| [A52](#a52) | Instagram Trending / Viral Prompts | `instagram prompts` | 6,600 | 9 | 28% | 33 | 71,810 | **❌ NO POST (skip)** |
+| [B08](#b08) | Sunday Good Morning Images with Quotes | `sunday good morning images with quotes` | 1,600 | 10 | 47% | 5 | 53,490 | **✅ WRITE · Wk 3** |
+| [A08](#a08) | ChatGPT Couple Photo Prompts | `couple prompt chatgpt` | 14,800 | 12 | 52% | 25 | 45,190 | **❌ NO POST (merge into A09)** |
+| [B01](#b01) | Shiv / Mahadev Good Morning Images | `shiv good morning images` | 8,100 | 8 | 83% | 7 | 41,810 | **✅ WRITE · Wk 2** |
+| [A35](#a35) | Saree Photo Prompts | `saree prompt for gemini` | 8,100 | 7 | 35% | 6 | 30,020 | **✅ WRITE · Wk 1** |
+| [A37](#a37) | Gemini AI Prompts for Men / Boys | `prompt for men` | 2,400 | 4 | 67% | 12 | 25,450 | **✅ WRITE · Wk 1** |
+| [A34](#a34) | Hairstyle Prompts for Men | `chatgpt hairstyle prompt male` | 2,900 | 11 | 68% | 14 | 25,420 | Not checked |
+| [B24](#b24) | Attitude Girl Images, DP & Shayari | `stylish attitude girl images for fb profile pic` | 3,600 | 3 | 71% | 7 | 24,280 | Not checked |
+| [B10](#b10) | Wednesday Good Morning Images with Quotes | `wednesday good morning images with quotes` | 590 | 13 | 67% | 2 | 18,690 | Not checked |
+| [B26](#b26) | Love Shayari Images | `romantic love shayari image` | 1,000 | 14 | 40% | 2 | 15,800 | Not checked |
+| [A50](#a50) | Aesthetic & Stylish Photo Prompts | `aesthetic prompt` | 3,600 | 14 | 81% | 10 | 15,480 | Not checked |
+| [A17](#a17) | Brother & Sister Prompts | `brother sister prompt` | 4,400 | 11 | 40% | 12 | 13,630 | Not checked |
+| [A45](#a45) | 4K / HD Photo Enhance Prompts (Blur to Clear) | `4k photo prompt` | 720 | 9 | 63% | 16 | 10,370 | Not checked |
+| [B25](#b25) | Sad Shayari Images | `sad shayari image boy` | 880 | 14 | 42% | 4 | 10,180 | Not checked |
+| [A04](#a04) | Indian Wedding / Marriage Couple Prompts | `marriage prompt gemini` | 1,000 | 3 | 29% | 10 | 9,650 | Not checked |
+| [A18](#a18) | Friends / Best Friend Prompts | `friends prompt for gemini` | 1,600 | 13 | 30% | 7 | 9,610 | Not checked |
+| [G1](#g1) | Best Free AI Image Generators (Guide) | `best image generating ai` | 3,600 | 11 | 100% | 3 | 9,600 | Not checked |
+| [A48](#a48) | Selfie / Mirror Selfie Prompts | `chatgpt prompts for pictures of yourself` | 1,600 | 11 | 29% | 5 | 8,210 | Not checked |
+| [A43](#a43) | Oil Painting / Art Style Prompts | `oil painting prompt` | 1,900 | 13 | 51% | 3 | 7,890 | Not checked |
+| [B04](#b04) | Hanuman Ji Good Morning Images | `good morning images with hanuman ji` | 590 | 2 | 94% | 3 | 7,790 | Not checked |
+| [A02](#a02) | Passport Size Photo AI Prompt (Gemini) | `prompt for passport size photo` | 720 | 14 | 89% | 7 | 7,580 | Not checked |
+| [A46](#a46) | Background Change Prompts | `background change prompt for gemini` | 880 | 12 | 53% | 7 | 6,440 | Not checked |
+| [A39](#a39) | Car & Bike Photo Prompts | `car prompt` | 1,300 | 12 | 61% | 5 | 5,860 | Not checked |
+| [C6](#c6) | Captions for Candid Photos | `captions for candid photos` | 2,900 | 11 | 38% | 3 | 5,080 | Not checked |
+| [C9](#c9) | Marathi Comments for Photos | `marathi photo status attitude` | 1,600 | 14 | 94% | 4 | 4,480 | Not checked |
+| [A44](#a44) | Cinematic Photo Prompts | `cinematic prompt` | 1,600 | 14 | 83% | 3 | 4,390 | Not checked |
+| [A49](#a49) | DP / Profile Picture Prompts | `dp prompt` | 1,900 | 7 | 55% | 3 | 3,680 | Not checked |
+| [B15](#b15) | Good Morning Images in Kannada | `good morning kannada images` | 3,600 | 12 | 81% | 1 | 3,600 | Not checked |
+| [A24](#a24) | Mahadev / Shiva & Mahashivratri Prompts | `mahadev prompt` | 1,000 | 11 | 51% | 5 | 3,560 | Not checked |
+| [G2](#g2) | Image to Animation AI (Guide) | `image to animation ai` | 2,900 | 8 | 64% | 1 | 2,900 | Not checked |
+| [C3](#c3) | Indian Engagement / Reception / Pre-Wedding Photo Poses & Captions | `reception photo pose` | 880 | 12 | 60% | 3 | 2,760 | Not checked |
+| [B16](#b16) | Good Morning Images in Punjabi | `good morning images in punjabi` | 2,400 | 6 | 83% | 1 | 2,400 | Not checked |
+| [A03](#a03) | Anniversary Photo Prompts | `anniversary prompt` | 1,000 | 10 | 20% | 4 | 2,350 | Not checked |
+| [A36](#a36) | AI Photo Prompts for Women / Girls | `prompt for women` | 1,300 | 7 | 36% | 2 | 2,300 | Not checked |
+| [C8](#c8) | Photo Memory Quotes | `timeline cover photo quotes` | 880 | 12 | 81% | 2 | 1,760 | Not checked |
+| [A38](#a38) | Gym Photo Prompts | `gym prompt for gemini` | 720 | 10 | 36% | 2 | 1,600 | Not checked |
 
 ### P2: Main KD 15-19. P1 ke baad likho (Month 2-4).
 
@@ -374,6 +409,46 @@
 
 **Priority:** P1 · **Keywords:** 25 · **Topic volume:** 45,190 · **KD range:** 0-30
 
+> **SERP status (29 Nov 2026): ❌ NO POST (merge into A09) · Is topic par alag post nahi likhna**
+
+**SERP check data** (source: [7. couple-prompt-chatgpt-SERP-CHECK.md](india%20-%20SERP%20data/7.%20couple-prompt-chatgpt-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 37/100 (Off-page 21, On-page 61) |
+| SBMM opportunity | **Moderate** · Avg DR: **62** · DR ≤20: **1 of 8** · Brand query: **Yes** (SBMM ke hisaab se harder) |
+| Weak slots (template) | 5/9 · Top 5: 3/5 |
+| Google results | ~43.3M |
+| SERP features | AI Overview, Short videos/videos, PASF |
+| PASF | couple prompt chatgpt Indian, trending, married, realistic, traditional, South Indian, generator, black and white |
+
+**Top results (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) |
+|---|---|---:|---|---|---|
+| 1 | `vibemeai.net` | 26 | 10 mo | Prompt page | Homepage ab AI music-video generator hai, prompt page nahi mila |
+| 2 | `promptpin.in` | 9 | 5 mo | Prompt article | Sabse strong: Indian couples, ~23-30 prompts images ke saath, copy button, 28 Nov 2026 ko update |
+| 3 | `fotoowl.ai` | 61 | 36 mo | Blog | "10 ChatGPT prompts for Indian wedding couple photos". SERP me maujood hai, agent khol nahi paya |
+| 4 | `instagram.com` | 100 | — | UGC | — |
+| 5 | `seaart.ai` | 71 | 45 mo | Blog | 30 prompts images ke saath, brand promotion. Mushkil |
+| 6 | `instagram.com` | 100 | — | UGC reel | — |
+| 7 | `blog.stackfindover.com` | 56 | 26 mo | Blog | Post nahi mila |
+| 8 | `facebook.com` | 100 | — | UGC reel | — |
+| 9 | `media.io` | 75 | 14 yr | AI tool | Brand tool |
+
+**Reason (kyun alag post NAHI likhna): cannibalization**
+1. Hamari **published** A09 post (`couple-photo-prompts`, "70+ Couple AI Photo Prompts for Gemini & ChatGPT") already `couple prompt chatgpt` ko supporting keyword ki tarah target kar rahi hai. Post me "ChatGPT" 35 baar aata hai.
+2. `couple prompt` aur `couple prompt chatgpt` ke SERPs me **6 sites common hain**: `promptpin.in`, `seaart.ai`, `fotoowl.ai`, `instagram.com`, `blog.stackfindover.com`, `media.io`. Iska matlab Google dono ko **ek hi intent** maanta hai.
+3. Do alag post likhe to dono ek-dusre se ladenge aur dono kamzor rank karenge.
+4. Waise bhi ye SERP itna aasaan nahi hai: avg DR 62, aur sirf 1 site DR ≤ 20.
+
+**Kya karna hai (A09 post me):**
+- H2 jodo: **"ChatGPT Couple Prompts (Indian)"** (`couple prompt chatgpt indian` 4,400)
+- FAQ me jodo: "ChatGPT me couple photo kaise banaye?" aur "ChatGPT vs Gemini couple prompt me kya fark hai?"
+- Bache hue **47 sample photos** poore karo (74 me se 27 hi bane hain)
+- Neeche ke saare 24 supporting keywords A09 ke H2/H3/FAQ me use karo
+- 4-6 hafte baad Search Console me A09 ki `couple prompt chatgpt` par position dekho. Agar Google alag intent dikhaye, tabhi alag post socho
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -413,6 +488,9 @@
 ### A09 · Gemini AI Couple Photo Prompts (PILLAR)
 
 **Priority:** P1 · **Keywords:** 60 · **Topic volume:** 370,070 · **KD range:** 4-30 · **Note:** Sabse bada India cluster
+
+> **Status (29 Nov 2026): 🟢 PUBLISHED** · slug `couple-photo-prompts` · "70+ Couple AI Photo Prompts for Gemini & ChatGPT"
+> **SERP update:** A08 (`couple prompt chatgpt`) ka alag post **nahi** banega. Uske saare keywords isi post me merge karne hain, kyunki dono SERPs me 6 sites common hain (detail A08 section me). Pending kaam: "ChatGPT Couple Prompts (Indian)" H2, ChatGPT FAQ, aur bache hue 47 sample photos.
 
 **Main keyword**
 
@@ -1093,6 +1171,38 @@
 
 **Priority:** P1 · **Keywords:** 6 · **Topic volume:** 30,020 · **KD range:** 6-25 · **Note:** C2 (saree poses) se link
 
+> **SERP status (29 Nov 2026): ✅ WRITE · Week 1 · Top 10 chance: High (target #1-#5)**
+
+**SERP check data** (source: [9. saree-prompt-for-gemini-SERP-CHECK.md](india%20-%20SERP%20data/9.%20saree-prompt-for-gemini-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 44/100 (Off-page **32**, On-page 65) |
+| SBMM opportunity | **Very easy win** · Avg DR: **34** · DR ≤20: **4 of 7** · Youngest site: 8m 16d · Brand query: No |
+| Weak slots (template) | **6/8** · Top 5: **4/5** |
+| Google results | ~1.8M |
+| SERP features | AI Overview, Images, Short videos, Videos, News, Shopping tab, PASF |
+| PASF | saree prompt for chatgpt, prompt for saree look for girl, traditional saree prompt for girl, prompt for gemini girl in saree instagram, ...copy and paste, ...modern saree |
+
+**Top results (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `auraprompt.in` | 5 | 2-8 mo | Hub / collection | ~15 chhote posts ka hub. Onam kasavu, South Indian aur retro saree ka achha coverage, lekin hub page khud thin hai | Medium |
+| 2 | `aiprompts.buzz` | 1 | 1 mo | Prompt list | "100+" bolta hai, sirf 10 prompts hain. Keyword stuffing, popups | **Aasaan** |
+| 3 | `instagram.com` | 100 | — | UGC | — | Fixed slot |
+| 4 | `aipromy.com` | 0 | 2 mo | Prompt collection | **Login wall** (copy ke liye account chahiye). Prompts me `[DESCRIBE SUBJECT]` placeholders | **Aasaan** |
+| 5 | `media.io` | 75 | 14 yr | AI generator app | Brand tool page | Mushkil |
+| 6 | `instagram.com` | 100 | — | UGC post | — | Fixed slot |
+| 7 | `art8ai.com` | 3 | 4 mo | Prompt article | "Green saree" ka koi page nahi mila | **Aasaan** |
+| 8 | `chatcut.io` | 52 | 23 mo | Blog (partial intent) | General Gemini prompts. Live check nahi hua | Medium |
+
+**Reason (kyun likhna hai):** #1, #2 aur #4 par DR 0-5 wali 1-8 mahine purani sites hain. Inka content kamzor hai: login wall, jhoote "100+" headlines, aur ek page jo milta hi nahi. Ek saaf post bina login ke inme se 3-4 ko beat kar sakti hai.
+
+**Kaise jeetna hai:** 30-40 saree prompts likho, har ek ke saath sample photo. Saree type ke hisaab se sections: Banarasi, Kanjeevaram, Kerala kasavu, Nauvari, chiffon/party, black, red bridal, retro. Har prompt par copy button ho, login na ho. Page par "Updated" date dikhao. C2 (saree poses) ko link karo.
+
+**Dhyan rahe:** Main keyword ka trend 35% par hai (peak nikal gaya). `saree prompt` (9,900, 63%) zinda hai, isliye title broad rakho: "Saree Prompt for Gemini & ChatGPT".
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -1130,6 +1240,39 @@
 ### A37 · Gemini AI Prompts for Men / Boys
 
 **Priority:** P1 · **Keywords:** 12 · **Topic volume:** 25,450 · **KD range:** 3-17
+
+> **SERP status (29 Nov 2026): ✅ WRITE · Week 1 · Top 10 chance: High (target #3-#6)**
+
+**SERP check data** (source: [10. prompt-for-men-SERP-CHECK.md](india%20-%20SERP%20data/10.%20prompt-for-men-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 42-43/100 (Off-page **24**, On-page 77) |
+| SBMM opportunity | **Very easy win** · Avg DR top 10: **27** · DR ≤20: **6 of 10** · Brand query: No |
+| Weak slots (template) | **10/10** · Top 5: **5/5** |
+| Google results | ~347M |
+| SERP features | AI Overview, Images, Short videos, Videos, Shopping tab, PASF |
+
+**Top 10 (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `promptplum.com` | 16 | 8 mo | Prompt library | 401 prompts ka dawa, ~30 dikhte hain (paginated). Images aur copy button hain | Mushkil (quantity) |
+| 2 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 3 | `faymas.in` | 25 | 2 mo | UGC listing | Prompt text listing me hi nahi hai, copy button nahi | **Aasaan** |
+| 4 | `promptpin.in` | 9 | 1-5 mo | Prompt article | "175+" ka dawa, ~20 visible. Garbled words, boilerplate repeat. 28 Nov 2026 ko update | Medium |
+| 5 | `instagram.com` | 100 | — | UGC reels | — | Fixed slot |
+| 6 | `localbanana.io` | 21 | 6 mo | AI gallery | Men's prompts ka page nahi mila, generic art | **Aasaan** |
+| 7 | `aiprompts.buzz` | 1 | 1 mo | Prompt list | "100+" ka dawa, ~10 visible. 2 prompts ka text same, popup ads | **Aasaan** |
+| 8 | `art8ai.com` | 3 | 4 mo | Prompt archive | Live check nahi hua | Likely aasaan |
+| 9 | `totalaiprompt.in` | 0 | 2 mo | Category page | Live check nahi hua | Likely aasaan |
+| 10 | `aixplore.in` / `digitalkosha.in` | 0-1 | 4-8 mo | Prompt gallery | Do captures me alag site. Check nahi hua | Likely aasaan |
+
+**Reason (kyun likhna hai):** Ye pura SERP 0-8 mahine purani, DR 0-25 sites ka hai, to Google is SERP me naye domain ko already jagah de raha hai. Zyada tar pages ka headline number jhoota hai (100+ bolke 10 dete hain), ya prompt text hi nahi dete.
+
+**Kaise jeetna hai:** 40-60 original, tested prompts likho, har prompt ke saath real sample photo aur copy button. Indian looks rakho: kurta/sherwani, Royal Enfield/bike, gym, streetwear, office formal, beard styles. Title me "Gemini & ChatGPT" dono daalo. A52 ka "Instagram trending" angle ek H2 bana do.
+
+**Dhyan rahe:** Gemini wale supporting keywords spike type hain (abhi 1-12%). Main `prompt for men` (67%) aur `men prompt` (79%) zinda hain, isliye inhi par focus karo.
 
 **Main keyword**
 
@@ -1469,6 +1612,42 @@
 
 **Priority:** P1 · **Keywords:** 33 · **Topic volume:** 71,810 · **KD range:** 3-30
 
+> **SERP status (29 Nov 2026): ❌ NO POST (skip) · Abhi post nahi likhna · 3 mahine baad (Mar 2027) dobara check**
+
+**SERP check data** (source: [5. instagram-prompts-SERP-CHECK.md](india%20-%20SERP%20data/5.%20instagram-prompts-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 61/100 |
+| GSV (SBMM) | 9,900/mo · CPC $3.47 · Competition Low · Trend "Increasing" (SBMM). Semrush IN abhi demand sirf **28%** |
+| Weak slots (template) | **4/10** · Top 5: 3/5 |
+| Google results | ~193M |
+| SERP features | AI Overview, Videos, Images, Short videos, Forums tab |
+| Intent | **Mixed**: (1) Instagram photo/Reel/caption ke liye AI prompts, (2) Instagram ka in-app "Prompt" feature (Reels caption question, broadcast channel *Add > Prompt*) |
+
+**Top 10 (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `instagram.com` (@prompts.ig) | 100 | — | UGC profile | — | Fixed slot |
+| 2 | `meta.ai` | **86** | — | Official guide | 403 diya, check nahi hua. Official Meta article | Mushkil |
+| 3 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 4 | `allaiprompthub.in` | 0 | — | Category page | ~18 cards, templated titles, copy button nahi | **Aasaan** |
+| 5 | `keywordseverywhere.com` | — | 2009 se | Blog | 3 caption/carousel templates, ~400 words. Content thin, lekin domain strong | Medium |
+| 6 | `trendprompt.in` | — | — | Prompt gallery | ~150+ titles, "Load more" | Medium |
+| 7 | `dressingschool.com` | 3 | 18 mo | Blog | ~26 prompts images ke saath, original likhawat, named author, 16 Oct 2026 | **Mushkil** (content) |
+| 8 | `gptimg2.ai` | — | 3 mo | Blog | Live check nahi hua | Medium |
+| 9 | `media.io` | 75 | 14 yr | AI tool | Brand tool | Mushkil |
+| 10 | `narrato.io` | — | 2019 se | Blog | Live check nahi hua | Medium |
+
+**Reason (kyun post NAHI likhna):**
+1. **Trend gir raha hai.** Main keyword 28%, aur supporting keywords bhi mar rahe hain: `instagram trending photo prompt` 11%, `...copy and paste` 7%, `instagram trending ai photo prompt` 3%, `trending prompt in instagram ai photo` 5%.
+2. **Intent mixed hai.** Google do alag cheezein dikhata hai (AI photo prompts aur Instagram ka in-app feature), to ek post dono ko satisfy nahi karegi.
+3. **Strong domains top 5 me hain:** `meta.ai` (DR 86) aur `keywordseverywhere.com`. Sirf 4/10 weak slots, jisme 2 UGC hain.
+4. `dressingschool.com` jaisa achha content pehle se rank kar raha hai.
+
+**Iske keywords ka kya karna hai:** "Instagram trending AI photo prompts" ko A37 (men) aur A35 (saree) posts me ek **H2 section** bana do. Alag post 3 mahine baad trend dobara check karke hi socho.
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -1790,6 +1969,38 @@
 
 **Priority:** P1 · **Keywords:** 7 · **Topic volume:** 41,810 · **KD range:** 5-28
 
+> **SERP status (29 Nov 2026): ✅ WRITE · Week 2 · Top 10 chance: High (target #4-#7)**
+
+**SERP check data** (source: [8. shiv-good-morning-images-SERP-CHECK.md](india%20-%20SERP%20data/8.%20shiv-good-morning-images-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 54/100 (Off-page 53, On-page 56) |
+| SBMM opportunity | **Easy win** · Avg DR: **49** · DR ≤20: **2 of 6** · Brand query: No |
+| Weak slots (template) | 5/7 · Top 5: **5/5** (11/16 including extra results) |
+| Google results | ~44.2M |
+| SERP features | Image pack, AI Overview, Short videos, PAA, PASF |
+| PAA | How to happy Lord Shiva? · What are some good images of Lord Shiva? · When Mahadev bless you quotes? · How to create a photo with Lord Shiva? |
+| PASF | Shiv GM images with quotes, Lord Shiva GM images for WhatsApp, Shiv GM images HD / HD download / 1080p, Good morning Lord Shiva blessings, **Monday Lord Shiva good morning images** |
+
+**Top results (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 2 | `goodmorninggodimages.in` | **0** | — | Image post | ~100+ images, har ek par download, GIFs. Captions repeat, koi date nahi, uploads 2024 ke | Medium (#2 shuru me nahi milega) |
+| 3 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 4 | `goodmorningwishes.in` | 3 | 2021 se | Image post | ~75 images, zyada tar 640px thumbnails. Uploads 2022 ke | **Aasaan** |
+| 5 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 6 | `goodmorningimages.io` | — | 1y 11m | AI gallery | AI images, site par 2,900+ images | Medium |
+| 7 | `wishescompanion.com` | — | 2020 se | Image post | ~50 images, download nahi. Oct 2023 se update nahi hua | **Aasaan** |
+
+**Reason (kyun likhna hai):** #2 par DR 0 site ka hona batata hai ki yahan backlinks nahi, images aur content jeet rahe hain. #4 aur #7 stale hain (2022/2023). Demand evergreen hai (83%), aur Monday, Sawan aur Mahashivratri par spike aata hai.
+
+**Kaise jeetna hai:** 60-100 HD original images (1080px+, WebP), har image par dikhne wala download button. Sections: Har Har Mahadev, Om Namah Shivay, **Somvar special**, Shiv Parivar, Mahakal, Hindi quotes, English quotes, Sawan. "Updated" date dikhao. B06 hub aur B13 pillar ko link karo.
+
+**Timing:** Agli Mahashivratri (Feb-Mar 2027) se 4-6 hafte pehle ye post index ho jaani chahiye.
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -1883,6 +2094,39 @@
 
 **Priority:** P1 · **Keywords:** 15 · **Topic volume:** 76,650 · **KD range:** 6-29 · **Note:** B01-B05 ka hub
 
+> **SERP status (29 Nov 2026): ✅ WRITE (hub) · Week 3 (B01 ke baad) · Top 10 chance: Medium**
+
+**SERP check data** (source: [3. good-morning-image-god-SERP-CHECK.md](india%20-%20SERP%20data/3.%20good-morning-image-god-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | **72/100** (keyword data load nahi hua) |
+| Weak slots (template) | 6/10 · Top 5: 4/5 |
+| Google results | ~588M |
+| SERP features | Image pack, AI Overview, PAA, Videos, Short videos |
+| AI Overview themes | Ganesha, Shiva, Krishna/Radhe Krishna, Rama, Hanuman, Lakshmi, Durga, Saraswati, day-specific blessings, HD wallpapers |
+
+**Top 10 (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 2 | `za.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 3 | `pikxal.in` | — | **1 mo** | Image post | ~100 images (title "150+"), 1024px WebP, download har image par. Text thin (~450 words), bhaari page, ads | Medium |
+| 4 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 5 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 6 | `goodmorningwishes.in` | 3 | 2021 se | Image post | Same site jo B01 me stale nikli | **Aasaan** |
+| 7 | `milanmantra.com` | 1 | 2021 se | Side blog | Biodata store ka blog. Page par static images nahi, generic text. Update 12/05/2026 | **Aasaan** |
+| 8 | `goodmorningimages.io` | — | 15 mo | AI gallery | ~50 AI images, ~10 captions repeat. Site deep hai | Medium |
+| 9 | `hindisoch.com` | — | 2013 se | Article | "945+" page nahi mila (check nahi hua) | ? |
+| 10 | `thephotoimages.com` | — | — | Blog | ~35-40 images, filenames captions se match nahi karte, download nahi. 24 Nov 2026 | **Aasaan** |
+
+**Reason (kyun likhna hai):** `pikxal.in` 1 mahine purani site hokar #3 par hai, yaani naya domain yahan rank kar sakta hai. #6, #7 aur #10 kamzor hain. Lekin main keyword chhota hai (1,900) aur SBMM KD 72 hai, isliye chance Medium hai.
+
+**Kaise jeetna hai:** Ise **hub** banao: Shiv (B01), Krishna (B02), Sai Baba (B03), Ganesh, Hanuman aur Lakshmi ke sections, aur ek din-wise section (Monday-Sunday god images). Har section se uski dedicated post ko link karo. Har image par download button ho, aur 800+ words useful text ho.
+
+**Supporting keywords ka faisla:** Din-wise keywords (`friday good morning god images` 12,100, Saturday/Sunday/Tuesday 9,900, Monday 8,100, Thursday 6,600, sab KD 28) abhi isi hub ke **H2** banenge. 6 mahine baad authority aane par inke alag posts ke liye SERP check karna.
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -1929,6 +2173,36 @@
 ### B08 · Sunday Good Morning Images with Quotes
 
 **Priority:** P1 · **Keywords:** 5 · **Topic volume:** 53,490 · **KD range:** 10-29
+
+> **SERP status (29 Nov 2026): ✅ WRITE · Week 3 · Top 10 chance: Medium**
+
+**SERP check data** (source: [6. sunday-good-morning-images-with-quotes-SERP-CHECK.md](india%20-%20SERP%20data/6.%20sunday-good-morning-images-with-quotes-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 65/100 (keyword data load nahi hua) |
+| Weak slots (template) | 5/7 identifiable · Top 5: **4/5** |
+| Google results | ~307M |
+| SERP features | Image pack, AI Overview, Short videos, PASF |
+| PASF | Sunday GM **God** images with quotes, Sunday GM images with quotes for WhatsApp (Hindi/English), Sunday GM wishes with God images, Free Sunday GM images with quotes, Beautiful Happy Sunday images |
+
+**Top results (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 2 | `sharechat.com` | — | — | UGC | — | Fixed slot |
+| 3 | `inmyheart.in` | — | 2021 se | Gallery | ~22 saaf images, download button, Video/GIF filter. Text ~350 words, koi date nahi | Medium |
+| 4 | `uk.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 5 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 6 | `goodmorning123.com` | 1 | 2016 se | Category page | ~150-200 images/GIFs, download. Text sirf captions. Uploads Aug 2024 tak | Medium (quantity) |
+| 7 | `goodlightscraps.com` | — | 2009 se | Gallery | Page 1 par sirf 8 images, purana design, ~200 words | **Aasaan** |
+
+**Reason (kyun likhna hai):** Keyword "images **with quotes**" ka hai, lekin competitors sirf images ya one-line captions de rahe hain. Quotes ka gap saaf hai. Har Sunday traffic ka spike aayega.
+
+**Kaise jeetna hai:** 40-60 images jinpar Hindi + English quotes likhi hon, ek alag "copy karne layak Sunday quotes" section, aur ek "Sunday God images" H2 (PASF me hai, B06 ko link karo). Har mahine update karo.
+
+**Dhyan rahe:** `good morning sunday images` (27,100) ka trend 11% par hai aur KD 23 hai, to us par focus mat karo.
 
 **Main keyword**
 
@@ -2023,6 +2297,42 @@
 
 **Priority:** P1 · **Keywords:** 7 · **Topic volume:** 172,590 · **KD range:** 5-27 · **Note:** Single best image keyword
 
+> **SERP status (29 Nov 2026): ⚠️ WRITE (long-tail first) · Week 5-6 (B01, B06, B08 ke baad) · Top 10 chance: Low for head term (6+ mahine), Medium for long-tail**
+
+**SERP check data** (source: [2. good-morning-images-in-hindi-SERP-CHECK.md](india%20-%20SERP%20data/2.%20good-morning-images-in-hindi-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | **71/100** (keyword data load nahi hua) |
+| Weak slots (template) | 6/10 · Top 5: 4/5 |
+| Google results | ~552M |
+| SERP features | Image pack, AI Overview (15 sources: Pinterest, FNP, KalaCraft, FlowerAura, Facebook...), PAA, Videos, Short videos |
+| PAA | सुबह के लिए सबसे अच्छा संदेश क्या है? · न्यू स्टाइल में गुड मॉर्निंग कैसे बोले? · सुबह के लिए कुछ अच्छी शायरी क्या हैं? · Good Morning की जगह क्या बोलते हैं? |
+| PASF | GM images Hindi and English, Hindi love, beautiful new, for WhatsApp, Bhagwan, positive words, motivational, download for WhatsApp |
+
+**Top 10 (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 2 | `sharechat.com` | — | — | UGC | — | Fixed slot |
+| 3 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 4 | `goodmorningpics.org` | — | 15 mo | Image page | Hindi page homepage par nahi mila (sirf foreign-language pages) | ? |
+| 5 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 6 | `kalacraft.org` | — | — | Poster app | App funnel, download nahi, ~550 words keyword filler | **Aasaan** |
+| 7 | `fnp.com` | 71 | — | Brand | Brand domain | Mushkil |
+| 8 | `heloplus.com` | 6 | 2015 se | Image collection | ~50 images, sirf ~200 words, download nahi. Oct 2026 me update | Medium |
+| 9 | `hindishayarisites.com` | — | 2022 se | Blog | 15 images, download, quotes repeat | Medium |
+| 10 | `goodmorningwishes.in` | 3 | 2021 se | Image post | ~35-40 images, har par download, 1,000+ words Hindi quotes, 20+ internal links | **Mushkil** |
+
+**Page 2 par bhi competition hai:** `sanjayjangam.com` (DR 14), `thephotoimages.com`, `craftoapp.com`, `shayaridost.com`, `greetings1.com` (DR 2).
+
+**Reason (kyun ruk ke likhna hai):** 135K volume ki wajah se dozens of sites isi keyword par lad rahi hain. Ranking sites ke paas saalon ka archive aur internal linking hai. AI Overview, image pack aur videos upar baithe hain, to organic CTR kam hai. DA 1 site ke liye head term ka top 10 3-4 mahine me realistic nahi hai.
+
+**Phir bhi likhna kyun hai:** Ye wishes pillar ka sabse bada page hai. #15-20 par bhi Google Images se traffic aata hai. Long-tail keywords `beautiful good morning images hindi download` (KD 5) aur `morning images in hindi` (KD 9) jaldi rank ho sakte hain.
+
+**Kaise jeetna hai:** Pehle B01, B06 aur B08 publish karo, phir ye pillar likho aur un teeno ko isme link karo. 30+ downloadable Hindi images, categorized Hindi messages (family, friends, love, devotional, motivational), PAA ke jawab FAQ me, aur `goodmorningwishes.in` se zyada depth. Repo ka `demo-good-morning-images-hindi` demo post isi plan se replace karna hai.
+
 **Main keyword**
 
 | Keyword | Volume (IN) | KD | CPC | Competition | Intent | SERP features | Trend type | Abhi demand | 12-month trend |
@@ -2096,6 +2406,44 @@
 ### B18 · Bengali Good Morning & Good Night Images
 
 **Priority:** P1 · **Keywords:** 7 · **Topic volume:** 75,600 · **KD range:** 6-29
+
+> **SERP status (29 Nov 2026): ✅ WRITE (sirf Good Night Bengali) · Week 2 · Top 10 chance: Medium-High**
+> **Good Morning Bengali keywords is post me nahi jayenge.** Unka alag post banega, lekin pehle alag SERP check hoga (neeche dekho).
+
+**SERP check data** (source: [4. good-night-image-in-bengali-SERP-CHECK.md](india%20-%20SERP%20data/4.%20good-night-image-in-bengali-SERP-CHECK.md))
+
+| Metric | Value |
+|---|---|
+| SBMM KD | 61/100 (keyword data load nahi hua) |
+| Weak slots (template) | **7/10** · Top 5: **4/5** |
+| Google results | ~214M |
+| SERP features | Image pack, AI Overview, PAA, Videos, Short videos |
+| AI Overview themes | Floral/nature visuals (night sky, moon, rain, roses), Tagore-style poetic wishes, short শুভ রাত্রি / মিষ্টি স্বপ্ন cards |
+
+**Top 10 (Google India) + live check**
+
+| # | Site | DR | Age | Type | Live check (29 Nov) | Beatable? |
+|---|---|---:|---|---|---|---|
+| 1 | `in.pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 2 | `sharechat.com` | 75 | — | UGC | — | Fixed slot |
+| 3 | `pinterest.com` | 97 | — | UGC pin | — | Fixed slot |
+| 4 | `poetryskills.com` | — | — | Article | Page `/shubh-ratri-images-bengali/` mila (22 May 2026): ~52 images, **Bengali script zero, text wishes zero**. **Site ka sitemap betting/casino posts se bhara hai** | **Aasaan** (slot gir sakta hai) |
+| 5 | `pinterest.com` | 97 | — | UGC pin | — | Fixed slot |
+| 6 | `shayaridost.com` | — | 2021 se | Image post | Page `/good-night-images-in-bengali/` mila: "999+" ka dawa, lekin ~28 images (2021 uploads) + 9 lines. Alt text khaali | **Aasaan** |
+| 7 | `pinterest.com` | 97 | — | UGC | — | Fixed slot |
+| 8 | `bongquotes.com` | 10 | 2019 se | Wishes page | Page `/bengali-good-night-wishes/` mila: 100+ Bengali lines, **har line par Copy + WhatsApp** (sabse strong text UX). Images sirf ~15 (2020), app promo banner | Medium |
+| 9 | `pinterest.com` | 97 | — | UGC | — | Fixed slot (pagination ke baad aaya) |
+| 10 | `roopvibes.com` | — | 7 mo | Article | ~25 images, ~1,000 words, achhe couplets. **Download button nahi**. Apr 2025 | Medium |
+
+**Reason (kyun likhna hai):** 10 me se 5 slot Pinterest ke aur 1 ShareChat ka hai. Baaki 4 dedicated pages me se ek betting site ban chuka hai, ek count jhoota batata hai (999+ bolke ~28 images), ek ki images purani hain (2020), aur ek me download button nahi hai. Images aur Bengali text ek saath koi nahi deta. Demand abhi 100% (peak) par hai.
+
+**Kaise jeetna hai:** **Native-quality Bengali text** zaroori hai (Bengali bolne wale se check karwao). Shubho Ratri wishes, Tagore-style lines, romantic/friends/family sections, 40-60 images, aur har image par download button.
+
+**Deep check (29 Nov):** Teeno pages sitemap se verify ho gaye. Poora competitor analysis: `page-specs/5. good night image in bengali/competitor-analysis.md`.
+
+**Supporting keywords ka faisla:**
+- `bangla good morning image`, `good morning image bengali`, `good morning image in bengali` (12,100 har ek, KD 21-24): **Is post me nahi.** Good morning aur good night ka intent alag hai. Alag post "Good Morning Images in Bengali" banega, lekin **pehle SERP check, aur likhna 2-3 mahine baad** (KD 20+).
+- `facebook cover photo in bengali`, `bangla facebook cover photo` (KD 29) aur `thank you images in bengali` (KD 27): **Is post me nahi.** Intent alag hai, aur KD "Later" category ka hai.
 
 **Main keyword**
 

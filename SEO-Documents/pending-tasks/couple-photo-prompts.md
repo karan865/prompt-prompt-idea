@@ -8,15 +8,7 @@
 
 ## 1. Owner Inputs Needed (Kishan se)
 
-- [ ] **Real Author Profile (`src/data/authors.ts`):**
-  - Currently set to `author: "team"`. Do **not** switch `draft: false` until a real author is added.
-  - Needed:
-    - Name (real name or pen name)
-    - Role / Title (e.g., `Founder & AI Prompt Creator`)
-    - 2–3 line bio about experience with AI photo prompts
-    - Expertise tags (e.g., `Gemini Image Prompts`, `ChatGPT Portrait Editing`)
-    - Square author photo (min `400×400` px) -> save in `src/assets/authors/`
-    - Optional: social profile links
+- [x] **Real Author Profile (`src/data/authors.ts`):** `karan-kumar-yadav` (Karan Kumar Yadav, Software Engineer & AI Prompt Creator, Instagram linked, 400×400 avatar in `src/assets/authors/karan-kumar-yadav.jpg`) added & wired into `couple-photo-prompts/index.mdx`.
 - [ ] **Optional 4 Gemini App Screenshots (Phone):**
   - For "How to Use Couple Prompts in Gemini" steps (blur face or use a non-personal sample photo):
     - [ ] (a) Upload (`+`) button
@@ -84,25 +76,25 @@ Generate using stand-in references in `assets-src/stand-ins/` (`couple-a.jpg`, `
 **Sizes:** `4:5` → `1080×1350`, `9:16` → `1080×1920` (JPG q≈90).  
 **After each accepted image:** inspect visually (faces match stand-in, 2 adults, natural hands, no watermarks/unwanted text, matches prompt) and add `src` + descriptive `alt` (per `PAGE SPEC §8`) to that item in `src/content/posts/couple-photo-prompts/index.mdx`.
 
-### Batch A — Stand-in `couple-a.jpg` (1 remaining of #1–#20)
-- [ ] `#15` `morning-back-hug-window` (`4:5`, gemini) — Morning Back Hug at the Window *(1st attempt rejected for extra arm artifact; retry cleanly)*
+### Batch A — Stand-in `couple-a.jpg` (0 remaining of #1–#20)
+- [x] `#15` `morning-back-hug-window` (`4:5`, gemini) — Morning Back Hug at the Window *(QA passed & imported)*
 - *(Optional retry)* `#8` `candlelight-rooftop-dinner` (`4:5`, gemini) — 3 juice glasses instead of 2
 
-### Batch B — Stand-in `couple-b.jpg` (8 remaining of #21–#34)
-- [ ] `#27` `marathi-nauvari-pheta` (`4:5`, gemini) — Marathi Nauvari & Pheta on Fort Steps
-- [ ] `#28` `pastel-lehenga-sherwani-mandap` (`4:5`, gemini) — Pastel Lehenga & Sherwani in a Garden Mandap
-- [ ] `#29` `varmala-moment` (`4:5`, gemini) — Varmala Moment on the Stage
-- [ ] `#30` `haldi-candid-laughs` (`4:5`, gemini) — Haldi Ceremony Candid Laughs
-- [ ] `#31` `prewedding-fort-ruins` (`4:5`, gemini) — Pre-Wedding Shoot in Old Fort Ruins
-- [ ] `#32` `newly-married-mirror` (`4:5`, gemini) — Newly Married Mirror Portrait
-- [ ] `#33` `husband-wife-swing` (`4:5`, gemini) — Husband & Wife on an Old Wooden Swing
-- [ ] `#34` `sparkler-exit` (`4:5`, chatgpt) — Wedding Night Sparkler Exit
+### Batch B — Stand-in `couple-b.jpg` (0 remaining of #21–#34)
+- [x] `#27` `marathi-nauvari-pheta` (`4:5`, gemini) — Marathi Nauvari & Pheta on Fort Steps
+- [x] `#28` `pastel-lehenga-sherwani-mandap` (`4:5`, gemini) — Pastel Lehenga & Sherwani in a Garden Mandap
+- [x] `#29` `varmala-moment` (`4:5`, gemini) — Varmala Moment on the Stage
+- [x] `#30` `haldi-candid-laughs` (`4:5`, gemini) — Haldi Ceremony Candid Laughs
+- [x] `#31` `prewedding-fort-ruins` (`4:5`, gemini) — Pre-Wedding Shoot in Old Fort Ruins
+- [x] `#32` `newly-married-mirror` (`4:5`, gemini) — Newly Married Mirror Portrait
+- [x] `#33` `husband-wife-swing` (`4:5`, gemini) — Husband & Wife on an Old Wooden Swing
+- [x] `#34` `sparkler-exit` (`4:5`, chatgpt) — Wedding Night Sparkler Exit
 
-### Batch C — Stand-in `couple-c.jpg` (23 remaining of #35–#58)
-- [ ] `#35` `candid-cafe-window` (`4:5`, gemini) — Candid Café Window Seat
+### Batch C — Stand-in `couple-c.jpg` (21 remaining of #35–#58)
+- [x] `#35` `candid-cafe-window` (`4:5`, gemini) — Candid Café Window Seat
 - [ ] `#36` `street-food-date` (`4:5`, gemini) — Street Food Date
 - [ ] `#37` `morning-chai-terrace` (`4:5`, gemini) — Morning Chai on the Terrace
-- [ ] `#38` `scooter-ride-city` (`4:5`, gemini) — Scooter Ride Through the City
+- [x] `#38` `scooter-ride-city` (`4:5`, gemini) — Scooter Ride Through the City
 - [ ] `#39` `vegetable-market-candid` (`4:5`, gemini) — Vegetable Market Candid
 - [ ] `#40` `bookstore-aisle-candid` (`4:5`, gemini) — Bookstore Aisle Candid
 - [ ] `#42` `80s-laser-studio` (`4:5`, chatgpt) — 80s Studio Portrait with Laser Background
