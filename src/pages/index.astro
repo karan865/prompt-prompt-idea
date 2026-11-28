@@ -87,10 +87,10 @@ const fallbackCollageCards = [
   schemas={schemas}
   hasRail={trendingPosts.length > 0}
   preloadImage={
-    collageImages[0]
+    collageImages[1]
       ? {
-          href: collageImages[0].img.src480,
-          imagesrcset: collageImages[0].img.srcset,
+          href: collageImages[1].img.src480,
+          imagesrcset: collageImages[1].img.srcset,
           imagesizes: '(max-width: 1023px) 44vw, 210px',
         }
       : undefined
@@ -152,27 +152,11 @@ const fallbackCollageCards = [
           <div class="relative mx-auto grid max-w-lg grid-cols-3 items-center gap-3 sm:gap-4 lg:max-w-none">
             <div class="space-y-3 sm:space-y-4">
               <div class="animate-float-slow overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
-                {collageImages[0] ? (
-                  <a href={postUrl(collageImages[0].slug)} class="block aspect-[4/5] relative">
-                    <img
-                      src={collageImages[0].img.src480}
-                      srcset={collageImages[0].img.srcset}
-                      sizes="(max-width: 1023px) 32vw, 210px"
-                      width={collageImages[0].img.width}
-                      height={collageImages[0].img.height}
-                      alt={collageImages[0].alt}
-                      loading="eager"
-                      fetchpriority="high"
-                      class="h-full w-full object-cover"
-                    />
-                  </a>
-                ) : (
-                  <div class={`flex aspect-[4/5] items-end bg-gradient-to-br ${fallbackCollageCards[0].gradient} p-3 text-white`}>
-                    <span class="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium backdrop-blur-xs">
-                      {fallbackCollageCards[0].label}
-                    </span>
-                  </div>
-                )}
+                <div class={`flex aspect-[4/5] items-end bg-gradient-to-br ${fallbackCollageCards[0].gradient} p-3 text-white`}>
+                  <span class="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium backdrop-blur-xs">
+                    {fallbackCollageCards[0].label}
+                  </span>
+                </div>
               </div>
               <div class="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
                 {collageImages[3] ? (
