@@ -274,21 +274,25 @@ function generateReviewMd(manifestPath, items, slug) {
   const mdxPath = path.join(ROOT, 'src/content/posts', slug, 'index.mdx');
   if (fs.existsSync(mdxPath)) {
     const rawMdx = fs.readFileSync(mdxPath, 'utf8');
-    const wishBlock = [...rawMdx.matchAll(/<WishList[\s\S]*?\/>/g)].map((m) => m[0]).join('\n');
-    const groupMatches = [...wishBlock.matchAll(/title:\s*(['"`])(.*?)\1,\s*lang:\s*(['"`])(.*?)\3,\s*items:\s*\[([\s\S]*?)\]/g)];
-    if (groupMatches.length > 0) {
+    const wishBlocks = [...rawMdx.matchAll(/<WishList[\s\S]*?groups=\{([\s\S]*?)\}\s*\/>/g)];
+    const parsedGroups = [];
+    for (const wb of wishBlocks) {
+      try {
+        const groups = Function(`"use strict"; return (${wb[1]});`)();
+        if (Array.isArray(groups)) parsedGroups.push(...groups);
+      } catch {
+        // Ignore unparseable expression blocks
+      }
+    }
+    if (parsedGroups.length > 0) {
       lines.push('', '## Copy-ready WishList text lines', '| # | Group | lang | Line | Status |', '|--:|---|---|---|---|');
       let wIdx = 0;
-      for (const gm of groupMatches) {
-        const title = gm[2] || 'Wishes';
-        const lang = gm[4];
-        const rawItems = gm[5];
-        const itemLines = [...rawItems.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)].map((m) =>
-          m[2].replaceAll("\\'", "'").replaceAll('\\"', '"'),
-        );
-        for (const textLine of itemLines) {
+      for (const grp of parsedGroups) {
+        const title = grp.title || 'Wishes';
+        const lang = grp.lang || '';
+        for (const textLine of grp.items || []) {
           wIdx++;
-          lines.push(`| ${wIdx} | ${title} | ${lang} | ${textLine.replaceAll('|', '\\|')} | ☐ |`);
+          lines.push(`| ${wIdx} | ${title} | ${lang} | ${String(textLine).replaceAll('|', '\\|')} | ☐ |`);
         }
       }
     }
