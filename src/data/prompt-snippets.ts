@@ -4,8 +4,20 @@ export const LOCK =
 export const LOCK2 =
   'Image 1 is the person on the left and image 2 is the person on the right. Use each image only as the face reference for that person. Keep both faces, skin tones, hairstyles and ages exactly the same, and make them look naturally photographed together with matching light.';
 
+export const LOCKM =
+  'Use the uploaded photo only as the face reference for me. Keep my face, skin tone, hairline, hairstyle, beard or moustache (or clean-shaven look), age and body shape exactly the same. Do not slim, reshape or lighten me.';
+
+export const LOCKW =
+  'Use the uploaded photo only as the face reference for me. Keep my face, skin tone, hairstyle, age and body shape exactly the same. Do not slim, reshape or lighten me.';
+
 export const NEG =
   'Avoid: changed or blended faces, extra people, extra fingers, distorted hands, plastic or over-smoothed skin, text, logos, watermark.';
 
 export const NEGT =
   'Avoid: changed or blended faces, extra people, extra fingers, distorted hands, plastic skin, spelling mistakes, logos, watermark.';
+
+export const NEG1 =
+  'Avoid: changed face, extra people, extra fingers, distorted hands, plastic or over-smoothed skin, lighter skin tone, text, logos, watermark.';
+
+export const NEG1T =
+  'Avoid: changed face, extra people, extra fingers, distorted hands, plastic skin, lighter skin tone, spelling mistakes, logos, watermark.';

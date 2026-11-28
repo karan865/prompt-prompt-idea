@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { PILLARS, CATEGORIES, OCCASIONS } from './taxonomy-slugs.mjs';
 
 const ROOT = process.cwd();
@@ -28,8 +29,8 @@ const RESERVED = new Set([
 const PILLAR_SET = new Set(PILLARS);
 const CATEGORY_SET = new Set(CATEGORIES);
 const OCCASION_SET = new Set(OCCASIONS);
-const UNEXPANDED_TOKEN_RE = /\[LOCK2?\]|\[NEGT?\]|\{LOCK2?\}/;
-const UNEXPANDED_MDX_RE = /\[LOCK2?\]|\[NEGT?\]/;
+const UNEXPANDED_TOKEN_RE = /\[(LOCK\w*|NEG\w*)\]|\{LOCK\w*\}/;
+const UNEXPANDED_MDX_RE = /\[(LOCK\w*|NEG\w*)\]/;
 
 function parseYamlFrontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -38,6 +39,7 @@ function parseYamlFrontmatter(raw) {
 
   const fm = {
     title: '',
+    subhead: '',
     description: '',
     slug: '',
     type: '',
@@ -46,6 +48,7 @@ function parseYamlFrontmatter(raw) {
     occasions: [],
     draft: false,
     noindex: false,
+    heroSrc: '',
     heroAlt: '',
     gallery: [],
   };
@@ -67,7 +70,7 @@ function parseYamlFrontmatter(raw) {
       const val = line.slice(idx + 1).trim();
       section = key;
 
-      if (key === 'title' || key === 'description' || key === 'slug' || key === 'type' || key === 'pillar' || key === 'category') {
+      if (key === 'title' || key === 'subhead' || key === 'description' || key === 'slug' || key === 'type' || key === 'pillar' || key === 'category') {
         fm[key] = unquote(val);
       } else if (key === 'draft' || key === 'noindex') {
         fm[key] = val === 'true';
@@ -82,8 +85,10 @@ function parseYamlFrontmatter(raw) {
     }
 
     if (section === 'hero') {
-      const m = line.match(/^\s+alt:\s*(.+)$/);
-      if (m) fm.heroAlt = unquote(m[1].trim());
+      const srcM = line.match(/^\s+src:\s*(.+)$/);
+      if (srcM) fm.heroSrc = unquote(srcM[1].trim());
+      const altM = line.match(/^\s+alt:\s*(.+)$/);
+      if (altM) fm.heroAlt = unquote(altM[1].trim());
     } else if (section === 'occasions' && /^\s+-\s/.test(line)) {
       fm.occasions.push(unquote(line.replace(/^\s+-\s+/, '').trim()));
     } else if (section === 'gallery') {
@@ -132,10 +137,16 @@ function walkHtml(dir, out = []) {
   return out;
 }
 
+function sha1File(filePath) {
+  const buf = fs.readFileSync(filePath);
+  return crypto.createHash('sha1').update(buf).digest('hex');
+}
+
 function run() {
   const errors = [];
   const warnings = [];
   const seenSlugs = new Set();
+  const seenImageHashes = new Map();
 
   let totalPosts = 0;
   let publishedPosts = 0;
@@ -211,10 +222,36 @@ function run() {
 
     const alts = new Set();
     const ids = new Set();
+    const srcs = new Set();
     let pendingImages = 0;
+    let itemsWithSrc = 0;
+
+    const recordImageHash = (relSrc, label) => {
+      if (!relSrc) return;
+      const absPath = path.resolve(POSTS_DIR, dir.name, relSrc);
+      if (!fs.existsSync(absPath) || !fs.statSync(absPath).isFile()) return;
+      const hash = sha1File(absPath);
+      const prev = seenImageHashes.get(hash);
+      if (prev && prev.postDir !== dir.name) {
+        errors.push(`${dir.name}: Image "${relSrc}" (${label}) duplicates image in "${prev.postDir}" (${prev.relSrc}) [SHA-1 ${hash.slice(0, 10)}]`);
+      } else if (!prev) {
+        seenImageHashes.set(hash, { postDir: dir.name, relSrc });
+      }
+    };
+
+    recordImageHash(fm.heroSrc, 'hero');
+
     fm.gallery.forEach((item, idx) => {
       if (!item.src) {
         pendingImages++;
+      } else {
+        itemsWithSrc++;
+        const srcKey = path.basename(item.src).toLowerCase();
+        if (srcs.has(srcKey)) {
+          errors.push(`${dir.name}: Duplicate gallery src filename "${item.src}" at item #${idx + 1}`);
+        }
+        srcs.add(srcKey);
+        recordImageHash(item.src, `gallery #${idx + 1}`);
       }
       if (!item.alt || item.alt.length < 15) {
         if (item.src) {
@@ -234,15 +271,29 @@ function run() {
     });
 
     if (pendingImages > 0) {
-      warnings.push(`${dir.name} (draft): ${pendingImages} of ${fm.gallery.length} gallery images still pending generation`);
+      warnings.push(`${dir.name}${fm.draft ? ' (draft)' : ''}: ${pendingImages} of ${fm.gallery.length} gallery images still pending generation`);
     }
 
     if (fm.type === 'prompts') {
-      const numMatch = fm.title.match(/\b(\d+)\+?\b/);
-      if (numMatch) {
-        const claimedCount = Number(numMatch[1]);
+      const titleNum = fm.title.match(/\b(\d+)\+?\b/);
+      const subheadNum = fm.subhead.match(/\b(\d+)\+?\b/);
+      const claimedCount = Math.max(
+        titleNum ? Number(titleNum[1]) : 0,
+        subheadNum ? Number(subheadNum[1]) : 0,
+      );
+      if (claimedCount > 0) {
         if (claimedCount > fm.gallery.length) {
-          warnings.push(`${dir.name}: Title claims "${numMatch[0]}" prompts, but gallery has only ${fm.gallery.length} items`);
+          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" prompts, but gallery has only ${fm.gallery.length} items`;
+          if (!fm.draft) errors.push(msg);
+          else warnings.push(msg);
+        }
+        const claimsPhotoPerPrompt = /sample photo with every|sample photo for each|example image with every/i.test(
+          `${fm.subhead} ${fm.description}`,
+        );
+        if (!fm.draft && claimedCount > itemsWithSrc) {
+          const msg = `${dir.name}: Title/subhead claims "${claimedCount}" prompts, but only ${itemsWithSrc} gallery items have a src image`;
+          if (claimsPhotoPerPrompt) errors.push(msg);
+          else warnings.push(msg);
         }
       }
     }
