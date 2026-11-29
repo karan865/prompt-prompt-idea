@@ -114,7 +114,7 @@
 | 106 | sar-books-lotus | wishes art + compose | 1:1 | `assets-src/wishes/good-morning-god-images/art/sar-books-lotus.png` | ☐ |
 | 107 | sar-en | wishes art + compose | 1:1 | `assets-src/wishes/good-morning-god-images/art/sar-en.png` | ☐ |
 | 108 | sar-tall | wishes art + compose | 9:16 | `assets-src/wishes/good-morning-god-images/art/sar-tall.png` | ☐ |
-| — | hero | collage (after the images) | 1200×630 | Text-free art of `#25` (Ganesh), `#73` (Surya), `#49` (Lakshmi) (`god-good-morning-hero.jpg`) | ☐ |
+| — | hero | standalone 1200×630 hero (optional 3-panel collage `#25/#73/#49` later) | 1200×630 | `god-good-morning-hero.jpg` | ☑ |
 
 ## How to add images later (step by step)
 1. Generate art with the template in `6. good morning image god/execution.md` §3.1 and save to `art/{id}.png` (`#45`–`#48` Sai Baba symbolic only — no face; `#74`/`#79` hands/silhouette only; Monday `#1`–`#12` visually distinct from Shiv; Shani calm; Durga calm).

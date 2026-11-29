@@ -50,7 +50,7 @@
 | 38 | saree-magazine-cover-name | prompt example | 4:5 | W4 → `saree-prompt-saree-magazine-cover-name.jpg` | ☐ |
 | 39 | simple-red-silk-saree | prompt example | 4:5 | W2 → `saree-prompt-simple-red-silk-saree.jpg` | ☐ |
 | 40 | simple-saree-outfit-change | prompt example | 4:5 | W1 → `saree-prompt-simple-saree-outfit-change.jpg` | ☐ |
-| — | hero | collage (after the images) | 1200×630 | Accepted `#5`, `#10`, `#24` (`saree-prompt-hero.jpg`) | ☐ |
+| — | hero | standalone 1200×630 hero (optional 3-panel collage `#5/#10/#24` later) | 1200×630 | `saree-prompt-hero.jpg` | ☑ |
 
 ## How to add images later (step by step)
 1. Generate stand-ins `W1`–`W4` (`assets-src/stand-ins/saree-w1.jpg` … `saree-w4.jpg`) per `3. saree prompt for gemini/execution.md` §3.1, then generate each prompt example using the assigned stand-in and expanded prompt in `index.mdx`.

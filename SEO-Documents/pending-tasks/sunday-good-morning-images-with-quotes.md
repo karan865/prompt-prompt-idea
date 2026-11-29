@@ -66,7 +66,7 @@
 | 58 | st-sukoon | wishes art + compose | 9:16 | `assets-src/wishes/sunday-good-morning-images-with-quotes/art/st-sukoon.png` | ☐ |
 | 59 | st-blessed | wishes art + compose | 9:16 | `assets-src/wishes/sunday-good-morning-images-with-quotes/art/st-blessed.png` | ☐ |
 | 60 | st-khush-rahiye | wishes art + compose | 9:16 | `assets-src/wishes/sunday-good-morning-images-with-quotes/art/st-khush-rahiye.png` | ☐ |
-| — | hero | collage (after the images) | 1200×630 | Text-free art of `#1`, `#10`, `#39` (`sunday-good-morning-hero.jpg`) | ☐ |
+| — | hero | standalone 1200×630 hero (optional 3-panel collage `#1/#10/#39` later) | 1200×630 | `sunday-good-morning-hero.jpg` | ☑ |
 
 ## How to add images later (step by step)
 1. Generate the art with the template in `7. sunday good morning images with quotes/execution.md` §3.1 and save to `art/{id}.png` (no human faces; `#19`–`#24` Surya scenes distinct from `good-morning-god-images`; `#53` toggle switch must NOT contain "ON"/"OFF" letters in the art).

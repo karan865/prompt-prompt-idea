@@ -66,7 +66,7 @@
 | 58 | seasonal-monsoon-drops | wishes art + compose | 1:1 | `assets-src/wishes/good-night-images-in-bengali/art/seasonal-monsoon-drops.png` | ☐ |
 | 59 | seasonal-pujo-lights | wishes art + compose | 1:1 | `assets-src/wishes/good-night-images-in-bengali/art/seasonal-pujo-lights.png` | ☐ |
 | 60 | seasonal-deepaboli | wishes art + compose | 9:16 | `assets-src/wishes/good-night-images-in-bengali/art/seasonal-deepaboli.png` | ☐ |
-| — | hero | collage (after the images) | 1200×630 | Text-free art of `#1`, `#42`, `#4` (`bengali-good-night-hero.jpg`) | ☐ |
+| — | hero | standalone 1200×630 hero (optional 3-panel collage `#1/#42/#4` later) | 1200×630 | `bengali-good-night-hero.jpg` | ☑ |
 
 ## How to add images later (step by step)
 1. Generate the art with the template in `5. good night image in bengali/execution.md` §3.1 and save it to `art/{id}.png` (no human faces; `#36`–`#38` Kali/Durga/Lakshmi symbolic only; `#39` thakur-ghar corner without idol face).

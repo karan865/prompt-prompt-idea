@@ -106,7 +106,7 @@
 | 98 | dp-trishul-minimal | wishes art + compose | 1:1 | `assets-src/wishes/shiv-good-morning-images/art/dp-trishul-minimal.png` | ☐ |
 | 99 | dp-shiv-shakti-minimal | wishes art + compose | 1:1 | `assets-src/wishes/shiv-good-morning-images/art/dp-shiv-shakti-minimal.png` | ☐ |
 | 100 | wp-ganga-jata | wishes art + compose | 9:16 | `assets-src/wishes/shiv-good-morning-images/art/wp-ganga-jata.png` | ☐ |
-| — | hero | collage (after the images) | 1200×630 | Text-free art of `#2`, `#1`, `#3` (`shiv-good-morning-hero.jpg`) | ☐ |
+| — | hero | standalone 1200×630 hero (optional 3-panel collage `#2/#1/#3` later) | 1200×630 | `shiv-good-morning-hero.jpg` | ☑ |
 
 ## How to add images later (step by step)
 1. Generate the art with the template in `4. shiv good morning images/execution.md` §3.1 and save it to the `art/{id}.png` path above (keep Shiva iconography checklist; `#49` and `#86` hands only, no faces).

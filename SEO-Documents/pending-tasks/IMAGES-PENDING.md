@@ -8,12 +8,12 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 |--:|---|---|--:|--:|--:|---|---|
 | 1 | `couple-photo-prompts` | **Live** (`draft: false`) | 74 | 47 | **27** | Hero done; optional Gemini screenshots; [Flow prompts](./couple-remaining-prompts-flow.md) | [couple-photo-prompts.md](./couple-photo-prompts.md) |
 | 2 | `ai-photo-prompts-for-men` | `draft: true` | 60 | 7 | **53** | 4 stand-ins + hero done; regenerate `#2`; publish month check | [ai-photo-prompts-for-men.md](./ai-photo-prompts-for-men.md) |
-| 3 | `saree-ai-photo-prompts` | `draft: true` | 40 | 0 | **40** | 4 stand-ins (`W1`–`W4`), hero collage, regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
-| 4 | `shiv-good-morning-images` | `draft: true` | 100 | 0 | **100** | Hero collage, Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
-| 5 | `good-night-images-in-bengali` | `draft: true` | 60 | 0 | **60** | Hero collage, **mandatory native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
-| 6 | `good-morning-god-images` | `draft: true` | 108 | 0 | **108** | Hero collage, Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
-| 7 | `sunday-good-morning-images-with-quotes` | `draft: true` | 60 | 0 | **60** | Hero collage, Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
-| | **Total** | **1 live, 6 draft** | **502** | **54** | **448** | **4 stand-ins + 5 heroes + 1 regen** | — |
+| 3 | `saree-ai-photo-prompts` | `draft: true` | 40 | 0 | **40** | Hero done (`1200×630`); 4 stand-ins (`W1`–`W4`), regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
+| 4 | `shiv-good-morning-images` | `draft: true` | 100 | 0 | **100** | Hero done (`1200×630`); Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
+| 5 | `good-night-images-in-bengali` | `draft: true` | 60 | 0 | **60** | Hero done (`1200×630`); **mandatory native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
+| 6 | `good-morning-god-images` | `draft: true` | 108 | 0 | **108** | Hero done (`1200×630`); Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
+| 7 | `sunday-good-morning-images-with-quotes` | `draft: true` | 60 | 0 | **60** | Hero done (`1200×630`); Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
+| | **Total** | **1 live, 6 draft** | **502** | **54** | **448** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
 
 ---
 
@@ -88,30 +88,35 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 - [ ] Run Phase 5 QA and publish (`draft: false`) on Kishan approval.
 
 ### Post #3 — `saree-ai-photo-prompts` (`draft: true`)
-- [ ] Generate **4** female stand-ins (`W1`–`W4`), **40** gallery images, and **1200×630** hero collage (see [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md)).
+- [x] **1200×630** hero (`saree-prompt-hero.jpg`) generated, IPTC tagged, and wired (optional 3-panel collage replacement after gallery images).
+- [ ] Generate **4** female stand-ins (`W1`–`W4`) and **40** gallery images (see [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md)).
 - [ ] Human regional drape accuracy review + IPTC tagging (`tag-ai-images.mjs`) + add `src`/`alt` in `index.mdx`.
 - [ ] Add internal link `→ /ai-photo-prompts-for-men/` once Men is live; run Phase 5 QA and publish on Kishan approval.
 
 ### Post #4 — `shiv-good-morning-images` (`draft: true`)
-- [ ] Generate **100** text-free art PNGs + **1200×630** hero collage; verify Shaivite iconography & hands-only rule on `#49` and `#86` (see [shiv-good-morning-images.md](./shiv-good-morning-images.md)).
+- [x] **1200×630** hero (`shiv-good-morning-hero.jpg`) generated, IPTC tagged, and wired (optional 3-panel collage replacement after gallery images).
+- [ ] Generate **100** text-free art PNGs; verify Shaivite iconography & hands-only rule on `#49` and `#86` (see [shiv-good-morning-images.md](./shiv-good-morning-images.md)).
 - [ ] Inspect calm text area per art image, update `place` (`top`/`bottom`) in `manifest.json` if needed, compose JPGs + `--contact-sheet` (`compose-wishes.mjs`).
 - [ ] Human Hindi proofread on `review.md` (`145` lines: 100 card lines + 45 WishList lines) + IPTC tagging + add `src`/`alt` in `index.mdx`.
 - [ ] Run Phase 5 QA and publish on Kishan approval (cross-link to `/good-morning-god-images/` once God hub goes live).
 
 ### Post #5 — `good-night-images-in-bengali` (`draft: true`)
-- [ ] Generate **60** text-free art PNGs + **1200×630** hero collage (symbolic Kali/Durga/Lakshmi depictions; see [good-night-images-in-bengali.md](./good-night-images-in-bengali.md)).
+- [x] **1200×630** hero (`bengali-good-night-hero.jpg`) generated, IPTC tagged, and wired (optional 3-panel collage replacement after gallery images).
+- [ ] Generate **60** text-free art PNGs (symbolic Kali/Durga/Lakshmi depictions; see [good-night-images-in-bengali.md](./good-night-images-in-bengali.md)).
 - [ ] Inspect `place` (`top`/`bottom`) per art image in `manifest.json`, compose JPGs + `--contact-sheet`.
 - [ ] **HARD STOP:** Mandatory native Bengali reviewer sign-off on `review.md` (`160` lines) + verify authentic Tagore 2-line quotes against Gitabitan; record reviewer first name.
 - [ ] IPTC tagging + add `src`/`alt` in `index.mdx`; add internal links (`→ /shiv-good-morning-images/`, `/good-morning-god-images/` once live); run Phase 5 QA and publish on Kishan approval.
 
 ### Post #6 — `good-morning-god-images` (`draft: true`)
-- [ ] Generate **108** text-free art PNGs + **1200×630** hero collage; verify deity iconography (Sai Baba symbolic only on `#45–#48`, Hanuman Chalisa `#22`, Monday visuals distinct from Shiv post; see [good-morning-god-images.md](./good-morning-god-images.md)).
+- [x] **1200×630** hero (`god-good-morning-hero.jpg`) generated, IPTC tagged, and wired (optional 3-panel collage replacement after gallery images).
+- [ ] Generate **108** text-free art PNGs; verify deity iconography (Sai Baba symbolic only on `#45–#48`, Hanuman Chalisa `#22`, Monday visuals distinct from Shiv post; see [good-morning-god-images.md](./good-morning-god-images.md)).
 - [ ] Inspect `place` (`top`/`bottom`) per art image in `manifest.json`, compose JPGs + `--contact-sheet`.
 - [ ] Human Hindi proofread on `review.md` (`143` lines) + IPTC tagging + add `src`/`alt` in `index.mdx`.
 - [ ] Add sequential cross-links (`→ /shiv-good-morning-images/`, `/sunday-good-morning-images-with-quotes/` once live); run Phase 5 QA and publish on Kishan approval.
 
 ### Post #7 — `sunday-good-morning-images-with-quotes` (`draft: true`)
-- [ ] Generate **60** text-free art PNGs + **1200×630** hero collage (`#53` art must contain zero ON/OFF letters; Surya artwork distinct from God hub; zero emoji rendered onto composed images; see [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md)).
+- [x] **1200×630** hero (`sunday-good-morning-hero.jpg`) generated, IPTC tagged, and wired (optional 3-panel collage replacement after gallery images).
+- [ ] Generate **60** text-free art PNGs (`#53` art must contain zero ON/OFF letters; Surya artwork distinct from God hub; zero emoji rendered onto composed images; see [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md)).
 - [ ] Inspect `place` (`top`/`bottom`) per art image in `manifest.json`, compose JPGs + `--contact-sheet`.
 - [ ] Human Hindi proofread on `review.md` (`110` lines) + IPTC tagging + add `src`/`alt` in `index.mdx`.
 - [ ] Add sequential cross-links (`→ /good-morning-god-images/#monday`…`#sunday` once God hub is live); run Phase 5 QA and publish on Kishan approval.
