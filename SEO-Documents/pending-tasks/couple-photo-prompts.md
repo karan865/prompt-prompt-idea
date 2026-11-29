@@ -1,22 +1,22 @@
 # Pending Tasks — `couple-photo-prompts`
 
-- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **38 / 74** gallery examples + hero collage live)
-- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 38 verified example images live (`#1–#35`, `#38`, `#41`, `#73`). **36 gallery examples remaining.**
+- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **47 / 74** gallery examples + hero collage live)
+- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 47 verified example images live (`#1–#46`, `#73`). **27 gallery examples remaining.**
 
-## Remaining 36 image tasks (mapped to stand-ins)
+## Remaining 27 image tasks (mapped to stand-ins)
 Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `src/content/posts/couple-photo-prompts/couple-prompt-<id>.jpg` using stand-ins in `assets-src/stand-ins/`:
 
 | # | id | Section | Aspect | Model | Stand-in / input | Status |
 |--:|---|---|---|---|---|---|
-| 36 | `street-food-date` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 37 | `morning-chai-terrace` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 39 | `vegetable-market-candid` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 40 | `bookstore-aisle-candid` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 42 | `80s-laser-studio` | retro | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 43 | `1960s-black-white` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 44 | `old-studio-painted-backdrop` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 45 | `35mm-film-grain` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 46 | `70s-retro-scooter` | retro | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☐ |
+| 36 | `street-food-date` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 37 | `morning-chai-terrace` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 39 | `vegetable-market-candid` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 40 | `bookstore-aisle-candid` | realistic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 42 | `80s-laser-studio` | retro | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 43 | `1960s-black-white` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 44 | `old-studio-painted-backdrop` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 45 | `35mm-film-grain` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 46 | `70s-retro-scooter` | retro | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 47 | `mountain-road-car-sunset` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
 | 48 | `neon-rain-night` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
 | 49 | `desert-dunes-silhouette` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
@@ -45,8 +45,8 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 72 | `two-photos-park-portrait` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 | 74 | `two-photos-cafe-selfie` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 
-- *(Note: 38 images `#1–#35`, `#38`, `#41`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
-- **Google Flow batch prompts (all 36 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
+- *(Note: 47 images `#1–#46`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
+- **Google Flow batch prompts (all 27 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
 
 ## How to add images later (step by step)
 1. Generate the example using the assigned stand-in (`couple-c.jpg`, `couple-d.jpg`, or `couple-a-left.jpg` + `couple-a-right.jpg`) and the expanded prompt in `index.mdx`.
@@ -57,6 +57,6 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 ## Human tasks
 - [ ] Optional 4 Gemini phone screenshots for *How to Use Couple Prompts in Gemini* (blur face or use sample photo).
 - [ ] `"pothu tamil couple prompt"` (3.6K searches): decide whether to add a dedicated prompt + image.
-- [ ] Optional IPTC tagging on the existing 38 couple images + hero (`node scripts/tag-ai-images.mjs src/content/posts/couple-photo-prompts`).
+- [x] IPTC `trainedAlgorithmicMedia` tagging on all 47 existing couple images + hero (`node scripts/tag-ai-images.mjs src/content/posts/couple-photo-prompts`). *(Re-run after adding remaining 27 images.)*
 - [ ] Once all 74 images are present: update `updatedDate` and restore `"sample photo with every prompt"` wording in `subhead`/`description`/`aiNote`.
 - [ ] December refresh: add 2–6 real new trending prompts with sample images first, then update the Trending H2 month from `(November 2026)` (never update month without new prompts).
