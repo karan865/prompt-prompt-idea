@@ -313,7 +313,15 @@ function run() {
         }
         if (!fm.draft && claimedCount > itemsWithSrc) {
           const msg = `${dir.name}: Title/subhead claims "${claimedCount}" items, but only ${itemsWithSrc} gallery items have a src image`;
-          warnings.push(msg);
+          // On a wishes page the image IS the item ("100 HD images"). An indexable wishes page
+          // that promises images it doesn't show is misleading to searchers (GOOGLE-SAFE-RULES §2.2),
+          // so it must stay `noindex: true` until the images exist or the count is corrected.
+          // Prompt pages keep a warning: the prompt text is the deliverable there.
+          if (fm.type === 'wishes' && !fm.noindex) {
+            errors.push(`${msg}. Indexable wishes pages must show every promised image: set "noindex: true" until they are added.`);
+          } else {
+            warnings.push(msg);
+          }
         }
       }
     }

@@ -65,7 +65,7 @@ const schemas = [
     title: formatHubTitle(category.name),
     description: category.description,
     canonicalPath,
-    noindex: isThinHub(posts.length),
+    noindex: isThinHub(posts.filter((p) => !p.data.noindex).length),
   }}
   schemas={schemas}
   breadcrumbs={breadcrumbs}
