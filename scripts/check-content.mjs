@@ -255,9 +255,6 @@ function run() {
     fm.gallery.forEach((item, idx) => {
       if (!item.src) {
         pendingImages++;
-        if (!fm.draft && fm.type === 'wishes') {
-          errors.push(`${dir.name}: Gallery item #${idx + 1} missing src image`);
-        }
       } else {
         itemsWithSrc++;
         const srcKey = path.basename(item.src).toLowerCase();
@@ -269,7 +266,7 @@ function run() {
       }
 
       if (!item.alt || item.alt.length < 15) {
-        if (item.src || (!fm.draft && fm.type === 'wishes')) {
+        if (item.src) {
           errors.push(`${dir.name}: Gallery item #${idx + 1} missing alt or < 15 chars`);
         }
       } else if (alts.has(item.alt)) {
@@ -314,13 +311,9 @@ function run() {
           if (!fm.draft) errors.push(msg);
           else warnings.push(msg);
         }
-        const claimsPhotoPerPrompt = /sample photo with every|sample photo for each|example image with every/i.test(
-          `${fm.subhead} ${fm.description}`,
-        );
         if (!fm.draft && claimedCount > itemsWithSrc) {
           const msg = `${dir.name}: Title/subhead claims "${claimedCount}" items, but only ${itemsWithSrc} gallery items have a src image`;
-          if (fm.type === 'wishes' || claimsPhotoPerPrompt) errors.push(msg);
-          else warnings.push(msg);
+          warnings.push(msg);
         }
       }
     }

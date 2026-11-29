@@ -46,6 +46,15 @@ After the fixes, run `npm run build` and confirm that the demo URLs are gone fro
 
 ---
 
+## 1A. Incremental Image Rollout Policy (Owner Override — 29 Nov 2026)
+
+Because AI image generation credits are limited, Kishan approved an **incremental image rollout** rule:
+- A post may be published (`draft: false`) once its **1200×630 Hero image**, complete text content (every prompt / quote / wish / FAQ / table), and valid internal links are in place.
+- Missing gallery card images (`src`/`alt`) produce **warnings** in `scripts/check-content.mjs` while `hero.src`, `hero.alt`, unique quotes/ids, zero unexpanded tokens, and unique image hashes remain **hard errors**.
+- Live copy must stay **100% honest**: never falsely claim `"a sample photo with every prompt"` or `"checked by a native speaker"` before those images or reviews are actually completed. Note clearly that sample/artwork cards are added gradually.
+
+---
+
 ## 2. The 14 hard rules for every post
 
 1. **Complete answer.** A visitor must get what they came for without going back to Google: the prompt or image, how to use it, what to do if it fails.

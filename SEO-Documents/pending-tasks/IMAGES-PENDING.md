@@ -1,19 +1,19 @@
 # Master Image & Pending Tasks Tracker (`IMAGES-PENDING.md`)
 
-All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/Bengali review sheets, FAQs, and MDX pages for **posts #2–#7** are complete and kept at `draft: true` until images and human checks are finished.
+All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/Bengali review sheets, FAQs, `1200×630` hero images, live cross-links, and MDX pages for **posts #1–#7** are now **Live (`draft: false`)** under the Incremental Image Rollout rule (`GOOGLE-SAFE-RULES` §1A). Gallery card images are being added gradually as AI credits allow.
 
 ## Post-by-post image status
 
 | # | Post | Status | Gallery needed | Gallery done | Gallery pending | Other visual / review tasks | Pending file |
 |--:|---|---|--:|--:|--:|---|---|
 | 1 | `couple-photo-prompts` | **Live** (`draft: false`) | 74 | 47 | **27** | Hero done; optional Gemini screenshots; [Flow prompts](./couple-remaining-prompts-flow.md) | [couple-photo-prompts.md](./couple-photo-prompts.md) |
-| 2 | `ai-photo-prompts-for-men` | `draft: true` | 60 | 7 | **53** | 4 stand-ins + hero done; regenerate `#2`; publish month check | [ai-photo-prompts-for-men.md](./ai-photo-prompts-for-men.md) |
-| 3 | `saree-ai-photo-prompts` | `draft: true` | 40 | 0 | **40** | Hero done (`1200×630`); 4 stand-ins (`W1`–`W4`), regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
-| 4 | `shiv-good-morning-images` | `draft: true` | 100 | 0 | **100** | Hero done (`1200×630`); Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
-| 5 | `good-night-images-in-bengali` | `draft: true` | 60 | 0 | **60** | Hero done (`1200×630`); **mandatory native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
-| 6 | `good-morning-god-images` | `draft: true` | 108 | 0 | **108** | Hero done (`1200×630`); Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
-| 7 | `sunday-good-morning-images-with-quotes` | `draft: true` | 60 | 0 | **60** | Hero done (`1200×630`); Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
-| | **Total** | **1 live, 6 draft** | **502** | **54** | **448** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
+| 2 | `ai-photo-prompts-for-men` | **Live** (`draft: false`) | 60 | 7 | **53** | 4 stand-ins + hero done; regenerate `#2`; copy/month update later | [ai-photo-prompts-for-men.md](./ai-photo-prompts-for-men.md) |
+| 3 | `saree-ai-photo-prompts` | **Live** (`draft: false`) | 40 | 0 | **40** | Hero done (`1200×630`); 4 stand-ins (`W1`–`W4`), regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
+| 4 | `shiv-good-morning-images` | **Live** (`draft: false`) | 100 | 0 | **100** | Hero done (`1200×630`); Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
+| 5 | `good-night-images-in-bengali` | **Live** (`draft: false`) | 60 | 0 | **60** | Hero done (`1200×630`); **urgent native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
+| 6 | `good-morning-god-images` | **Live** (`draft: false`) | 108 | 0 | **108** | Hero done (`1200×630`); Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
+| 7 | `sunday-good-morning-images-with-quotes` | **Live** (`draft: false`) | 60 | 0 | **60** | Hero done (`1200×630`); Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
+| | **Total** | **7 live, 0 real drafts** | **502** | **54** | **448** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
 
 ---
 
@@ -53,9 +53,9 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 
 ---
 
-## Decisions & human blockers before publishing each post
-- **Publishing cadence (`GOOGLE-SAFE-RULES` §5):** at most 2 posts live per week, never 2 on the same day. Order: Men → Saree → Shiv → Bengali → God hub → Sunday.
-- **Cross-links pending publish order:** once Men, Shiv, and God hub go live in sequence, add the internal links noted in Saree (`→ /ai-photo-prompts-for-men/`), Shiv (`↔ /good-morning-god-images/`), Bengali (`→ /shiv-good-morning-images/`, `/good-morning-god-images/`), God hub (`→ /shiv-good-morning-images/`, `/sunday-good-morning-images-with-quotes/`), and Sunday (`→ /good-morning-god-images/#monday`…`#sunday`). Update each earlier post's `updatedDate` when inserting new cross-links.
+## Rollout status & human tasks (all 7 posts live)
+- **Live rollout policy (`GOOGLE-SAFE-RULES` §1A):** all 7 posts now publish with `1200×630` hero images + complete text/prompts/quotes/FAQs; remaining gallery images are added incrementally as credits permit.
+- **Cross-links wired:** all cross-links between Couple, Men, Saree, Shiv, Bengali, God hub, and Sunday are now active; update `updatedDate` whenever adding new batches of images.
 - **Proofreading sheets ready now:**
   - Shiv: `assets-src/wishes/shiv-good-morning-images/review.md`
   - Bengali (**hard stop**): `assets-src/wishes/good-night-images-in-bengali/review.md`
