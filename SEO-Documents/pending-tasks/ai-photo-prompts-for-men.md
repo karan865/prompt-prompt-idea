@@ -23,7 +23,8 @@
   - Update the alt text after viewing the new image.
 - [x] `#4 blinds-shadow-window-portrait`: the image shows a plain white **t-shirt**. The prompt (MDX + page-spec) and the alt text were changed from "shirt" to "t-shirt" so they match the image. No regeneration needed.
 - [ ] `#31 classic-motorcycle-mountain-road`: OK to keep. The road markings and mountains look North American, which is acceptable because the prompt doesn't name a country. Optional: regenerate later with "Himalayan mountain road" for a more Indian feel, and update the prompt to match.
-- [ ] **Before publishing:** the trending H2 says "(November 2026)". Change it to the real publish month, and update the matching `ChipNav` href (`#trending-prompts-for-men-<month>-2026`).
+- [x] Trending H2 + ChipNav changed to "December 2026" (Claude Code review, 29 Nov). If publishing slips to January, change it again.
+- [ ] Update *How We Made These Examples* month from `"November 2026"` to `"November–December 2026"` (or actual months) when remaining 53 images are created.
 - [x] Sitemap: author pages with 0 published posts (e.g. `/authors/team/`) were noindex but still in `sitemap-0.xml`. They are now excluded in `astro.config.mjs`.
 
 ## Pending Checks (remaining after all 60 images are ready)

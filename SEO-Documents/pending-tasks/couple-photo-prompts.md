@@ -45,7 +45,8 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 72 | `two-photos-park-portrait` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 | 74 | `two-photos-cafe-selfie` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 
-*(Note: 38 images `#1–#35`, `#38`, `#41`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
+- *(Note: 38 images `#1–#35`, `#38`, `#41`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
+- **Google Flow batch prompts (all 36 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
 
 ## How to add images later (step by step)
 1. Generate the example using the assigned stand-in (`couple-c.jpg`, `couple-d.jpg`, or `couple-a-left.jpg` + `couple-a-right.jpg`) and the expanded prompt in `index.mdx`.
@@ -58,3 +59,4 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 - [ ] `"pothu tamil couple prompt"` (3.6K searches): decide whether to add a dedicated prompt + image.
 - [ ] Optional IPTC tagging on the existing 38 couple images + hero (`node scripts/tag-ai-images.mjs src/content/posts/couple-photo-prompts`).
 - [ ] Once all 74 images are present: update `updatedDate` and restore `"sample photo with every prompt"` wording in `subhead`/`description`/`aiNote`.
+- [ ] December refresh: add 2–6 real new trending prompts with sample images first, then update the Trending H2 month from `(November 2026)` (never update month without new prompts).
