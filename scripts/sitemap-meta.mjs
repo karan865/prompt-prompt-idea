@@ -96,6 +96,7 @@ export function getPostSitemapMeta(postsDir = path.resolve(process.cwd(), 'src/c
       occasions: Array.isArray(fm.occasions) ? fm.occasions : [],
       author: String(fm.author || 'team'),
       noindex: fm.noindex === true,
+      draft: isDraft,
       lastmod: String(fm.updatedDate || fm.publishDate || ''),
     });
   }
@@ -106,7 +107,9 @@ export function getPostSitemapMeta(postsDir = path.resolve(process.cwd(), 'src/c
   const authorCounts = new Map();
 
   for (const p of posts) {
-    if (p.noindex) continue;
+    // Drafts never count toward hub/author sitemap eligibility, even in INCLUDE_DRAFTS preview builds,
+    // so the sitemap always matches what production pages mark as indexable.
+    if (p.noindex || p.draft) continue;
     pillarCounts.set(p.pillar, (pillarCounts.get(p.pillar) || 0) + 1);
     categoryCounts.set(`${p.pillar}/${p.category}`, (categoryCounts.get(`${p.pillar}/${p.category}`) || 0) + 1);
     for (const occ of p.occasions) {
