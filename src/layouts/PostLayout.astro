@@ -224,12 +224,12 @@ const countryLabels: Record<string, string> = {
         )}
 
         {heroImg && (
-          <figure class="mt-6 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-2)] shadow-[var(--shadow-card)]">
+          <figure class="mx-auto mt-6 max-w-3xl overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface-2)] shadow-[var(--shadow-card)]">
             <div class="relative aspect-[16/10] sm:aspect-[16/9]">
               <img
                 src={heroImg.src960}
                 srcset={heroImg.srcset}
-                sizes="(max-width: 767px) 94vw, 1260px"
+                sizes="(max-width: 767px) 94vw, 768px"
                 width={heroImg.width}
                 height={heroImg.height}
                 alt={data.hero?.alt ?? data.title}
