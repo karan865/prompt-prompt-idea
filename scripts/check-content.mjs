@@ -6,6 +6,7 @@ import { PILLARS, CATEGORIES, OCCASIONS } from './taxonomy-slugs.mjs';
 const ROOT = process.cwd();
 const POSTS_DIR = path.join(ROOT, 'src/content/posts');
 const DIST_DIR = path.join(ROOT, 'dist');
+const POST_BUILD = process.argv.includes('--post-build');
 const INCLUDE_DRAFTS = process.env.INCLUDE_DRAFTS === 'true';
 
 const RESERVED = new Set([
@@ -323,6 +324,21 @@ function run() {
             warnings.push(msg);
           }
         }
+      }
+    }
+
+    // Post-build guard: every gallery item that has a src must render as a real image.
+    // (Caught a bug where MDX passed raw "./file.jpg" strings and all wishes cards showed placeholders.)
+    const builtHtml = path.join(DIST_DIR, slug, 'index.html');
+    // Only after `astro build` (--post-build): before it, dist/ may be stale from an older build.
+    if (POST_BUILD && !fm.draft && fs.existsSync(builtHtml)) {
+      const html = fs.readFileSync(builtHtml, 'utf8');
+      const placeholders = (html.match(/(Artwork|Sample photo) coming soon/g) || []).length;
+      const expectedPlaceholders = fm.gallery.length - itemsWithSrc;
+      if (placeholders > expectedPlaceholders) {
+        errors.push(
+          `${dir.name}: built page shows ${placeholders} "coming soon" placeholders but only ${expectedPlaceholders} gallery items lack a src. Images are not resolving in dist/${slug}/index.html`,
+        );
       }
     }
 

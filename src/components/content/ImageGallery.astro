@@ -38,7 +38,15 @@ const {
 let resolvedItems = items;
 let resolvedSlug = slug;
 
-if (!resolvedItems || resolvedItems.length === 0) {
+// MDX passes `frontmatter.gallery`, where `src` is still the raw "./file.jpg" string.
+// Only the content collection has the resolved ImageMetadata, so look the post up
+// whenever items are missing or any src is unresolved (otherwise cards render as placeholders).
+const needsCollectionLookup =
+  !resolvedItems ||
+  resolvedItems.length === 0 ||
+  resolvedItems.some((it) => typeof it.src === 'string');
+
+if (needsCollectionLookup) {
   const pathSlug = Astro.url.pathname.replace(/^\/|\/$/g, '');
   const targetSlug = resolvedSlug || pathSlug;
   const posts = await getPublishedPosts();

@@ -2,7 +2,7 @@
 
 All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/Bengali review sheets, FAQs, `1200×630` hero images, live cross-links, and MDX pages for **posts #1–#7** are now **Live (`draft: false`)** under the Incremental Image Rollout rule (`GOOGLE-SAFE-RULES` §1A). Gallery card images are being added gradually as AI credits allow.
 
-> **Indexing status (29 Nov 2026):** the 4 wishes posts (Shiv, God hub, Bengali, Sunday) are live but `noindex: true` until their gallery artwork is complete. See `GOOGLE-SAFE-RULES.md` §1A for how to switch each one back on. The 3 prompt posts (Couple, Men, Saree) are indexable and in the sitemap.
+> **Indexing status (3 Dec 2026):** all 502 gallery images are live and QA-checked (image/title match, seams and borders cropped, IPTC tagged). **6 posts are indexable:** Couple, Men, Saree, Shiv, God hub and Sunday. **Bengali stays `noindex: true`** until (1) the native Bengali reviewer signs off (hard stop) and (2) a 4th prompt page is live (`GOOGLE-SAFE-RULES` §3.7: wishes pages ≤ prompt pages in the first 2 months). Wishes images carry no baked-in text; each quote sits under its card as copyable HTML text.
 
 ## Post-by-post image status
 
