@@ -13,9 +13,9 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 | 3 | `saree-ai-photo-prompts` | **Live** (`draft: false`) | 40 | 40 | **0** | Hero + all 40 gallery images done; 4 stand-ins (`W1`–`W4`), regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
 | 4 | `shiv-good-morning-images` | **Live** (`draft: false`) | 100 | 100 | **0** | Hero + all 100 gallery images done; Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
 | 5 | `good-night-images-in-bengali` | **Live** (`draft: false`) | 60 | 60 | **0** | Hero + all 60 gallery images done; **urgent native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
-| 6 | `good-morning-god-images` | **Live** (`draft: false`) | 108 | 0 | **108** | Hero done (`1200×630`); Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
+| 6 | `good-morning-god-images` | **Live** (`draft: false`) | 108 | 108 | **0** | Hero + all 108 gallery images done; Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
 | 7 | `sunday-good-morning-images-with-quotes` | **Live** (`draft: false`) | 60 | 0 | **60** | Hero done (`1200×630`); Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
-| | **Total** | **7 live, 0 real drafts** | **502** | **334** | **168** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
+| | **Total** | **7 live, 0 real drafts** | **502** | **442** | **60** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
 
 ---
 
