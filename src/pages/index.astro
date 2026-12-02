@@ -21,8 +21,10 @@ import {
 import { postUrl } from '@lib/urls';
 
 import heroCoupleImg from '../content/posts/couple-photo-prompts/couple-prompt-red-saree-cream-kurta-haveli.jpg';
-import heroMorningImg from '../content/posts/demo-good-morning-images-hindi/good-morning-hindi-hero.jpg';
-import heroPassportImg from '../content/posts/demo-us-passport-photo-requirements/us-passport-photo-hero.jpg';
+import heroMenImg from '../content/posts/ai-photo-prompts-for-men/men-prompt-cream-kurta-nehru-jacket-haveli.jpg';
+import heroSareeImg from '../content/posts/saree-ai-photo-prompts/saree-prompt-emerald-banarasi-haveli.jpg';
+import heroShivImg from '../content/posts/shiv-good-morning-images/shiv-good-morning-somvar-kailash-meditation.jpg';
+import heroBengaliImg from '../content/posts/good-night-images-in-bengali/bengali-good-night-nature-moonlight-night.jpg';
 
 const allPosts = await getPublishedPosts();
 const counts = computeHubCounts(allPosts);
@@ -37,16 +39,28 @@ const permanentCollageSpecs = [
     src: heroCoupleImg,
   },
   {
-    href: '/wishes-images/good-morning/',
-    title: 'Good Morning Wishes Images',
-    alt: 'Good Morning Hindi wishes card preview',
-    src: heroMorningImg,
+    href: postUrl('ai-photo-prompts-for-men'),
+    title: '60+ AI Photo Prompts for Men',
+    alt: 'Man in cream kurta and Nehru jacket standing on heritage haveli steps',
+    src: heroMenImg,
   },
   {
-    href: '/photo-guides/passport-photos/',
-    title: 'Passport Photo Requirements Guide',
-    alt: 'US Passport Photo 2x2 inch guide preview',
-    src: heroPassportImg,
+    href: postUrl('saree-ai-photo-prompts'),
+    title: '40+ Saree AI Photo Prompts for Gemini & ChatGPT',
+    alt: 'Woman in emerald green Banarasi silk saree in a heritage haveli',
+    src: heroSareeImg,
+  },
+  {
+    href: postUrl('shiv-good-morning-images'),
+    title: '100+ Shiv Good Morning Images',
+    alt: 'Lord Shiva meditating on snowy Mount Kailash at sunrise',
+    src: heroShivImg,
+  },
+  {
+    href: postUrl('good-night-images-in-bengali'),
+    title: '60+ Good Night Images in Bengali',
+    alt: 'Moonlit Bengali village pond with lotus flowers at night',
+    src: heroBengaliImg,
   },
 ];
 
