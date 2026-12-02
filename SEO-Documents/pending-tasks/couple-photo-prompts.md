@@ -1,9 +1,9 @@
 # Pending Tasks — `couple-photo-prompts`
 
-- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **61 / 74** gallery examples + hero collage live)
-- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 61 verified example images live (`#1–#60`, `#73`). **13 gallery examples remaining.**
+- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **71 / 74** gallery examples + hero collage live)
+- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 71 verified example images live (`#1–#60`, `#64–#74`). **3 gallery examples remaining (`#61–#63`).**
 
-## Remaining 13 image tasks (mapped to stand-ins)
+## Remaining 3 image tasks (mapped to stand-ins)
 Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `src/content/posts/couple-photo-prompts/couple-prompt-<id>.jpg` using stand-ins in `assets-src/stand-ins/`:
 
 | # | id | Section | Aspect | Model | Stand-in / input | Status |
@@ -34,19 +34,19 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 61 | `anniversary-date-card` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "12.02.2020")* | ☐ |
 | 62 | `polaroid-handwritten-note` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Forever us", "12.02.2020")* | ☐ |
 | 63 | `maternity-golden-field` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 64 | `maternity-saree-studio` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 65 | `baby-shoes-announcement` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 66 | `moonlit-couple-wallpaper` | wallpaper | 9:16 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 67 | `minimal-couple-wallpaper` | wallpaper | 9:16 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 68 | `3d-cartoon-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 69 | `anime-cherry-blossom` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 70 | `watercolour-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 71 | `pencil-sketch-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☐ |
-| 72 | `two-photos-park-portrait` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
-| 74 | `two-photos-cafe-selfie` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
+| 64 | `maternity-saree-studio` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 65 | `baby-shoes-announcement` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 66 | `moonlit-couple-wallpaper` | wallpaper | 9:16 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 67 | `minimal-couple-wallpaper` | wallpaper | 9:16 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 68 | `3d-cartoon-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 69 | `anime-cherry-blossom` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 70 | `watercolour-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 71 | `pencil-sketch-couple` | wallpaper | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` | ☑ |
+| 72 | `two-photos-park-portrait` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☑ |
+| 74 | `two-photos-cafe-selfie` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☑ |
 
-- *(Note: 61 images `#1–#60`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
-- **Google Flow batch prompts (all 13 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
+- *(Note: 71 images `#1–#60`, `#64–#74` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
+- **Google Flow batch prompts (remaining 3 in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
 
 ## How to add images later (step by step)
 1. Generate the example using the assigned stand-in (`couple-c.jpg`, `couple-d.jpg`, or `couple-a-left.jpg` + `couple-a-right.jpg`) and the expanded prompt in `index.mdx`.
