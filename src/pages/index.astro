@@ -21,10 +21,10 @@ import {
 import { postUrl } from '@lib/urls';
 
 import heroCoupleImg from '../content/posts/couple-photo-prompts/couple-prompt-red-saree-cream-kurta-haveli.jpg';
-import heroMenImg from '../content/posts/ai-photo-prompts-for-men/men-prompt-cream-kurta-nehru-jacket-haveli.jpg';
+import heroMenImg from '../content/posts/ai-photo-prompts-for-men/men-prompt-royal-bandhgala-palace.jpg';
 import heroSareeImg from '../content/posts/saree-ai-photo-prompts/saree-prompt-emerald-banarasi-haveli.jpg';
 import heroShivImg from '../content/posts/shiv-good-morning-images/shiv-good-morning-somvar-kailash-meditation.jpg';
-import heroBengaliImg from '../content/posts/good-night-images-in-bengali/bengali-good-night-nature-moonlight-night.jpg';
+import heroMorningImg from '../content/posts/sunday-good-morning-images-with-quotes/sunday-good-morning-hs-chai-window-sunrise.jpg';
 
 const allPosts = await getPublishedPosts();
 const counts = computeHubCounts(allPosts);
@@ -57,10 +57,10 @@ const permanentCollageSpecs = [
     src: heroShivImg,
   },
   {
-    href: postUrl('good-night-images-in-bengali'),
-    title: '60+ Good Night Images in Bengali',
-    alt: 'Moonlit Bengali village pond with lotus flowers at night',
-    src: heroBengaliImg,
+    href: postUrl('sunday-good-morning-images-with-quotes'),
+    title: '60+ Sunday Good Morning Images with Quotes',
+    alt: 'Steaming masala chai by a sunlit window at sunrise',
+    src: heroMorningImg,
   },
 ];
 
