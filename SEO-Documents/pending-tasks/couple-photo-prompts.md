@@ -1,9 +1,9 @@
 # Pending Tasks — `couple-photo-prompts`
 
-- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **47 / 74** gallery examples + hero collage live)
-- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 47 verified example images live (`#1–#46`, `#73`). **27 gallery examples remaining.**
+- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **58 / 74** gallery examples + hero collage live)
+- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 58 verified example images live (`#1–#52`, `#54–#58`, `#73`). **16 gallery examples remaining.**
 
-## Remaining 27 image tasks (mapped to stand-ins)
+## Remaining 16 image tasks (mapped to stand-ins)
 Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `src/content/posts/couple-photo-prompts/couple-prompt-<id>.jpg` using stand-ins in `assets-src/stand-ins/`:
 
 | # | id | Section | Aspect | Model | Stand-in / input | Status |
@@ -17,18 +17,18 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 44 | `old-studio-painted-backdrop` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 45 | `35mm-film-grain` | retro | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 46 | `70s-retro-scooter` | retro | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☑ |
-| 47 | `mountain-road-car-sunset` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 48 | `neon-rain-night` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 49 | `desert-dunes-silhouette` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 50 | `train-window-golden-light` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 51 | `foggy-forest-lantern` | cinematic | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 52 | `cliffside-wind-waves` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
+| 47 | `mountain-road-car-sunset` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 48 | `neon-rain-night` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 49 | `desert-dunes-silhouette` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 50 | `train-window-golden-light` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 51 | `foggy-forest-lantern` | cinematic | 4:5 | chatgpt | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 52 | `cliffside-wind-waves` | cinematic | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 53 | `elevator-mirror-selfie` | selfie | 9:16 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 54 | `golden-hour-grass-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 55 | `night-drive-car-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 56 | `windy-beach-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 57 | `diwali-selfie-diyas` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
-| 58 | `black-outfits-mirror-selfie` | selfie | 9:16 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☐ |
+| 54 | `golden-hour-grass-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 55 | `night-drive-car-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 56 | `windy-beach-selfie` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 57 | `diwali-selfie-diyas` | selfie | 4:5 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
+| 58 | `black-outfits-mirror-selfie` | selfie | 9:16 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 59 | `movie-poster-names` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera")* | ☐ |
 | 60 | `couple-magazine-cover` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "2026")* | ☐ |
 | 61 | `anniversary-date-card` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "12.02.2020")* | ☐ |
@@ -45,8 +45,8 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 72 | `two-photos-park-portrait` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 | 74 | `two-photos-cafe-selfie` | two-photos | 4:5 | gemini | `assets-src/stand-ins/couple-a-left.jpg` + `couple-a-right.jpg` | ☐ |
 
-- *(Note: 47 images `#1–#46`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
-- **Google Flow batch prompts (all 27 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
+- *(Note: 58 images `#1–#52`, `#54–#58`, `#73` and `couple-photo-prompts-hero.jpg` are already imported and live in `src/content/posts/couple-photo-prompts/`. Optional retry: `#8 candlelight-rooftop-dinner` shows 3 juice glasses vs 2 in prompt.)*
+- **Google Flow batch prompts (all 16 remaining in number order):** [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md)
 
 ## How to add images later (step by step)
 1. Generate the example using the assigned stand-in (`couple-c.jpg`, `couple-d.jpg`, or `couple-a-left.jpg` + `couple-a-right.jpg`) and the expanded prompt in `index.mdx`.
