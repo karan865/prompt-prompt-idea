@@ -8,14 +8,14 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 
 | # | Post | Status | Gallery needed | Gallery done | Gallery pending | Other visual / review tasks | Pending file |
 |--:|---|---|--:|--:|--:|---|---|
-| 1 | `couple-photo-prompts` | **Live** (`draft: false`) | 74 | 58 | **16** | Hero done; optional Gemini screenshots; [Flow prompts](./couple-remaining-prompts-flow.md) | [couple-photo-prompts.md](./couple-photo-prompts.md) |
+| 1 | `couple-photo-prompts` | **Live** (`draft: false`) | 74 | 61 | **13** | Hero done; optional Gemini screenshots; [Flow prompts](./couple-remaining-prompts-flow.md) | [couple-photo-prompts.md](./couple-photo-prompts.md) |
 | 2 | `ai-photo-prompts-for-men` | **Live** (`draft: false`) | 60 | 7 | **53** | 4 stand-ins + hero done; regenerate `#2`; copy/month update later | [ai-photo-prompts-for-men.md](./ai-photo-prompts-for-men.md) |
 | 3 | `saree-ai-photo-prompts` | **Live** (`draft: false`) | 40 | 0 | **40** | Hero done (`1200×630`); 4 stand-ins (`W1`–`W4`), regional drape review | [saree-ai-photo-prompts.md](./saree-ai-photo-prompts.md) |
 | 4 | `shiv-good-morning-images` | **Live** (`draft: false`) | 100 | 0 | **100** | Hero done (`1200×630`); Hindi proofread (`review.md`, 145 lines) | [shiv-good-morning-images.md](./shiv-good-morning-images.md) |
 | 5 | `good-night-images-in-bengali` | **Live** (`draft: false`) | 60 | 0 | **60** | Hero done (`1200×630`); **urgent native Bengali review** (160 lines + Tagore check) | [good-night-images-in-bengali.md](./good-night-images-in-bengali.md) |
 | 6 | `good-morning-god-images` | **Live** (`draft: false`) | 108 | 0 | **108** | Hero done (`1200×630`); Hindi proofread (143 lines), deity iconography check | [good-morning-god-images.md](./good-morning-god-images.md) |
 | 7 | `sunday-good-morning-images-with-quotes` | **Live** (`draft: false`) | 60 | 0 | **60** | Hero done (`1200×630`); Hindi proofread (110 lines), weekly refresh decision | [sunday-good-morning-images-with-quotes.md](./sunday-good-morning-images-with-quotes.md) |
-| | **Total** | **7 live, 0 real drafts** | **502** | **65** | **437** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
+| | **Total** | **7 live, 0 real drafts** | **502** | **68** | **434** | **All 7 heroes done; 4 stand-ins + 1 regen pending** | — |
 
 ---
 
@@ -77,7 +77,7 @@ All no-image code, shared components, fonts, expanded prompts, manifests, Hindi/
 ## Consolidated pending tasks by post (all non-image content complete)
 
 ### Post #1 — `couple-photo-prompts` (Live)
-- [ ] Generate remaining **16** gallery images (`#53`, `#59–#72`, `#74`) using Flow batch prompts in [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md) and stand-in mappings (`couple-c.jpg`, `couple-d.jpg`, `couple-a-left.jpg + couple-a-right.jpg`) in [couple-photo-prompts.md](./couple-photo-prompts.md); add `src`/`alt` in `index.mdx`.
+- [ ] Generate remaining **13** gallery images (`#61–#72`, `#74`) using Flow batch prompts in [couple-remaining-prompts-flow.md](./couple-remaining-prompts-flow.md) and stand-in mappings (`couple-d.jpg`, `couple-a-left.jpg + couple-a-right.jpg`) in [couple-photo-prompts.md](./couple-photo-prompts.md); add `src`/`alt` in `index.mdx`.
 - [ ] Optional: retry `#8` if desired for stronger likeness/lighting; add `pothu tamil couple prompt` variation note/H3 if verified.
 - [ ] Restore `"74/74"` copy across `index.mdx` once all 74 images are present; optional 4 Gemini phone screenshots.
 - [ ] Tag all newly added JPGs with `node scripts/tag-ai-images.mjs src/content/posts/couple-photo-prompts`.
