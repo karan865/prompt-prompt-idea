@@ -1,7 +1,7 @@
 # Pending Tasks — `couple-photo-prompts`
 
-- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **71 / 74** gallery examples + hero collage live)
-- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and 71 verified example images live (`#1–#60`, `#64–#74`). **3 gallery examples remaining (`#61–#63`).**
+- **Post MDX:** `src/content/posts/couple-photo-prompts/index.mdx` · **Status:** Live (`draft: false`, **74 / 74** gallery examples + hero collage live — **COMPLETE**)
+- **Progress:** Full 74-prompt MDX (`couple-photo-prompts`), interactive Generator, ChipNav, FAQs, real author (`karan-kumar-yadav`), hero collage (`#7 + #21 + #41`), and all 74 verified example images live (`#1–#74`). **0 gallery examples remaining.**
 
 ## Remaining 3 image tasks (mapped to stand-ins)
 Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `src/content/posts/couple-photo-prompts/couple-prompt-<id>.jpg` using stand-ins in `assets-src/stand-ins/`:
@@ -31,9 +31,9 @@ Save outputs (`4:5` → `1080×1350`, `9:16` → `1080×1920`, JPG q≈90) to `s
 | 58 | `black-outfits-mirror-selfie` | selfie | 9:16 | gemini | `assets-src/stand-ins/couple-c.jpg` | ☑ |
 | 59 | `movie-poster-names` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera")* | ☑ |
 | 60 | `couple-magazine-cover` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "2026")* | ☑ |
-| 61 | `anniversary-date-card` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "12.02.2020")* | ☐ |
-| 62 | `polaroid-handwritten-note` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Forever us", "12.02.2020")* | ☐ |
-| 63 | `maternity-golden-field` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☐ |
+| 61 | `anniversary-date-card` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Aarav & Meera", "12.02.2020")* | ☑ |
+| 62 | `polaroid-handwritten-note` | text | 4:5 | chatgpt | `assets-src/stand-ins/couple-d.jpg` *(use "Forever us", "12.02.2020")* | ☑ |
+| 63 | `maternity-golden-field` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
 | 64 | `maternity-saree-studio` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
 | 65 | `baby-shoes-announcement` | maternity | 4:5 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
 | 66 | `moonlit-couple-wallpaper` | wallpaper | 9:16 | gemini | `assets-src/stand-ins/couple-d.jpg` | ☑ |
