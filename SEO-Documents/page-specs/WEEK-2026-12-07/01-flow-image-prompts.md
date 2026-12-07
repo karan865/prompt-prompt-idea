@@ -77,6 +77,8 @@ Keep this woman's face, age, skin tone, hair exactly the same. Make it an ordina
 ---
 ## Post 1 — Aesthetic Photo Prompts (48 images)
 
+> ⚠️ **Purana hissa.** Aesthetic ki images ab `04-aesthetic-flow-images.md` se banao. Neeche wala sirf record ke liye hai.
+
 Output folder: `flow-output/aesthetic-photo-prompts/` · har image ka naam neeche diya hai.
 
 ### 01. Golden Hour Walk in a Wheat Field
