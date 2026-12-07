@@ -135,7 +135,7 @@ Photo of an Indian woman in her early 30s with shoulder-length layered dark hair
 - **Save as:** `10-pink-bougainvillea-bokeh.png`
 - **Aspect:** Portrait 3:4 · **Upload:** kuch nahi
 ```text
-Photo of an Indian woman in her late 20s with long dark hair in soft waves and a wheatish complexion. Frame a close-up of her with pink bougainvillea flowers in the foreground, out of focus, so they make a pink haze across the lower part of the photo. she look into the camera with a gentle smile, small silver earrings. Soft front light, cream background, dreamy rose tones, 85mm lens wide open. Natural lifestyle photography, realistic and well-groomed, stylish but simple. One person in the frame. No text, letters or logos anywhere in the image.
+Photo of an Indian woman in her late 20s with long dark hair in soft waves and a wheatish complexion. Frame a close-up of her with pink bougainvillea flowers in the foreground, out of focus, so they make a pink haze across the lower part of the photo. she looks into the camera with a gentle smile, small silver earrings. Soft front light, cream background, dreamy rose tones, 85mm lens wide open. Natural lifestyle photography, realistic and well-groomed, stylish but simple. One person in the frame. No text, letters or logos anywhere in the image.
 ```
 
 ### 11. Moody Portrait Under a Single Bulb
@@ -311,14 +311,14 @@ Photo of an Indian woman in her early 30s with long black hair in a loose braid 
 - **Save as:** `34-low-angle-shot-sky.png`
 - **Aspect:** Portrait 3:4 · **Upload:** kuch nahi
 ```text
-Photo of an Indian woman in her late 20s with long glossy dark hair and a medium-brown complexion. Shoot her from a very low angle, as if the phone is on the ground, while she stand against a bright blue sky with big white clouds, looking down at the camera with a playful smile. Casual summer clothes, slight wide-angle phone lens look, crisp clean colours. Natural lifestyle photography, realistic and well-groomed, stylish but simple. One person in the frame. No text, letters or logos anywhere in the image.
+Photo of an Indian woman in her late 20s with long glossy dark hair and a medium-brown complexion. Shoot her from a very low angle, as if the phone is on the ground, while she stands against a bright blue sky with big white clouds, looking down at the camera with a playful smile. Casual summer clothes, slight wide-angle phone lens look, crisp clean colours. Natural lifestyle photography, realistic and well-groomed, stylish but simple. One person in the frame. No text, letters or logos anywhere in the image.
 ```
 
 ### 35. One-Day Photo Dump Grid
 - **Save as:** `35-one-day-photo-dump-grid.png`
 - **Aspect:** **Square 1:1** · **Upload:** kuch nahi
 ```text
-Photo of an Indian man in his early 30s with wavy black hair, a well-trimmed beard and a dusky complexion. Create a 2×2 grid of four phone photos from one relaxed day, same person and outfit in every frame: him sipping tea by a window, him walking on a leafy street, him laughing at a street-food stall, him on a balcony at sunset. Thin white gaps between the photos, candid phone-camera look, warm natural colours. Natural lifestyle photography, realistic and well-groomed, stylish but simple. One person in the frame. No text, letters or logos anywhere in the image.
+Photo of an Indian man in his early 30s with wavy black hair, a well-trimmed beard and a dusky complexion. Create a 2×2 grid of four phone photos from one relaxed day, same person and outfit in every frame: him sipping tea by a window, him walking on a leafy street, him laughing at a street-food stall, him on a balcony at sunset. Thin white gaps between the photos, candid phone-camera look, warm natural colours. Natural lifestyle photography, realistic and well-groomed, stylish but simple. The same single person in all four frames, nobody else. No text, letters or logos anywhere in the image.
 ```
 
 ### 36. Disposable-Camera Day Out
