@@ -32,6 +32,14 @@ const posts = defineCollection({
           alt: z.string().min(15).optional(),
         })
         .optional(),
+      // 4:5 image for post cards (home page, hubs, related posts).
+      // Falls back to hero, which is 1200x630 and crops badly into a 4:5 card.
+      card: z
+        .object({
+          src: image(),
+          alt: z.string().min(15),
+        })
+        .optional(),
       ogImage: image().optional(),
       gallery: z
         .array(

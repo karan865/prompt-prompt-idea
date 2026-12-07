@@ -15,7 +15,9 @@ export interface Props {
 const { post, eager = false, class: className = '' } = Astro.props;
 const pillar = getPillar(post.data.pillar);
 const category = getCategory(post.data.pillar, post.data.category);
-const img = post.data.hero?.src ? await buildHeroImageSet(post.data.hero.src) : null;
+const cardSrc = post.data.card?.src ?? post.data.hero?.src;
+const cardAlt = post.data.card?.alt ?? post.data.hero?.alt ?? post.data.title;
+const img = cardSrc ? await buildHeroImageSet(cardSrc) : null;
 const summary = getPostCountSummary(post);
 const updated = formatShortDate(getEffectiveDate(post));
 ---
@@ -33,7 +35,7 @@ const updated = formatShortDate(getEffectiveDate(post));
           sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 23vw"
           width={img.width}
           height={img.height}
-          alt={post.data.hero?.alt ?? post.data.title}
+          alt={cardAlt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
