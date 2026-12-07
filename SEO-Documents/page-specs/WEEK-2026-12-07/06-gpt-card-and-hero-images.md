@@ -21,6 +21,9 @@ Isliye banana hai:
 - **Hero:** prompt me "wide landscape image, 3:2" likha hai, isse **1536×1024** milega. Antigravity crop karke 1200×630 karega.
 - Har prompt me **subject frame ke beech me** rakhne ko kaha hai, taaki crop me kuch na kate.
 - Har prompt 2–3 baar chala sakte ho, best ek rakhna.
+- ⚠️ **Har image ke liye NAYI chat kholo** (New chat). Ek hi chat me ChatGPT pichhli image ko "edit" karta rehta hai, isliye baar-baar wahi purani image banti hai. Nayi chat na kholni ho to prompt ke **shuru me** ye line jod do:
+  `New image from scratch. Do not reuse, edit or reference any earlier image in this chat.`
+- **Ek message me ek hi prompt bhejo**, saare 11 ek saath mat bhejo.
 - **Download** karke yahan rakho, bilkul is naam se:
   ```
   d:\1_programmins\6. MrMatch-SEO\Bulk-generated-images\gpt-cards\
