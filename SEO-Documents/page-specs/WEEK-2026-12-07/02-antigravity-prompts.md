@@ -103,7 +103,7 @@ STEPS
 5. Passport #18–#20: save the raw results to assets-src/passport/after-{id}.jpg, then build the composites with scripts/make-before-after.mjs --layout=side, as in execution.md 3.3. Put no text on them.
 6. Heroes: use make-collage.mjs with the new arguments.
    - aesthetic: from #1, #16 and #11, saved as aesthetic-prompt-hero.jpg;
-   - passport: from #2, #6 and #8, saved as passport-photo-prompt-hero.jpg.
+   - passport: from #2, #6 and #3, saved as passport-photo-prompt-hero.jpg.
    Both are 1200x630 and have no text.
 7. Set each card's `model` from MODELS.txt. Never guess it.
 8. Alt text: look at each image and write a unique 8–25 word alt that describes what is visible, using the page-spec §8 pattern. Replace every alt that contains "PLACEHOLDER" (grep the mdx afterwards: 0 matches). Check that the hero alts in the spec still match the hero images.

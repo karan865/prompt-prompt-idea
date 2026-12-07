@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Raw Google Flow exports (large; only the picked, resized images go into src/)
+Bulk-generated-images/**/*.png
+Bulk-generated-images/**/*.jpg
+flow-output/
