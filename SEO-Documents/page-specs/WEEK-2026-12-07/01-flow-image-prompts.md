@@ -515,6 +515,8 @@ Keep my face, age, skin tone, hair and body shape exactly as in my photo. Leave 
 
 ## Post 2 — Passport Size Photo Prompts (20 images)
 
+> ⚠️ **Purana hissa.** Passport ki images ab `03-passport-flow-images.md` se banao: bina reference, sundar log, batches me. Neeche wala sirf record ke liye hai.
+
 Output folder: `flow-output/passport-size-photo-prompt/` · har image ka naam neeche diya hai.
 
 ### 01. Plain White Background, Your Own Clothes
