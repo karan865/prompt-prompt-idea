@@ -225,10 +225,10 @@ These tokens are **short on purpose** (≤ 18 words), so that no 25-word block r
 
 | Token | Expand to (exactly) | Words |
 |---|---|--:|
-| `[LOCKS]` | `Keep my face, age, skin tone, hair and body shape exactly as in my photo.` | 15 |
-| `[NEGS]` | `Avoid: changed face, lighter skin, extra fingers, plastic skin, extra people, text, fake letters.` | 14 |
-| `[LOCK2P]` (couple, 2 uploads) | `Image 1 is the left person, image 2 the right; keep both faces, ages and skin tones exactly.` | 18 |
-| `[NEGG]` (2+ people) | `Avoid: changed or swapped faces, extra people, extra fingers, plastic skin, lighter skin, text, fake letters.` | 16 |
+| `[LOCKS]` | `Keep my face, age, skin tone and hairstyle the same as in my photo.` | 13 |
+| `[NEGS]` | `Avoid: a different face, extra fingers, extra people, text or fake letters.` | 12 |
+| `[LOCK2P]` (couple, 2 uploads) | `Image 1 is the person on the left, image 2 the person on the right; keep both faces, ages and skin tones the same.` | 23 |
+| `[NEGG]` (2+ people) | `Avoid: changed or swapped faces, extra people, extra fingers, text or fake letters.` | 13 |
 
 **Writing rule that keeps G5 green:**
 - The first 8 words after a lock token must not be the same in more than 3 prompts.
@@ -274,7 +274,7 @@ Tip: `Best for: profile photo. Add "a small potted plant on the sill" for detail
 
 **3. Backlit Tall Grass at Sunset**: `backlit-tall-grass-sunset` · 4:5 · gemini
 Spec: `Amber & dusty rose · sun behind the grass, glowing edges · 85mm, dreamy haze`
-> [LOCKS] Frame me standing in waist-high wild grass at sunset, the sun low behind me so every grass tip glows amber. Soft knit sweater, hands brushing the grass, eyes closed with a peaceful smile. Warm haze over the whole frame, dusty rose sky, 85mm lens, dreamy background blur, true skin texture. Aspect ratio 4:5. [NEGS]
+> [LOCKS] Frame me standing in tall wild grass at sunset, the sun low behind me so every grass tip glows amber. Soft knit sweater, hands brushing the grass, eyes closed with a peaceful smile. Warm haze over the whole frame, dusty rose sky, 85mm lens, dreamy background blur, true skin texture. Aspect ratio 4:5. [NEGS]
 
 Tip: `Best for: Instagram post. Ask for "eyes open, looking at the camera" if you prefer.`
 
@@ -303,7 +303,7 @@ Tip: `Best for: Instagram post. Write "marigolds and jasmine" for a desi flower 
 
 **7. Minimal Beige Wall Portrait**: `minimal-beige-wall-portrait` · 4:5 · gemini
 Spec: `Beige, ivory & gold · large soft window light from the left · 85mm, clean minimal`
-> [LOCKS] Create a clean, minimal portrait of me against a warm beige wall, wearing an ivory blouse and small gold hoops, one hand lightly touching my collar. Large soft window light from the left, a gentle shadow on the wall, nothing else in the frame. Calm, confident expression. Neutral beige and ivory palette, 85mm lens, sharp eyes. Aspect ratio 4:5. [NEGS]
+> [LOCKS] Create a clean, minimal portrait of me against a warm beige wall, wearing an ivory top and small gold hoops, one hand lightly touching my collar. Large soft window light from the left, a gentle shadow on the wall, nothing else in the frame. Calm, confident expression. Neutral beige and ivory palette, 85mm lens, sharp eyes. Aspect ratio 4:5. [NEGS]
 
 Tip: `Best for: a polished DP. Replace "gold hoops" with "pearl studs".`
 
@@ -338,7 +338,7 @@ Tip: `Best for: Instagram post. Ask for "black and white" if you want it even mo
 
 **12. Old-Money Linen on Stone Steps**: `old-money-linen-stone-steps` · 4:5 · gemini
 Spec: `Beige, white & olive · soft afternoon sun · 50mm, clean classic`
-> [LOCKS] Show me sitting on wide old stone steps in a relaxed beige linen shirt with the top button open, white trousers and brown loafers, a light olive cardigan over my shoulders. Soft afternoon sun, an old heritage building and green trees behind me. Calm, classic pose with forearms on my knees. Quiet colours, 50mm lens. Aspect ratio 4:5. [NEGS]
+> [LOCKS] Show me sitting on wide old stone steps in a relaxed beige linen shirt, white trousers and brown loafers, a light olive cardigan over my shoulders. Soft afternoon sun, an old heritage building and green trees behind me. Calm, classic pose with forearms on my knees. Quiet colours, 50mm lens. Aspect ratio 4:5. [NEGS]
 
 Tip: `Best for: Instagram post. Write "heritage haveli steps" for an Indian setting.`
 
@@ -420,7 +420,7 @@ Tip: `Best for: study-aesthetic post.`
 
 **24. Rainy Window Seat with a Blanket**: `rainy-window-seat-blanket` · 4:5 · gemini
 Spec: `Cool blue-grey & warm cream · rainy daylight through glass · 50mm, soft`
-> [LOCKS] Show me curled up on a cushioned window seat with a cream blanket over my legs, holding a mug, raindrops running down the glass beside me and a grey sky outside. Calm, dreamy expression watching the rain. Cool blue-grey window light with warm cream tones inside, 50mm lens, soft focus edges. Aspect ratio 4:5. [NEGS]
+> [LOCKS] Show me sitting on a cushioned window seat wrapped in a cream blanket, holding a mug, raindrops running down the glass beside me and a grey sky outside. Calm, dreamy expression watching the rain. Cool blue-grey window light with warm cream tones inside, 50mm lens, soft focus edges. Aspect ratio 4:5. [NEGS]
 
 Tip: `Best for: monsoon story.`
 
@@ -525,7 +525,7 @@ Tip: `Best for: Instagram post. Black and white hides messy colours in the backg
 
 **39. Sepia Portrait in a Palace Window**: `sepia-palace-window` · 4:5 · gemini
 Spec: `Sepia brown & cream · window light in a carved frame · old studio-plate look`
-> [LOCKS] Make a sepia-toned portrait of me seated inside a carved stone palace window, soft light falling on my face, in a simple traditional outfit. Calm, dignified expression, hands resting on my lap. Warm sepia browns and creams, slight fading at the edges, fine texture like an early 1900s photograph. Aspect ratio 4:5. [NEGS]
+> [LOCKS] Make a sepia-toned portrait of me seated inside a carved stone palace window, soft light falling on my face, in a simple traditional outfit. Calm, dignified expression, hands resting together. Warm sepia browns and creams, slight fading at the edges, fine texture like an early 1900s photograph. Aspect ratio 4:5. [NEGS]
 
 Tip: `Best for: a heritage-trip post. Write "jharokha window" for a Rajasthan feel.`
 
@@ -550,7 +550,7 @@ Tip: `Best for: couple post in March or April, when these trees flower in many I
 
 **42. Back to Back on a Jetty at Sunset**: `back-to-back-jetty-sunset` · 4:5 · gemini
 Spec: `Peach, orange & lake blue · sunset · 35mm, calm wide frame`
-> [LOCK2P] Picture the two of us sitting back to back at the end of a wooden jetty on a calm lake at sunset, legs stretched out, both turning our heads slightly towards the camera with relaxed smiles. Simple cotton outfits. Peach and orange sky reflected in the water, wide 35mm frame with lots of sky. Aspect ratio 4:5. [NEGG]
+> [LOCK2P] Picture the two of us sitting back to back at the end of a wooden jetty on a calm lake at sunset, both turning our heads slightly towards the camera with relaxed smiles. Simple cotton outfits. Peach and orange sky reflected in the water, wide 35mm frame with lots of sky. Aspect ratio 4:5. [NEGG]
 
 Tip: `Best for: anniversary post. Write "sea pier" for a beach version.`
 
@@ -606,14 +606,14 @@ Tip: `Best for: a fresh profile photo.`
 
 | # | Part | Example |
 |--:|---|---|
-| 1 | Face lock | *Keep my face, age, skin tone, hair and body shape exactly as in my photo.* |
+| 1 | Face lock | *Keep my face, age, skin tone and hairstyle the same as in my photo.* |
 | 2 | Pose and action | *sitting on a window seat, holding a mug* |
 | 3 | Outfit | *cream knit sweater* |
 | 4 | Place | *a quiet room with rain on the window* |
 | 5 | Palette | *cool blue-grey and warm cream* |
 | 6 | Light | *soft daylight through the window* |
 | 7 | Camera feel and size | *50mm lens, fine film grain, aspect ratio 4:5* |
-| 8 | Avoid line | *Avoid: changed face, lighter skin, extra fingers…* |
+| 8 | Avoid line | *Avoid: a different face, extra fingers, extra people…* |
 
 **Mix-and-match table** (Markdown table, heading text above it: `Not sure which colours go with which light? Pick one row:`)
 
