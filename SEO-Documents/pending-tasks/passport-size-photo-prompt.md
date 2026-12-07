@@ -15,3 +15,15 @@ Checked on: **2026-12-07** (build day — draft only; **must be re-checked on pu
 ## Pending before publish (Prompt D)
 - Re-check all sources live in Chrome (especially `travel.state.gov`, which returned Cloudflare 403 to CLI fetch) on publish day and update "Checked on `<date>`".
 - Set 3-month recurring check reminder after publish date (~March 2027).
+
+## Phase 3 Image Placement Log
+- **Date placed:** 2026-12-07
+- **Tool / Model:** Google Flow — Nano Banana (`model: "gemini"` on all 20 cards)
+- **Method:**
+  - Cards `#1–#17`: generated from text prompts (`03-passport-flow-images.md`) showing fictional AI-generated adults without an uploaded photo; resized/cropped to `1080×1350` (`#16` is `1080×1080`).
+  - Cards `#18–#20`: generated from fictional AI "before" photos (`assets-src/stand-ins/passport-before-shadow.jpg`, `passport-before-tilt.jpg`, `passport-before-yellow.jpg`) edited with the shown card prompts (`assets-src/passport/after-{id}.jpg`), then built into `1080×1080` side-by-side composites via `scripts/make-before-after.mjs --layout=side`.
+  - Hero: `1200×630` triptych built from accepted `#2`, `#6`, and `#8` via `scripts/make-collage.mjs`.
+- **QA & IPTC:**
+  - Contact sheet reviewed at `assets-src/qa/passport-contact-sheet.jpg` (`20/20` accepted + hero; `0` mismatches, `0` clipped heads, `0` placeholders remaining).
+  - dHash near-duplicate check against `524` existing site images: `0` site-wide collisions (`<= 8`).
+  - All `21` JPG files in `src/content/posts/passport-size-photo-prompt/` tagged with IPTC `DigitalSourceType = trainedAlgorithmicMedia` (`scripts/tag-ai-images.mjs`).
