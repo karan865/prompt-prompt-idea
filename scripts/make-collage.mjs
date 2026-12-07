@@ -2,8 +2,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const DIR = path.resolve(process.cwd(), 'src/content/posts/couple-photo-prompts');
-const OUT = path.join(DIR, 'couple-photo-prompts-hero.jpg');
+const args = process.argv.slice(2);
+let dirArg = '';
+let outArg = '';
+const positional = [];
+
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (a === '--dir' && args[i + 1]) {
+    dirArg = args[++i];
+  } else if (a.startsWith('--dir=')) {
+    dirArg = a.slice('--dir='.length);
+  } else if (a === '--out' && args[i + 1]) {
+    outArg = args[++i];
+  } else if (a.startsWith('--out=')) {
+    outArg = a.slice('--out='.length);
+  } else {
+    positional.push(a);
+  }
+}
+
+const DIR = path.resolve(process.cwd(), dirArg || 'src/content/posts/couple-photo-prompts');
+const OUT = outArg
+  ? (path.isAbsolute(outArg) ? outArg : path.join(DIR, outArg))
+  : path.join(DIR, 'couple-photo-prompts-hero.jpg');
 
 // Preferred panels (#7, #21, #41); fallback to currently available real panels (#7, #11, #73)
 const preferred = [
@@ -17,7 +39,12 @@ const fallbacks = [
   'couple-prompt-two-photos-wedding-portrait.jpg',
 ];
 
-const chosen = preferred.every((f) => fs.existsSync(path.join(DIR, f))) ? preferred : fallbacks;
+const chosen =
+  positional.length >= 3
+    ? positional.slice(0, 3)
+    : preferred.every((f) => fs.existsSync(path.join(DIR, f)))
+      ? preferred
+      : fallbacks;
 
 async function main() {
   const panelW = 396;

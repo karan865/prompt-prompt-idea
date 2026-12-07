@@ -1,0 +1,64 @@
+# Phase 3 Image Placement Log — aesthetic-photo-prompts
+
+- **Date placed:** December 2026 (2026-12-07)
+- **Tool / Model:** Google Flow — Nano Banana (`model: "gemini"` on all 48 cards; logged in `flow-output/MODELS.txt`)
+- **Method:**
+  - Cards `#1–#44`: generated directly from text prompts (`SEO-Documents/page-specs/WEEK-2026-12-07/05-aesthetic-flow-copy-paste.md`) showing fictional AI-generated adults without an uploaded photo; resized/cropped to `1080×1350` (`#4` `instant-film-garden-swing` and `#35` `one-day-photo-dump-grid` are `1080×1080`). On `#16`, bottom strip was cropped (`896×1120` prior to `1080×1350` scale) to remove the `(AI)` pill; on `#39`, the vintage paper border was cropped (`808×1010` inner region prior to `1080×1350` scale).
+  - Cards `#45–#48`: edited from plain unedited-style fictional AI base photos archived in `assets-src/stand-ins/base-45.jpg`, `base-46.jpg`, `base-47.jpg`, `base-48.jpg`, then sized to `1080×1350`.
+  - Hero: `1200×630` triptych built from `#1` (`golden-hour-wheat-field`), `#16` (`cotton-saree-lotus-pond`), and `#11` (`moody-single-bulb-portrait`) via `scripts/make-collage.mjs`.
+- **QA & IPTC:**
+  - Contact sheet reviewed at `assets-src/qa/aesthetic-contact-sheet.jpg` (`48/48` accepted cards + hero triptych; `0` borders, `0` `(AI)` pills, `0` placeholders remaining).
+  - dHash near-duplicate check across `49` aesthetic images internally and against `545` existing site images: `0` close pairs (`distance <= 8`).
+  - All `49` JPG files in `src/content/posts/aesthetic-photo-prompts/` tagged in-place with IPTC/XMP `DigitalSourceType = http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia` (`scripts/tag-ai-images.mjs`):
+    - `aesthetic-prompt-hero.jpg`
+    - `aesthetic-prompt-golden-hour-wheat-field.jpg`
+    - `aesthetic-prompt-sheer-curtain-window-light.jpg`
+    - `aesthetic-prompt-backlit-tall-grass-sunset.jpg`
+    - `aesthetic-prompt-instant-film-garden-swing.jpg`
+    - `aesthetic-prompt-golden-hour-closeup-flare.jpg`
+    - `aesthetic-prompt-pastel-flower-market.jpg`
+    - `aesthetic-prompt-minimal-beige-wall-portrait.jpg`
+    - `aesthetic-prompt-lavender-sunset-street-style.jpg`
+    - `aesthetic-prompt-sunflower-field-yellow-dress.jpg`
+    - `aesthetic-prompt-pink-bougainvillea-bokeh.jpg`
+    - `aesthetic-prompt-moody-single-bulb-portrait.jpg`
+    - `aesthetic-prompt-old-money-linen-stone-steps.jpg`
+    - `aesthetic-prompt-underpass-tunnel-lights.jpg`
+    - `aesthetic-prompt-old-bicycle-lake-dawn.jpg`
+    - `aesthetic-prompt-film-camera-street-portrait.jpg`
+    - `aesthetic-prompt-cotton-saree-lotus-pond.jpg`
+    - `aesthetic-prompt-chikankari-kurta-neem-tree.jpg`
+    - `aesthetic-prompt-marigold-strings-warm-bokeh.jpg`
+    - `aesthetic-prompt-stepwell-steps-soft-light.jpg`
+    - `aesthetic-prompt-monsoon-chai-verandah.jpg`
+    - `aesthetic-prompt-pottery-wheel-workshop.jpg`
+    - `aesthetic-prompt-record-player-warm-lamp.jpg`
+    - `aesthetic-prompt-journaling-desk-night.jpg`
+    - `aesthetic-prompt-rainy-window-seat-blanket.jpg`
+    - `aesthetic-prompt-plant-filled-sunroom.jpg`
+    - `aesthetic-prompt-shoreline-walk-blue-hour.jpg`
+    - `aesthetic-prompt-pine-road-fog-tea.jpg`
+    - `aesthetic-prompt-city-bridge-night-bokeh.jpg`
+    - `aesthetic-prompt-tea-garden-morning-mist.jpg`
+    - `aesthetic-prompt-snowy-lane-warm-windows.jpg`
+    - `aesthetic-prompt-mirror-selfie-bright-room.jpg`
+    - `aesthetic-prompt-shop-window-reflection.jpg`
+    - `aesthetic-prompt-candid-laugh-market-street.jpg`
+    - `aesthetic-prompt-low-angle-shot-sky.jpg`
+    - `aesthetic-prompt-one-day-photo-dump-grid.jpg`
+    - `aesthetic-prompt-disposable-camera-day-out.jpg`
+    - `aesthetic-prompt-seventies-living-room-film.jpg`
+    - `aesthetic-prompt-bw-street-candid-rain.jpg`
+    - `aesthetic-prompt-sepia-palace-window.jpg`
+    - `aesthetic-prompt-super8-garden-frame.jpg`
+    - `aesthetic-prompt-pink-trumpet-tree-avenue.jpg`
+    - `aesthetic-prompt-back-to-back-jetty-sunset.jpg`
+    - `aesthetic-prompt-park-picnic-film-camera.jpg`
+    - `aesthetic-prompt-cooking-together-sunlit-kitchen.jpg`
+    - `aesthetic-prompt-simple-soft-film-edit.jpg`
+    - `aesthetic-prompt-simple-pastel-dream-grade.jpg`
+    - `aesthetic-prompt-simple-moody-dark-grade.jpg`
+    - `aesthetic-prompt-simple-bright-airy-edit.jpg`
+
+## Pending before publish (Prompt C)
+- Re-review rendered draft preview and publish by setting `draft: false` only when requested on Tuesday 8 Dec 2026.

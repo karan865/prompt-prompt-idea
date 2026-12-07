@@ -23,3 +23,23 @@ export const NEG1 =
 
 export const NEG1T =
   'Avoid: changed face, extra people, extra fingers, distorted hands, plastic skin, lighter skin tone, spelling mistakes, logos, watermark.';
+
+// Compact tokens (<= 18 words) for posts built after 6 Dec 2026. Keep each one short so no
+// 25-word block repeats more than 3x on a page (MUST G5 / planned check C2).
+export const LOCKS =
+  'Keep my face, age, skin tone and hairstyle the same as in my photo.';
+
+export const NEGS =
+  'Avoid: a different face, extra fingers, extra people, text or fake letters.';
+
+export const LOCK2P =
+  'Image 1 is the person on the left, image 2 the person on the right; keep both faces, ages and skin tones the same.';
+
+export const NEGG =
+  'Avoid: changed or swapped faces, extra people, extra fingers, text or fake letters.';
+
+export const LOCKP =
+  'Keep my face, features, skin tone, hairline and age exactly as in my photo; do not beautify me.';
+
+export const NEGP =
+  'Avoid: beauty filter, smoothed skin, changed features, shadows on the background, glasses glare, borders, text.';

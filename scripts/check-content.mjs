@@ -51,6 +51,8 @@ function parseYamlFrontmatter(raw) {
     noindex: false,
     heroSrc: '',
     heroAlt: '',
+    cardSrc: '',
+    cardAlt: '',
     gallery: [],
   };
 
@@ -90,6 +92,11 @@ function parseYamlFrontmatter(raw) {
       if (srcM) fm.heroSrc = unquote(srcM[1].trim());
       const altM = line.match(/^\s+alt:\s*(.+)$/);
       if (altM) fm.heroAlt = unquote(altM[1].trim());
+    } else if (section === 'card') {
+      const srcM = line.match(/^\s+src:\s*(.+)$/);
+      if (srcM) fm.cardSrc = unquote(srcM[1].trim());
+      const altM = line.match(/^\s+alt:\s*(.+)$/);
+      if (altM) fm.cardAlt = unquote(altM[1].trim());
     } else if (section === 'occasions' && /^\s+-\s/.test(line)) {
       fm.occasions.push(unquote(line.replace(/^\s+-\s+/, '').trim()));
     } else if (section === 'gallery') {
@@ -252,6 +259,11 @@ function run() {
     };
 
     recordImageHash(fm.heroSrc, 'hero');
+    if (fm.cardSrc) {
+      recordImageHash(fm.cardSrc, 'card');
+      if (!fm.cardAlt || fm.cardAlt.length < 15) errors.push(`${dir.name}: Card alt text missing or < 15 chars`);
+      if (fm.cardAlt && fm.cardAlt === fm.heroAlt) errors.push(`${dir.name}: Card alt must differ from hero alt`);
+    }
 
     fm.gallery.forEach((item, idx) => {
       if (!item.src) {
